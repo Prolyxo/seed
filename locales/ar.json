@@ -1,0 +1,161 @@
+{
+  "code": "ar",
+  "dir": "rtl",
+  "meta": {
+    "title": "seed — مولّد مجاني لأكياس البذور بالأوريغامي",
+    "description": "أنشئ واطبع أكياس بذور ورقية بالأوريغامي دون غراء مباشرة من متصفحك. مجاني وسريع وآمن ومفتوح المصدر."
+  },
+  "header": {
+    "tagline": "كيس بذور أوريغامي",
+    "language": "اللغة",
+    "folding": "الطي",
+    "contact": "تواصل",
+    "tip": "دعم",
+    "starLabel": "أعطِ نجمة لمشروع Prolyxo/seed على GitHub"
+  },
+  "tabs": {
+    "edit": "تحرير",
+    "preview": "معاينة"
+  },
+  "editor": {
+    "title": "إنشاء كيس بذور",
+    "reset": "إعادة ضبط",
+    "seedLabel": "اسم البذرة",
+    "seedPlaceholder": "مثال: طماطم، ريحان، بابايا…",
+    "autoFillStatus": "تم التعرف على {name} — تم ملء الرسم ومعلومات العناية",
+    "undoAutoFill": "تراجع",
+    "quickTries": "أمثلة:",
+    "illustration": "الرسم",
+    "illustrationMeta": "SVG متجه",
+    "uploadPhoto": "رفع صورة",
+    "swapIcon": "تغيير",
+    "blankFrame": "إطار فارغ",
+    "bwToggle": "أبيض وأسود (توفير الحبر)",
+    "detailsTitle": "معلومات الظهر",
+    "detailsMeta": "قابلة للتعديل",
+    "rowLabelAria": "عنوان السطر {n}",
+    "rowValueAria": "قيمة {label}",
+    "rowRemoveAria": "حذف السطر {label}",
+    "dottedPlaceholder": "………… (كتابة يدوية)",
+    "addRow": "+ إضافة سطر",
+    "optionsTitle": "خيارات الورق والطي",
+    "paperFormat": "حجم الورق",
+    "cutMargin": "حدود القص",
+    "margin5": "5 مم مربع منقط",
+    "margin0": "0 مم من الحافة للحافة",
+    "guideStrip": "طباعة دليل الطي المصغر على الشريط المقصوص",
+    "printBtn": "طباعة الكيس",
+    "printHint": "مقياس 100% · دون هوامش إضافية · وجه واحد",
+    "previewCaption": "معاينة {paper} ({w} × {h} مم) · 1:1 جاهزة للطباعة"
+  },
+  "presets": {
+    "papaya": "بابايا",
+    "mango": "مانجو",
+    "coriander": "كزبرة"
+  },
+  "bag": {
+    "headline": "ازرع",
+    "subtitle": "بذور نبات",
+    "openLine1": "افتح الطيات برفق",
+    "openLine2": "لإخراج البذور",
+    "cornerLine1": "توجد البذور بين",
+    "cornerLine2": "هاتين الورقتين",
+    "illustrationPlaceholder": "رسم",
+    "guideHeading": "دليل الطي · الشريط المقصوص (دون غراء)"
+  },
+  "fields": {
+    "harvestDate": "تاريخ الحصاد",
+    "latinName": "الاسم العلمي",
+    "origin": "المنشأ",
+    "sowingIndoor": "البذر (داخلي)",
+    "sowingOutdoor": "البذر (خارجي)",
+    "harvestPeriod": "الحصاد",
+    "exposure": "الإضاءة",
+    "water": "الري",
+    "hardiness": "التحمل"
+  },
+  "care": {
+    "months": ["ينا", "فبر", "مار", "أبر", "ماي", "يون", "يول", "أغس", "سبت", "أكت", "نوف", "ديس"],
+    "yearRound": "طوال العام",
+    "sun": {
+      "full": "شمس كاملة",
+      "full_sheltered": "شمس كاملة، محمي من الرياح",
+      "part_shade": "شمس أو نصف ظل",
+      "shade": "نصف ظل"
+    },
+    "water": {
+      "low": "قليل (تربة جيدة الصرف)",
+      "moderate": "معتدل (تربة جيدة الصرف)",
+      "high": "منتظم (تربة رطبة وجيدة الصرف)"
+    },
+    "hardiness": {
+      "frost_free": "يدخل للداخل دون 10 °م",
+      "tender": "حساس للصقيع",
+      "half_hardy": "يتحمل صقيعًا خفيفًا",
+      "hardy": "متحمل / معمر",
+      "annual": "حولي"
+    }
+  },
+  "folding": {
+    "title": "دليل طي الأوريغامي",
+    "subtitle": "دون غراء — 6 خطوات بسيطة من ورقة واحدة",
+    "creditPrefix": "الشرح الأصلي من",
+    "creditAnd": "و",
+    "steps": [
+      { "title": "1. قص", "desc": "قص المربع" },
+      { "title": "2. القطر", "desc": "اطوِ لمثلث" },
+      { "title": "3. اليمين", "desc": "اطوِ إلى الثلث" },
+      { "title": "4. اليسار", "desc": "اطوِ إلى الثلث" },
+      { "title": "5. الأسفل", "desc": "ارفع الحافة" },
+      { "title": "6. إغلاق", "desc": "أدخل الطرف" }
+    ]
+  },
+  "icons": {
+    "title": "اختر رسمًا نباتيًا",
+    "subtitle": "رسوم SVG متجهة تعمل دون إنترنت",
+    "searchLabel": "تصفية الرسوم",
+    "searchPlaceholder": "ابحث عن نبات…"
+  },
+  "tip": {
+    "title": "ادعم المشروع",
+    "subtitle": "مجاني، بدون إعلانات ومفتوح المصدر (MIT)",
+    "paypal": "PayPal",
+    "revolut": "Revolut",
+    "cryptoTitle": "Crypto (متعدد الشبكات)",
+    "copy": "نسخ العنوان",
+    "copied": "تم النسخ",
+    "copyFailed": "انسخ يدويًا",
+    "note": "تُخفى الوسائل الفارغة في config.js تلقائيًا."
+  },
+  "contact": {
+    "title": "تواصل",
+    "subtitle": "أبلغ عن خلل، اقترح بذرة أو ساهم في الترجمة",
+    "categoryLabel": "الموضوع",
+    "catIdea": "اقتراح / تحسين",
+    "catBug": "بلاغ خطأ",
+    "catI18n": "ترجمة",
+    "catOther": "أخرى",
+    "subjectLabel": "العنوان",
+    "subjectPlaceholder": "مثال: إضافة الريحان البنفسجي",
+    "messageLabel": "الرسالة",
+    "messagePlaceholder": "صف طلبك باختصار…",
+    "submit": "فتح في GitHub Issues",
+    "emailPrefix": "ليس لديك حساب GitHub؟",
+    "emailLink": "إرسال بالبريد"
+  },
+  "errors": {
+    "svgBlocked": "ملفات SVG محظورة لدواعي الأمان. ارفع PNG أو JPEG أو WebP.",
+    "invalidType": "صيغة غير مدعومة. اختر صورة PNG أو JPEG أو WebP.",
+    "fileTooLarge": "حجم الصورة كبير جدًا (الحد الأقصى 10 ميجابايت).",
+    "decodeFailed": "تعذرت قراءة الصورة. جرب ملفًا آخر."
+  },
+  "footer": {
+    "license": "مفتوح المصدر MIT",
+    "inspiredBy": "مستوحى من",
+    "and": "و",
+    "floreCredit": "Flore (Pepper & Joy)"
+  },
+  "common": {
+    "close": "إغلاق"
+  }
+}

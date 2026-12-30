@@ -1,0 +1,161 @@
+{
+  "code": "en",
+  "dir": "ltr",
+  "meta": {
+    "title": "seed — Free origami seed bag generator",
+    "description": "Create and print glue-free origami seed paper bags directly from your browser. Free, fast, private, and open source."
+  },
+  "header": {
+    "tagline": "Origami seed bag",
+    "language": "Language",
+    "folding": "Folding",
+    "contact": "Contact",
+    "tip": "Support",
+    "starLabel": "Star Prolyxo/seed on GitHub"
+  },
+  "tabs": {
+    "edit": "Edit",
+    "preview": "Preview"
+  },
+  "editor": {
+    "title": "Create a seed bag",
+    "reset": "Reset",
+    "seedLabel": "Seed name",
+    "seedPlaceholder": "e.g. Tomato, Basil, Papaya…",
+    "autoFillStatus": "{name} recognized — illustration & care info auto-filled",
+    "undoAutoFill": "Undo",
+    "quickTries": "Try:",
+    "illustration": "Illustration",
+    "illustrationMeta": "Vector SVG",
+    "uploadPhoto": "Upload photo",
+    "swapIcon": "Swap icon",
+    "blankFrame": "Blank frame",
+    "bwToggle": "Black & white (ink-saver)",
+    "detailsTitle": "Back-card details",
+    "detailsMeta": "Editable",
+    "rowLabelAria": "Row {n} label",
+    "rowValueAria": "Value for {label}",
+    "rowRemoveAria": "Remove row {label}",
+    "dottedPlaceholder": "………… (handwritten)",
+    "addRow": "+ Add row",
+    "optionsTitle": "Paper & folding options",
+    "paperFormat": "Paper format",
+    "cutMargin": "Cut guide",
+    "margin5": "5 mm dotted square",
+    "margin0": "0 mm edge-to-edge",
+    "guideStrip": "Print mini folding guide on cut-off strip",
+    "printBtn": "Print seed bag",
+    "printHint": "Scale 100% · No extra margins · Single-sided",
+    "previewCaption": "{paper} preview ({w} × {h} mm) · 1:1 print ready"
+  },
+  "presets": {
+    "papaya": "Papaya",
+    "mango": "Mango",
+    "coriander": "Coriander"
+  },
+  "bag": {
+    "headline": "Sow",
+    "subtitle": "the seeds of",
+    "openLine1": "Unfold gently",
+    "openLine2": "to open the bag",
+    "cornerLine1": "Seeds sit neatly",
+    "cornerLine2": "between these two flaps",
+    "illustrationPlaceholder": "Illustration",
+    "guideHeading": "FOLDING GUIDE · CUT-OFF STRIP (NO GLUE)"
+  },
+  "fields": {
+    "harvestDate": "Harvest date",
+    "latinName": "Latin name",
+    "origin": "Origin",
+    "sowingIndoor": "Sowing (indoors)",
+    "sowingOutdoor": "Sowing (outdoors)",
+    "harvestPeriod": "Harvest",
+    "exposure": "Sunlight",
+    "water": "Water needs",
+    "hardiness": "Hardiness"
+  },
+  "care": {
+    "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "yearRound": "Year-round",
+    "sun": {
+      "full": "Full sun",
+      "full_sheltered": "Full sun, sheltered from wind",
+      "part_shade": "Sun to partial shade",
+      "shade": "Partial shade"
+    },
+    "water": {
+      "low": "Low (well-drained soil)",
+      "moderate": "Moderate (drained soil)",
+      "high": "Regular (moist, drained soil)"
+    },
+    "hardiness": {
+      "frost_free": "Keep indoors below 10 °C",
+      "tender": "Frost-sensitive",
+      "half_hardy": "Light frost tolerant",
+      "hardy": "Hardy perennial / frost tolerant",
+      "annual": "Annual"
+    }
+  },
+  "folding": {
+    "title": "Origami folding guide",
+    "subtitle": "No glue needed — 6 quick folds from one sheet",
+    "creditPrefix": "Original tutorial by",
+    "creditAnd": "and",
+    "steps": [
+      { "title": "1. Cut", "desc": "Cut the square" },
+      { "title": "2. Diagonal", "desc": "Fold into triangle" },
+      { "title": "3. Right", "desc": "Fold to 1/3 mark" },
+      { "title": "4. Left", "desc": "Fold to 1/3 mark" },
+      { "title": "5. Bottom", "desc": "Fold bottom flap up" },
+      { "title": "6. Tuck", "desc": "Tuck top tip inside" }
+    ]
+  },
+  "icons": {
+    "title": "Choose botanical illustration",
+    "subtitle": "Vector line-art SVGs embedded offline",
+    "searchLabel": "Filter illustrations",
+    "searchPlaceholder": "Search seed or plant…"
+  },
+  "tip": {
+    "title": "Support this project",
+    "subtitle": "Free, ad-free, and MIT open source",
+    "paypal": "PayPal",
+    "revolut": "Revolut",
+    "cryptoTitle": "Crypto (multichain)",
+    "copy": "Copy address",
+    "copied": "Copied",
+    "copyFailed": "Copy manually",
+    "note": "Empty methods in config.js are hidden automatically."
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Report a bug, suggest a seed, or help translate",
+    "categoryLabel": "Topic",
+    "catIdea": "Suggestion / improvement",
+    "catBug": "Bug report",
+    "catI18n": "Translation",
+    "catOther": "Other",
+    "subjectLabel": "Subject",
+    "subjectPlaceholder": "e.g. Add purple basil",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Briefly describe your request…",
+    "submit": "Open on GitHub Issues",
+    "emailPrefix": "No GitHub account?",
+    "emailLink": "Send by email"
+  },
+  "errors": {
+    "svgBlocked": "SVG files are blocked for security. Please upload PNG, JPEG, or WebP.",
+    "invalidType": "Unsupported file type. Please choose a PNG, JPEG, or WebP image.",
+    "fileTooLarge": "Image is too large (max 10 MB).",
+    "decodeFailed": "Could not read this image. Please try another file."
+  },
+  "footer": {
+    "license": "MIT Open Source",
+    "inspiredBy": "Inspired by",
+    "and": "&",
+    "floreCredit": "Flore (Pepper & Joy)"
+  },
+  "common": {
+    "close": "Close"
+  }
+}

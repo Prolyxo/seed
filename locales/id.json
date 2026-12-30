@@ -1,0 +1,161 @@
+{
+  "code": "id",
+  "dir": "ltr",
+  "meta": {
+    "title": "seed — Pembuat amplop benih origami gratis",
+    "description": "Buat dan cetak amplop benih kertas origami tanpa lem langsung dari browser Anda. Gratis, cepat, privat, dan open source."
+  },
+  "header": {
+    "tagline": "Amplop benih origami",
+    "language": "Bahasa",
+    "folding": "Lipatan",
+    "contact": "Kontak",
+    "tip": "Dukung",
+    "starLabel": "Beri bintang untuk Prolyxo/seed di GitHub"
+  },
+  "tabs": {
+    "edit": "Sunting",
+    "preview": "Pratinjau"
+  },
+  "editor": {
+    "title": "Buat amplop benih",
+    "reset": "Atur ulang",
+    "seedLabel": "Nama benih",
+    "seedPlaceholder": "Mis. Tomat, Kemangi, Pepaya…",
+    "autoFillStatus": "{name} dikenali — ilustrasi & panduan diisi otomatis",
+    "undoAutoFill": "Urungkan",
+    "quickTries": "Contoh:",
+    "illustration": "Ilustrasi",
+    "illustrationMeta": "SVG vektor",
+    "uploadPhoto": "Unggah foto",
+    "swapIcon": "Ganti",
+    "blankFrame": "Bingkai kosong",
+    "bwToggle": "Hitam putih (hemat tinta)",
+    "detailsTitle": "Info bagian belakang",
+    "detailsMeta": "Dapat diubah",
+    "rowLabelAria": "Label baris {n}",
+    "rowValueAria": "Nilai untuk {label}",
+    "rowRemoveAria": "Hapus baris {label}",
+    "dottedPlaceholder": "………… (tulis tangan)",
+    "addRow": "+ Tambah baris",
+    "optionsTitle": "Opsi kertas & lipatan",
+    "paperFormat": "Ukuran kertas",
+    "cutMargin": "Garis potong",
+    "margin5": "5 mm titik-titik",
+    "margin0": "0 mm tepi ke tepi",
+    "guideStrip": "Cetak panduan lipat mini di bagian sisa kertas",
+    "printBtn": "Cetak amplop benih",
+    "printHint": "Skala 100% · Tanpa margin tambahan · Satu sisi",
+    "previewCaption": "Pratinjau {paper} ({w} × {h} mm) · 1:1 siap cetak"
+  },
+  "presets": {
+    "papaya": "Pepaya",
+    "mango": "Mangga",
+    "coriander": "Ketumbar"
+  },
+  "bag": {
+    "headline": "Tanam",
+    "subtitle": "benih dari",
+    "openLine1": "Buka lipatan perlahan",
+    "openLine2": "untuk mengambil benih",
+    "cornerLine1": "Benih tersimpan rapi",
+    "cornerLine2": "di antara dua lipatan ini",
+    "illustrationPlaceholder": "Ilustrasi",
+    "guideHeading": "PANDUAN LIPAT · BAGIAN SISA (TANPA LEM)"
+  },
+  "fields": {
+    "harvestDate": "Tanggal panen",
+    "latinName": "Nama latin",
+    "origin": "Asal",
+    "sowingIndoor": "Semai (dalam ruang)",
+    "sowingOutdoor": "Semai (luar ruang)",
+    "harvestPeriod": "Panen",
+    "exposure": "Cahaya",
+    "water": "Penyiraman",
+    "hardiness": "Ketahanan"
+  },
+  "care": {
+    "months": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
+    "yearRound": "Sepanjang tahun",
+    "sun": {
+      "full": "Matahari penuh",
+      "full_sheltered": "Matahari penuh, terlindung angin",
+      "part_shade": "Matahari atau teduh parsial",
+      "shade": "Teduh parsial"
+    },
+    "water": {
+      "low": "Sedikit (tanah gembur)",
+      "moderate": "Sedang (tanah berdrainase baik)",
+      "high": "Teratur (lembap & gembur)"
+    },
+    "hardiness": {
+      "frost_free": "Simpan di dalam jika < 10 °C",
+      "tender": "Peka terhadap embun beku",
+      "half_hardy": "Tahan dingin ringan",
+      "hardy": "Tahan lama / tahunan",
+      "annual": "Semusim"
+    }
+  },
+  "folding": {
+    "title": "Panduan lipat origami",
+    "subtitle": "Tanpa lem, 6 langkah mudah dari satu lembar",
+    "creditPrefix": "Tutorial asli oleh",
+    "creditAnd": "dan",
+    "steps": [
+      { "title": "1. Potong", "desc": "Potong persegi" },
+      { "title": "2. Diagonal", "desc": "Lipat segitiga" },
+      { "title": "3. Kanan", "desc": "Lipat sepertiga" },
+      { "title": "4. Kiri", "desc": "Lipat sepertiga" },
+      { "title": "5. Bawah", "desc": "Lipat ke atas" },
+      { "title": "6. Tutup", "desc": "Selipkan ujungnya" }
+    ]
+  },
+  "icons": {
+    "title": "Pilih ilustrasi botani",
+    "subtitle": "SVG vektor offline",
+    "searchLabel": "Filter ilustrasi",
+    "searchPlaceholder": "Cari tanaman…"
+  },
+  "tip": {
+    "title": "Dukung proyek ini",
+    "subtitle": "Gratis, tanpa iklan, dan MIT open source",
+    "paypal": "PayPal",
+    "revolut": "Revolut",
+    "cryptoTitle": "Crypto (multichain)",
+    "copy": "Salin alamat",
+    "copied": "Tersalin",
+    "copyFailed": "Salin manual",
+    "note": "Metode kosong di config.js disembunyikan otomatis."
+  },
+  "contact": {
+    "title": "Kontak",
+    "subtitle": "Laporkan bug, usulkan benih, atau terjemahan",
+    "categoryLabel": "Topik",
+    "catIdea": "Saran / perbaikan",
+    "catBug": "Laporan bug",
+    "catI18n": "Terjemahan",
+    "catOther": "Lainnya",
+    "subjectLabel": "Judul",
+    "subjectPlaceholder": "Mis. Tambah kemangi ungu",
+    "messageLabel": "Pesan",
+    "messagePlaceholder": "Jelaskan permintaan Anda secara singkat…",
+    "submit": "Buka di GitHub Issues",
+    "emailPrefix": "Tidak punya akun GitHub?",
+    "emailLink": "Kirim via email"
+  },
+  "errors": {
+    "svgBlocked": "File SVG diblokir demi keamanan. Gunakan PNG, JPEG, atau WebP.",
+    "invalidType": "Format tidak didukung. Pilih gambar PNG, JPEG, atau WebP.",
+    "fileTooLarge": "Ukuran gambar terlalu besar (maks 10 MB).",
+    "decodeFailed": "Gambar tidak dapat dibaca."
+  },
+  "footer": {
+    "license": "MIT Open Source",
+    "inspiredBy": "Terinspirasi dari",
+    "and": "dan",
+    "floreCredit": "Flore (Pepper & Joy)"
+  },
+  "common": {
+    "close": "Tutup"
+  }
+}

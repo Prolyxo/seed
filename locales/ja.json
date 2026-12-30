@@ -1,0 +1,161 @@
+{
+  "code": "ja",
+  "dir": "ltr",
+  "meta": {
+    "title": "seed — 無料の折り紙種袋ジェネレーター",
+    "description": "のり不要の折り紙種袋をブラウザから直接作成して印刷できます。無料・高速・安全・オープンソース。"
+  },
+  "header": {
+    "tagline": "折り紙種袋",
+    "language": "言語",
+    "folding": "折り方",
+    "contact": "連絡",
+    "tip": "支援",
+    "starLabel": "GitHubでProlyxo/seedにスターを付ける"
+  },
+  "tabs": {
+    "edit": "編集",
+    "preview": "プレビュー"
+  },
+  "editor": {
+    "title": "種袋をつくる",
+    "reset": "リセット",
+    "seedLabel": "種の名前",
+    "seedPlaceholder": "例：トマト、バジル、パパイヤ…",
+    "autoFillStatus": "「{name}」を認識 — イラストと育て方を自動入力",
+    "undoAutoFill": "戻す",
+    "quickTries": "例：",
+    "illustration": "イラスト",
+    "illustrationMeta": "ベクターSVG",
+    "uploadPhoto": "写真をアップロード",
+    "swapIcon": "変更",
+    "blankFrame": "手描き枠",
+    "bwToggle": "白黒（インク節約）",
+    "detailsTitle": "裏面の情報",
+    "detailsMeta": "編集可",
+    "rowLabelAria": "{n}行目の項目",
+    "rowValueAria": "{label}の値",
+    "rowRemoveAria": "{label}を削除",
+    "dottedPlaceholder": "…………（手書き）",
+    "addRow": "+ 行を追加",
+    "optionsTitle": "用紙・折り方設定",
+    "paperFormat": "用紙サイズ",
+    "cutMargin": "カット線",
+    "margin5": "5mm 点線枠",
+    "margin0": "0mm フチなし",
+    "guideStrip": "切り取り部分にミニ折り方ガイドを印刷",
+    "printBtn": "種袋を印刷する",
+    "printHint": "倍率100% · 余白なし · 片面印刷",
+    "previewCaption": "{paper} プレビュー（{w} × {h} mm）· 1:1 印刷対応"
+  },
+  "presets": {
+    "papaya": "パパイヤ",
+    "mango": "マンゴー",
+    "coriander": "コリアンダー"
+  },
+  "bag": {
+    "headline": "種をまこう",
+    "subtitle": "そだてる植物",
+    "openLine1": "そっと開いて",
+    "openLine2": "種を取り出してください",
+    "cornerLine1": "種はこの2枚の間に",
+    "cornerLine2": "入っています",
+    "illustrationPlaceholder": "イラスト",
+    "guideHeading": "折り方ガイド · 切り取り部分（のり不要）"
+  },
+  "fields": {
+    "harvestDate": "採取日",
+    "latinName": "学名",
+    "origin": "産地",
+    "sowingIndoor": "種まき（室内）",
+    "sowingOutdoor": "種まき（屋外）",
+    "harvestPeriod": "収穫時期",
+    "exposure": "日当たり",
+    "water": "水やり",
+    "hardiness": "耐寒性"
+  },
+  "care": {
+    "months": ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
+    "yearRound": "通年",
+    "sun": {
+      "full": "日なた",
+      "full_sheltered": "日なた（風よけ）",
+      "part_shade": "日なた〜半日陰",
+      "shade": "半日陰"
+    },
+    "water": {
+      "low": "少なめ（水はけ重視）",
+      "moderate": "普通（水はけ重視）",
+      "high": "多め（湿り気を保つ）"
+    },
+    "hardiness": {
+      "frost_free": "10℃以下は室内へ",
+      "tender": "霜に弱い",
+      "half_hardy": "軽い霜に耐える",
+      "hardy": "耐寒性あり・多年草",
+      "annual": "一年草"
+    }
+  },
+  "folding": {
+    "title": "折り紙ガイド",
+    "subtitle": "のり不要・1枚の紙から6ステップ",
+    "creditPrefix": "元チュートリアル：",
+    "creditAnd": "・",
+    "steps": [
+      { "title": "1. 切る", "desc": "正方形に切る" },
+      { "title": "2. 対角線", "desc": "三角に折る" },
+      { "title": "3. 右角", "desc": "1/3まで折る" },
+      { "title": "4. 左角", "desc": "1/3まで折る" },
+      { "title": "5. 下辺", "desc": "上に折り上げる" },
+      { "title": "6. 閉じる", "desc": "先端を差し込む" }
+    ]
+  },
+  "icons": {
+    "title": "植物イラストを選ぶ",
+    "subtitle": "オフライン対応ベクターSVG",
+    "searchLabel": "イラストを検索",
+    "searchPlaceholder": "植物名を入力…"
+  },
+  "tip": {
+    "title": "プロジェクトを支援",
+    "subtitle": "無料・広告なし・MITオープンソース",
+    "paypal": "PayPal",
+    "revolut": "Revolut",
+    "cryptoTitle": "Crypto（マルチチェーン）",
+    "copy": "アドレスをコピー",
+    "copied": "コピーしました",
+    "copyFailed": "手動でコピーしてください",
+    "note": "config.js で未設定の方法は自動的に非表示になります。"
+  },
+  "contact": {
+    "title": "お問い合わせ",
+    "subtitle": "不具合報告・種の提案・翻訳協力",
+    "categoryLabel": "種別",
+    "catIdea": "提案・改善",
+    "catBug": "不具合報告",
+    "catI18n": "翻訳",
+    "catOther": "その他",
+    "subjectLabel": "件名",
+    "subjectPlaceholder": "例：赤バジルを追加してほしい",
+    "messageLabel": "メッセージ",
+    "messagePlaceholder": "内容を簡潔にご記入ください…",
+    "submit": "GitHub Issuesで開く",
+    "emailPrefix": "GitHubアカウントがない場合：",
+    "emailLink": "メールを送る"
+  },
+  "errors": {
+    "svgBlocked": "安全のためSVGファイルは禁止されています。PNG・JPEG・WebPを使用してください。",
+    "invalidType": "非対応の形式です。PNG・JPEG・WebP画像を選択してください。",
+    "fileTooLarge": "画像サイズが大きすぎます（最大10 MB）。",
+    "decodeFailed": "画像を読み込めませんでした。"
+  },
+  "footer": {
+    "license": "MIT オープンソース",
+    "inspiredBy": "参考：",
+    "and": "＆",
+    "floreCredit": "Flore (Pepper & Joy)"
+  },
+  "common": {
+    "close": "閉じる"
+  }
+}

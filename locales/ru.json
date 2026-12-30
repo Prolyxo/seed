@@ -1,0 +1,161 @@
+{
+  "code": "ru",
+  "dir": "ltr",
+  "meta": {
+    "title": "seed — Бесплатный генератор пакетиков для семян оригами",
+    "description": "Создавайте и печатайте бумажные пакетики для семян без клея прямо в браузере. Быстро, приватно и с открытым кодом."
+  },
+  "header": {
+    "tagline": "Пакетик оригами",
+    "language": "Язык",
+    "folding": "Сборка",
+    "contact": "Контакт",
+    "tip": "Поддержать",
+    "starLabel": "Поставить звезду Prolyxo/seed на GitHub"
+  },
+  "tabs": {
+    "edit": "Редактор",
+    "preview": "Макет"
+  },
+  "editor": {
+    "title": "Создать пакетик",
+    "reset": "Сбросить",
+    "seedLabel": "Семена",
+    "seedPlaceholder": "Напр.: Томат, Базилик, Папайя…",
+    "autoFillStatus": "{name} найдено — рисунок и советы заполнены",
+    "undoAutoFill": "Отменить",
+    "quickTries": "Примеры:",
+    "illustration": "Рисунок",
+    "illustrationMeta": "Вектор SVG",
+    "uploadPhoto": "Загрузить фото",
+    "swapIcon": "Сменить",
+    "blankFrame": "Пустая рамка",
+    "bwToggle": "Ч/Б (экономия чернил)",
+    "detailsTitle": "Оборотная сторона",
+    "detailsMeta": "Изменяемо",
+    "rowLabelAria": "Название строки {n}",
+    "rowValueAria": "Значение для {label}",
+    "rowRemoveAria": "Удалить строку {label}",
+    "dottedPlaceholder": "………… (вручную)",
+    "addRow": "+ Добавить строку",
+    "optionsTitle": "Формат бумаги и сгибы",
+    "paperFormat": "Формат бумаги",
+    "cutMargin": "Линия реза",
+    "margin5": "5 мм пунктир",
+    "margin0": "0 мм до края",
+    "guideStrip": "Печатать мини-схему сборки на обрезке",
+    "printBtn": "Печать пакетика",
+    "printHint": "Масштаб 100% · Без лишних полей · 1 сторона",
+    "previewCaption": "Предпросмотр {paper} ({w} × {h} мм) · 1:1 к печати"
+  },
+  "presets": {
+    "papaya": "Папайя",
+    "mango": "Манго",
+    "coriander": "Кориандр"
+  },
+  "bag": {
+    "headline": "Посейте",
+    "subtitle": "семена растения",
+    "openLine1": "Аккуратно разверните",
+    "openLine2": "чтобы открыть пакетик",
+    "cornerLine1": "Семена находятся",
+    "cornerLine2": "между двумя листами",
+    "illustrationPlaceholder": "Рисунок",
+    "guideHeading": "СХЕМА СБОРКИ · ПОЛОСА ДЛЯ ОБРЕЗКИ (БЕЗ КЛЕЯ)"
+  },
+  "fields": {
+    "harvestDate": "Дата сбора",
+    "latinName": "Латинское имя",
+    "origin": "Происхождение",
+    "sowingIndoor": "Посев (рассада)",
+    "sowingOutdoor": "Посев (грунт)",
+    "harvestPeriod": "Сбор урожая",
+    "exposure": "Освещение",
+    "water": "Полив",
+    "hardiness": "Морозостойкость"
+  },
+  "care": {
+    "months": ["Янв", "Фев", "Мар", "Апр", "Май", "Июн", "Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"],
+    "yearRound": "Круглый год",
+    "sun": {
+      "full": "Полное солнце",
+      "full_sheltered": "Солнце, без ветра",
+      "part_shade": "Солнце или полутень",
+      "shade": "Полутень"
+    },
+    "water": {
+      "low": "Умеренно-низкий (дренаж)",
+      "moderate": "Умеренный (дренаж)",
+      "high": "Обильный (влажная почва)"
+    },
+    "hardiness": {
+      "frost_free": "В тепло при T < 10 °C",
+      "tender": "Боится заморозков",
+      "half_hardy": "Легкий заморозок",
+      "hardy": "Зимостойкое / многолетнее",
+      "annual": "Однолетнее"
+    }
+  },
+  "folding": {
+    "title": "Схема сборки оригами",
+    "subtitle": "Без клея, 6 простых шагов из одного листа",
+    "creditPrefix": "Оригинальный урок:",
+    "creditAnd": "и",
+    "steps": [
+      { "title": "1. Отрезать", "desc": "Вырезать квадрат" },
+      { "title": "2. Диагональ", "desc": "Сложить в треугольник" },
+      { "title": "3. Справа", "desc": "Загнуть на треть" },
+      { "title": "4. Слева", "desc": "Загнуть на треть" },
+      { "title": "5. Низ", "desc": "Поднять край" },
+      { "title": "6. Закрыть", "desc": "Заправить уголок" }
+    ]
+  },
+  "icons": {
+    "title": "Выбрать ботанический рисунок",
+    "subtitle": "Векторные SVG работают офлайн",
+    "searchLabel": "Поиск рисунков",
+    "searchPlaceholder": "Найти растение…"
+  },
+  "tip": {
+    "title": "Поддержать проект",
+    "subtitle": "Бесплатно, без рекламы, MIT Open Source",
+    "paypal": "PayPal",
+    "revolut": "Revolut",
+    "cryptoTitle": "Crypto (мультичейн)",
+    "copy": "Копировать адрес",
+    "copied": "Скопировано",
+    "copyFailed": "Скопируйте вручную",
+    "note": "Пустые способы в config.js скрываются автоматически."
+  },
+  "contact": {
+    "title": "Обратная связь",
+    "subtitle": "Сообщить об ошибке, идее или переводе",
+    "categoryLabel": "Тема",
+    "catIdea": "Предложение / улучшение",
+    "catBug": "Ошибка",
+    "catI18n": "Перевод",
+    "catOther": "Другое",
+    "subjectLabel": "Заголовок",
+    "subjectPlaceholder": "Напр.: Добавить фиолетовый базилик",
+    "messageLabel": "Сообщение",
+    "messagePlaceholder": "Кратко опишите ваш запрос…",
+    "submit": "Открыть в GitHub Issues",
+    "emailPrefix": "Нет аккаунта GitHub?",
+    "emailLink": "Написать на почту"
+  },
+  "errors": {
+    "svgBlocked": "SVG-файлы заблокированы в целях безопасности. Загрузите PNG, JPEG или WebP.",
+    "invalidType": "Неподдерживаемый формат. Выберите PNG, JPEG или WebP.",
+    "fileTooLarge": "Файл слишком большой (макс. 10 МБ).",
+    "decodeFailed": "Не удалось прочитать изображение."
+  },
+  "footer": {
+    "license": "MIT Open Source",
+    "inspiredBy": "Вдохновлено",
+    "and": "и",
+    "floreCredit": "Flore (Pepper & Joy)"
+  },
+  "common": {
+    "close": "Закрыть"
+  }
+}

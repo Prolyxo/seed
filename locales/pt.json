@@ -1,0 +1,161 @@
+{
+  "code": "pt",
+  "dir": "ltr",
+  "meta": {
+    "title": "seed — Gerador gratuito de envelopes de sementes em origami",
+    "description": "Crie e imprima envelopes de sementes em origami sem cola direto no navegador. Grátis, rápido, privado e código aberto."
+  },
+  "header": {
+    "tagline": "Envelope origami",
+    "language": "Idioma",
+    "folding": "Dobradura",
+    "contact": "Contato",
+    "tip": "Apoiar",
+    "starLabel": "Dar estrela para Prolyxo/seed no GitHub"
+  },
+  "tabs": {
+    "edit": "Editar",
+    "preview": "Prévia"
+  },
+  "editor": {
+    "title": "Criar envelope",
+    "reset": "Redefinir",
+    "seedLabel": "Semente",
+    "seedPlaceholder": "Ex. Tomate, Manjericão, Mamão…",
+    "autoFillStatus": "{name} reconhecida — ilustração e cuidados preenchidos",
+    "undoAutoFill": "Desfazer",
+    "quickTries": "Exemplos:",
+    "illustration": "Ilustração",
+    "illustrationMeta": "SVG vetorial",
+    "uploadPhoto": "Enviar foto",
+    "swapIcon": "Trocar",
+    "blankFrame": "Quadro vazio",
+    "bwToggle": "Preto e branco (economia de tinta)",
+    "detailsTitle": "Informações no verso",
+    "detailsMeta": "Editáveis",
+    "rowLabelAria": "Rótulo da linha {n}",
+    "rowValueAria": "Valor para {label}",
+    "rowRemoveAria": "Remover linha {label}",
+    "dottedPlaceholder": "………… (à mão)",
+    "addRow": "+ Adicionar linha",
+    "optionsTitle": "Opções de papel e dobradura",
+    "paperFormat": "Formato do papel",
+    "cutMargin": "Guia de corte",
+    "margin5": "5 mm pontilhado",
+    "margin0": "0 mm borda a borda",
+    "guideStrip": "Imprimir mini guia de dobradura na tira de corte",
+    "printBtn": "Imprimir envelope",
+    "printHint": "Escala 100% · Sem margens extras · Frente apenas",
+    "previewCaption": "Prévia {paper} ({w} × {h} mm) · 1:1 pronto para imprimir"
+  },
+  "presets": {
+    "papaya": "Mamão",
+    "mango": "Manga",
+    "coriander": "Coentro"
+  },
+  "bag": {
+    "headline": "Semeie",
+    "subtitle": "as sementes de",
+    "openLine1": "Desdobre com cuidado",
+    "openLine2": "para abrir o envelope",
+    "cornerLine1": "As sementes ficam entre",
+    "cornerLine2": "estas duas dobras",
+    "illustrationPlaceholder": "Ilustração",
+    "guideHeading": "GUIA DE DOBRADURA · TIRA DE CORTE (SEM COLA)"
+  },
+  "fields": {
+    "harvestDate": "Data da colheita",
+    "latinName": "Nome científico",
+    "origin": "Origem",
+    "sowingIndoor": "Semeadura (interna)",
+    "sowingOutdoor": "Semeadura (externa)",
+    "harvestPeriod": "Colheita",
+    "exposure": "Exposição",
+    "water": "Rega",
+    "hardiness": "Resistência"
+  },
+  "care": {
+    "months": ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"],
+    "yearRound": "Ano todo",
+    "sun": {
+      "full": "Sol pleno",
+      "full_sheltered": "Sol pleno, protegido do vento",
+      "part_shade": "Sol ou meia-sombra",
+      "shade": "Meia-sombra"
+    },
+    "water": {
+      "low": "Pouca (solo drenado)",
+      "moderate": "Moderada (solo drenado)",
+      "high": "Regular (solo úmido e drenado)"
+    },
+    "hardiness": {
+      "frost_free": "Proteger se T° < 10 °C",
+      "tender": "Sensível à geada",
+      "half_hardy": "Tolera geada leve",
+      "hardy": "Resistente / perene",
+      "annual": "Anual"
+    }
+  },
+  "folding": {
+    "title": "Guia de dobradura origami",
+    "subtitle": "Sem cola, em 6 passos com uma folha",
+    "creditPrefix": "Tutorial original por",
+    "creditAnd": "e",
+    "steps": [
+      { "title": "1. Cortar", "desc": "Cortar o quadrado" },
+      { "title": "2. Diagonal", "desc": "Dobrar em triângulo" },
+      { "title": "3. Direita", "desc": "Dobrar ao terço" },
+      { "title": "4. Esquerda", "desc": "Dobrar ao terço" },
+      { "title": "5. Base", "desc": "Subir a aba" },
+      { "title": "6. Fechar", "desc": "Encaixar a ponta" }
+    ]
+  },
+  "icons": {
+    "title": "Escolher ilustração botânica",
+    "subtitle": "SVGs vetoriais disponíveis offline",
+    "searchLabel": "Filtrar ilustrações",
+    "searchPlaceholder": "Buscar planta…"
+  },
+  "tip": {
+    "title": "Apoiar o projeto",
+    "subtitle": "Grátis, sem anúncios e código aberto MIT",
+    "paypal": "PayPal",
+    "revolut": "Revolut",
+    "cryptoTitle": "Crypto (multichain)",
+    "copy": "Copiar endereço",
+    "copied": "Copiado",
+    "copyFailed": "Copiar manualmente",
+    "note": "Métodos vazios em config.js ficam ocultos automaticamente."
+  },
+  "contact": {
+    "title": "Contato",
+    "subtitle": "Relatar erro, sugerir semente ou tradução",
+    "categoryLabel": "Assunto",
+    "catIdea": "Sugestão / melhoria",
+    "catBug": "Relatar erro",
+    "catI18n": "Tradução",
+    "catOther": "Outro",
+    "subjectLabel": "Título",
+    "subjectPlaceholder": "Ex. Adicionar manjericão roxo",
+    "messageLabel": "Mensagem",
+    "messagePlaceholder": "Descreva brevemente seu pedido…",
+    "submit": "Abrir no GitHub Issues",
+    "emailPrefix": "Sem conta no GitHub?",
+    "emailLink": "Enviar por e-mail"
+  },
+  "errors": {
+    "svgBlocked": "Arquivos SVG são bloqueados por segurança. Envie PNG, JPEG ou WebP.",
+    "invalidType": "Formato não suportado. Escolha PNG, JPEG ou WebP.",
+    "fileTooLarge": "Imagem muito grande (máx. 10 MB).",
+    "decodeFailed": "Não foi possível ler a imagem. Tente outro arquivo."
+  },
+  "footer": {
+    "license": "MIT Open Source",
+    "inspiredBy": "Inspirado em",
+    "and": "e",
+    "floreCredit": "Flore (Pepper & Joy)"
+  },
+  "common": {
+    "close": "Fechar"
+  }
+}

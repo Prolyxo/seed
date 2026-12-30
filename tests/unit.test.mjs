@@ -1,0 +1,285 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import {
+  PAPER_FORMATS,
+  computeLayout,
+  rotatePoint,
+  stringDisplayWidth,
+  wrapTextForCard,
+  computeBackCardTypography,
+} from '../js/geometry.js';
+import {
+  clampText,
+  isSafeHttpUrl,
+  isSafeMailto,
+  isSafeCryptoUri,
+  isSafeDataImageUrl,
+  getActiveDonations,
+  buildGitHubIssueUrl,
+  buildMailtoUrl,
+} from '../js/security.js';
+import {
+  SEEDS_CATALOG,
+  matchSeed,
+  formatSeedRows,
+  getSeedById,
+} from '../js/seeds-catalog.js';
+import { ART_IDS } from '../js/botanical-art.js';
+import {
+  encodeQR,
+  gfMul,
+  rsGeneratorPoly,
+  VERSION_M_SPECS,
+} from '../js/qr-svg.js';
+import { SITE_CONFIG } from '../config.js';
+import { SUPPORTED_LOCALES } from '../js/i18n.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+function collectKeys(obj, prefix = '') {
+  const keys = [];
+  for (const [k, v] of Object.entries(obj)) {
+    const full = prefix ? `${prefix}.${k}` : k;
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      keys.push(...collectKeys(v, full));
+    } else {
+      keys.push(full);
+    }
+  }
+  return keys.sort();
+}
+
+test('geometry: all 5 paper formats keep rotated cards strictly inside cut square', () => {
+  const eps = 0.05;
+  for (const paperId of Object.keys(PAPER_FORMATS)) {
+    for (const margin of [5, 0]) {
+      const L = computeLayout(paperId, margin);
+      assert.ok(L.scrapHeight > 40, `${paperId} margin=${margin} scrapHeight too small: ${L.scrapHeight}`);
+
+      const checkRect = (x, y, w, h, name) => {
+        const corners = [
+          rotatePoint(x, y, L.cx, L.cy, -45),
+          rotatePoint(x + w, y, L.cx, L.cy, -45),
+          rotatePoint(x + w, y + h, L.cx, L.cy, -45),
+          rotatePoint(x, y + h, L.cx, L.cy, -45),
+        ];
+        for (const pt of corners) {
+          assert.ok(pt.x >= margin - eps && pt.x <= L.pageW - margin + eps, `${paperId}/${margin} ${name} x out of bounds: ${pt.x}`);
+          assert.ok(pt.y >= margin - eps && pt.y <= margin + L.s + eps, `${paperId}/${margin} ${name} y out of bounds: ${pt.y}`);
+        }
+      };
+
+      checkRect(L.frontX, L.sy, L.cardW, L.h, 'front');
+      checkRect(L.backX, L.sy, L.cardW, L.h, 'back');
+
+      const noteCenter = rotatePoint(L.noteX, L.cy, L.cx, L.cy, -45);
+      assert.ok(noteCenter.x > L.cx && noteCenter.x < L.pageW - margin);
+      assert.ok(noteCenter.y > margin && noteCenter.y < L.cy);
+    }
+  }
+});
+
+test('wrapping: multilingual strings and unbroken tokens stay within maxUnits', () => {
+  const samples = [
+    'Origine : Tierra y Libertad, Andalousie',
+    'Посев (рассада): Круглый год (22–28 °C)',
+    'البذر (خارجي): مايو – يونيو (مناخ معتدل)',
+    'बुवाई (बाहर): मई – जून (हल्का मौसम)',
+    '室内育苗：全年（22–28 °C），避免霜冻并保持通风良好',
+    '種まき（屋外）：5月〜6月、日なたで風よけのある場所',
+    'X'.repeat(60),
+  ];
+  for (const s of samples) {
+    const lines = wrapTextForCard(s, 22);
+    assert.ok(lines.length >= 1);
+    for (const ln of lines) {
+      assert.ok(stringDisplayWidth(ln) <= 22.01, `Line exceeded width: "${ln}" (${stringDisplayWidth(ln)})`);
+    }
+  }
+  const typo = computeBackCardTypography(
+    Array.from({ length: 14 }, (_, i) => ({ label: `Field ${i}`, value: 'Some typical garden value' })),
+    computeLayout('a4', 5),
+  );
+  assert.ok(typo.factor < 1.0, 'Typography should gracefully shrink for dense rows');
+});
+
+test('locales: all 12 JSON files are valid and have 100% key parity with en.json', async () => {
+  assert.equal(SUPPORTED_LOCALES.length, 12);
+  const en = JSON.parse(await fs.readFile(path.join(ROOT, 'locales/en.json'), 'utf8'));
+  const enKeys = collectKeys(en);
+
+  for (const loc of SUPPORTED_LOCALES) {
+    const data = JSON.parse(await fs.readFile(path.join(ROOT, `locales/${loc.code}.json`), 'utf8'));
+    assert.equal(data.code, loc.code);
+    assert.equal(data.dir, loc.code === 'ar' ? 'rtl' : 'ltr');
+    assert.deepEqual(collectKeys(data), enKeys, `Key mismatch in ${loc.code}.json`);
+    assert.equal(data.care.months.length, 12, `Expected 12 months in ${loc.code}.json`);
+    assert.equal(data.folding.steps.length, 6, `Expected 6 folding steps in ${loc.code}.json`);
+    assert.ok(data.tip.cryptoTitle.length > 0);
+    // Ensure non-empty values for all string leaves
+    for (const key of enKeys) {
+      const val = key.split('.').reduce((acc, p) => acc[p], data);
+      if (typeof val === 'string') {
+        assert.ok(val.trim().length > 0, `Empty string at ${loc.code}.${key}`);
+      }
+    }
+  }
+});
+
+test('catalog & art: >=60 seeds, all art IDs valid, multilingual matching works', async () => {
+  assert.ok(SEEDS_CATALOG.length >= 60, `Expected >= 60 seeds, got ${SEEDS_CATALOG.length}`);
+  const artSet = new Set(ART_IDS);
+  const seenIds = new Set();
+
+  for (const seed of SEEDS_CATALOG) {
+    assert.ok(!seenIds.has(seed.id), `Duplicate seed id: ${seed.id}`);
+    seenIds.add(seed.id);
+    assert.ok(artSet.has(seed.art), `Missing art "${seed.art}" for seed "${seed.id}"`);
+    assert.ok(seed.latin.length > 2);
+  }
+
+  // Cross-language matching checks
+  const expectations = [
+    ['Tomato', 'tomato'],
+    ['Tomate cerise', 'tomato'],
+    ['番茄', 'tomato'],
+    ['टमाटर', 'tomato'],
+    ['طماطم', 'tomato'],
+    ['Помидор', 'tomato'],
+    ['トマト', 'tomato'],
+    ['Carica papaya', 'papaya'],
+    ['Papaye', 'papaya'],
+    ['木瓜', 'papaya'],
+    ['Mangue', 'mango'],
+    ['आम', 'mango'],
+    ['Coriandre', 'coriander'],
+    ['Ketumbar', 'coriander'],
+    ['Basilic', 'basil'],
+    ['Basilikum', 'basil'],
+    ['Mörche', null], // non-existent gibberish
+    ['xyznonexistentseed', null],
+  ];
+  for (const [q, expected] of expectations) {
+    const m = matchSeed(q);
+    assert.equal(m ? m.id : null, expected, `matchSeed("${q}") returned ${m?.id ?? null}, expected ${expected}`);
+  }
+
+  // formatSeedRows produces clean rows in all 12 locales
+  const papaya = getSeedById('papaya');
+  for (const loc of SUPPORTED_LOCALES) {
+    const data = JSON.parse(await fs.readFile(path.join(ROOT, `locales/${loc.code}.json`), 'utf8'));
+    const rows = formatSeedRows(papaya, data, 'Andalusia');
+    assert.ok(rows.length >= 7);
+    assert.equal(rows[0].dotted, true);
+    assert.equal(rows[1].value, 'Carica papaya');
+    assert.equal(rows[2].value, 'Andalusia');
+  }
+});
+
+test('qr-svg: ISO 18004 finder/timing/dark module & zero Reed-Solomon syndrome across versions 1..7', () => {
+  const payloads = [
+    'HI',
+    'bitcoin:bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh',
+    'ton://transfer/UQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJKZ',
+    'ethereum:0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
+    'https://example.org/' + 'a'.repeat(100),
+  ];
+
+  for (const text of payloads) {
+    const qr = encodeQR(text);
+    const size = 17 + qr.version * 4;
+    assert.equal(qr.size, size);
+    assert.equal(qr.modules.length, size);
+
+    // Check 3 finder pattern top-left corners + centers
+    for (const [oy, ox] of [[0, 0], [0, size - 7], [size - 7, 0]]) {
+      assert.equal(qr.modules[oy][ox], 1);
+      assert.equal(qr.modules[oy + 3][ox + 3], 1);
+      assert.equal(qr.modules[oy + 1][ox + 1], 0);
+      assert.equal(qr.modules[oy + 6][ox + 6], 1);
+    }
+    // Check dark module
+    assert.equal(qr.modules[4 * qr.version + 9][8], 1);
+
+    // Verify Reed-Solomon syndrome == 0 at all generator roots alpha^0 .. alpha^(ecLen-1)
+    const [ecLen] = VERSION_M_SPECS[qr.version];
+    const gen = rsGeneratorPoly(ecLen);
+    assert.equal(gen.length, ecLen + 1);
+    for (let b = 0; b < qr.dataBlocks.length; b += 1) {
+      const codeword = new Uint8Array([...qr.dataBlocks[b], ...qr.ecBlocks[b]]);
+      // Evaluate polynomial at alpha^i for i = 0..ecLen-1
+      let exp = 1;
+      for (let i = 0; i < ecLen; i += 1) {
+        let sum = 0;
+        for (let j = 0; j < codeword.length; j += 1) {
+          sum = gfMul(sum, exp) ^ codeword[j];
+        }
+        assert.equal(sum, 0, `Non-zero RS syndrome for "${text.slice(0, 24)}" block ${b} root ${i}`);
+        exp = gfMul(exp, 2);
+      }
+    }
+  }
+});
+
+test('security: strict CSP, zero unsafe DOM sinks, URL validation, clean production config', async () => {
+  const html = await fs.readFile(path.join(ROOT, 'index.html'), 'utf8');
+  assert.match(html, /http-equiv="Content-Security-Policy"/);
+  assert.match(html, /default-src 'self'/);
+  assert.match(html, /script-src 'self'/);
+  assert.match(html, /style-src 'self'/);
+  assert.match(html, /object-src 'none'/);
+  assert.match(html, /base-uri 'none'/);
+  assert.match(html, /form-action 'none'/);
+  assert.doesNotMatch(html, /<style\b/i);
+  assert.doesNotMatch(html, /\son[a-z]+\s*=/i);
+  // Zero inline script bodies
+  const scriptTags = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+  for (const [, attrs, body] of scriptTags) {
+    assert.match(attrs, /\bsrc="/i, 'All script tags must load external same-origin files');
+    assert.equal(body.trim(), '', 'No inline script body permitted');
+  }
+
+  // Scan all js/ modules and config.js for forbidden sinks
+  const jsFiles = (await fs.readdir(path.join(ROOT, 'js'))).filter((f) => f.endsWith('.js'));
+  for (const file of jsFiles) {
+    const src = await fs.readFile(path.join(ROOT, 'js', file), 'utf8');
+    assert.doesNotMatch(src, /\.innerHTML\b/, `${file} uses innerHTML`);
+    assert.doesNotMatch(src, /\.outerHTML\b/, `${file} uses outerHTML`);
+    assert.doesNotMatch(src, /\bdocument\.write\b/, `${file} uses document.write`);
+    assert.doesNotMatch(src, /\beval\s*\(/, `${file} uses eval(`);
+    assert.doesNotMatch(src, /\bnew\s+Function\b/, `${file} uses new Function`);
+  }
+
+  // URL / URI validator tests
+  assert.equal(isSafeHttpUrl('https://paypal.me/example'), true);
+  assert.equal(isSafeHttpUrl('http://paypal.me/example'), false);
+  assert.equal(isSafeHttpUrl('javascript:alert(1)'), false);
+  assert.equal(isSafeHttpUrl('data:text/html,<script>alert(1)</script>'), false);
+  assert.equal(isSafeHttpUrl('//evil.example/x'), false);
+  assert.equal(isSafeMailto('hello@example.org'), true);
+  assert.equal(isSafeMailto('bad@evil\nBcc:x@y.com'), false);
+  assert.equal(isSafeCryptoUri('ton://transfer/UQ1234567890'), true);
+  assert.equal(isSafeCryptoUri('javascript:alert(1)'), false);
+  assert.equal(isSafeDataImageUrl('data:image/jpeg;base64,AAAA'), true);
+  assert.equal(isSafeDataImageUrl('data:image/svg+xml;base64,AAAA'), false);
+  assert.equal(clampText('a\u0000b\u0007c', 10), 'abc');
+
+  const issueUrl = buildGitHubIssueUrl({
+    repo: 'Prolyxo/seed',
+    category: 'bug',
+    subject: 'Test & <tag>',
+    message: 'Line 1\nLine 2',
+    lang: 'fr',
+  });
+  assert.ok(issueUrl.startsWith('https://github.com/Prolyxo/seed/issues/new?'));
+  assert.ok(buildMailtoUrl({ email: 'a@b.org', subject: 'hi', message: 'yo' }).startsWith('mailto:a@b.org?'));
+
+  // Production config must contain no demo/fake handles
+  assert.equal(SITE_CONFIG.repo, 'Prolyxo/seed');
+  assert.equal(getActiveDonations(SITE_CONFIG).hasAny, false);
+  assert.equal(SITE_CONFIG.contactEmail, '');
+});

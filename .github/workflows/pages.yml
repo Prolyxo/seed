@@ -1,0 +1,59 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  watch:
+    types: [started]
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run unit tests
+        run: node --test tests/unit.test.mjs
+      - name: Assemble static site
+        run: |
+          rm -rf _site
+          mkdir -p _site/data
+          cp index.html config.js LICENSE _site/
+          cp -r css js locales _site/
+          cp data/stats.json _site/data/stats.json
+      - name: Refresh GitHub stars snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          STARS=$(gh api "repos/${{ github.repository }}" --jq '.stargazers_count' 2>/dev/null || echo "")
+          if [[ "$STARS" =~ ^[0-9]+$ ]]; then
+            UPDATED=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+            printf '{"stars": %s, "updatedAt": "%s"}\n' "$STARS" "$UPDATED" > _site/data/stats.json
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

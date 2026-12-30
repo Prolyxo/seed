@@ -1,0 +1,161 @@
+{
+  "code": "fr",
+  "dir": "ltr",
+  "meta": {
+    "title": "seed — Générateur gratuit de sachets de graines en origami",
+    "description": "Créez et imprimez des sachets de graines en origami sans colle depuis votre navigateur. Gratuit, rapide, privé et open source."
+  },
+  "header": {
+    "tagline": "Sachet origami",
+    "language": "Langue",
+    "folding": "Pliage",
+    "contact": "Contact",
+    "tip": "Soutenir",
+    "starLabel": "Étoiler Prolyxo/seed sur GitHub"
+  },
+  "tabs": {
+    "edit": "Éditer",
+    "preview": "Aperçu"
+  },
+  "editor": {
+    "title": "Créer un sachet",
+    "reset": "Réinitialiser",
+    "seedLabel": "Graine",
+    "seedPlaceholder": "Ex. Tomate, Basilic, Papaye…",
+    "autoFillStatus": "{name} reconnue — illustration & conseils pré-remplis",
+    "undoAutoFill": "Annuler",
+    "quickTries": "Exemples :",
+    "illustration": "Illustration",
+    "illustrationMeta": "SVG vectoriel",
+    "uploadPhoto": "Importer une photo",
+    "swapIcon": "Changer",
+    "blankFrame": "Cadre vide",
+    "bwToggle": "Noir & blanc (éco-encre)",
+    "detailsTitle": "Informations au dos",
+    "detailsMeta": "Modifiables",
+    "rowLabelAria": "Libellé ligne {n}",
+    "rowValueAria": "Valeur pour {label}",
+    "rowRemoveAria": "Supprimer la ligne {label}",
+    "dottedPlaceholder": "………… (manuscrit)",
+    "addRow": "+ Ajouter une ligne",
+    "optionsTitle": "Options papier & pliage",
+    "paperFormat": "Format papier",
+    "cutMargin": "Découpe",
+    "margin5": "5 mm pointillé",
+    "margin0": "0 mm bord à bord",
+    "guideStrip": "Imprimer le mini guide de pliage sur la bande de chute",
+    "printBtn": "Imprimer le sachet",
+    "printHint": "Échelle 100 % · Sans marges supplémentaires · Recto seul",
+    "previewCaption": "Aperçu {paper} ({w} × {h} mm) · 1:1 prêt à imprimer"
+  },
+  "presets": {
+    "papaya": "Papaye",
+    "mango": "Mangue",
+    "coriander": "Coriandre"
+  },
+  "bag": {
+    "headline": "Semez",
+    "subtitle": "les graines de",
+    "openLine1": "Dépliez délicatement",
+    "openLine2": "pour ouvrir le sachet",
+    "cornerLine1": "Les graines se trouvent",
+    "cornerLine2": "entre ces deux feuillets",
+    "illustrationPlaceholder": "Illustration",
+    "guideHeading": "GUIDE DE PLIAGE · BANDE À DÉCOUPER (SANS COLLE)"
+  },
+  "fields": {
+    "harvestDate": "Date récolte",
+    "latinName": "Nom",
+    "origin": "Origine",
+    "sowingIndoor": "Semis (sous abri)",
+    "sowingOutdoor": "Semis (pleine terre)",
+    "harvestPeriod": "Récolte",
+    "exposure": "Exposition",
+    "water": "Besoin en eau",
+    "hardiness": "Rusticité"
+  },
+  "care": {
+    "months": ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"],
+    "yearRound": "Toute l'année",
+    "sun": {
+      "full": "Plein soleil",
+      "full_sheltered": "Plein soleil, abrité du vent",
+      "part_shade": "Soleil ou mi-ombre",
+      "shade": "Mi-ombre"
+    },
+    "water": {
+      "low": "Faible (sol drainé)",
+      "moderate": "Modéré (sol drainé)",
+      "high": "Important (sol frais et drainé)"
+    },
+    "hardiness": {
+      "frost_free": "Rentrer dès que T° < 10 °C",
+      "tender": "Sensible au gel",
+      "half_hardy": "Tolère un léger gel",
+      "hardy": "Rustique / vivace",
+      "annual": "Annuelle"
+    }
+  },
+  "folding": {
+    "title": "Guide de pliage origami",
+    "subtitle": "Sans colle, en 6 gestes à partir d'une feuille",
+    "creditPrefix": "Tutoriel original par",
+    "creditAnd": "et",
+    "steps": [
+      { "title": "1. Découper", "desc": "Couper le carré" },
+      { "title": "2. Diagonale", "desc": "Plier en triangle" },
+      { "title": "3. Coin droit", "desc": "Replier au tiers" },
+      { "title": "4. Coin gauche", "desc": "Replier au tiers" },
+      { "title": "5. Bas", "desc": "Replier le rabat" },
+      { "title": "6. Fermer", "desc": "Glisser la pointe" }
+    ]
+  },
+  "icons": {
+    "title": "Choisir une illustration botanique",
+    "subtitle": "Dessins vectoriels SVG inclus hors ligne",
+    "searchLabel": "Filtrer les illustrations",
+    "searchPlaceholder": "Rechercher une plante…"
+  },
+  "tip": {
+    "title": "Soutenir le projet",
+    "subtitle": "Gratuit, sans pub et open source (MIT)",
+    "paypal": "PayPal",
+    "revolut": "Revolut",
+    "cryptoTitle": "Crypto (multichaîne)",
+    "copy": "Copier l'adresse",
+    "copied": "Copiée",
+    "copyFailed": "Copier manuellement",
+    "note": "Les méthodes vides dans config.js sont masquées automatiquement."
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Signaler un bug, proposer une graine ou une traduction",
+    "categoryLabel": "Sujet",
+    "catIdea": "Suggestion / amélioration",
+    "catBug": "Signaler un bug",
+    "catI18n": "Traduction",
+    "catOther": "Autre",
+    "subjectLabel": "Titre",
+    "subjectPlaceholder": "Ex. Ajouter le basilic pourpre",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Décrivez brièvement votre demande…",
+    "submit": "Ouvrir sur GitHub Issues",
+    "emailPrefix": "Pas de compte GitHub ?",
+    "emailLink": "Envoyer par e-mail"
+  },
+  "errors": {
+    "svgBlocked": "Les fichiers SVG sont bloqués par sécurité. Importez un PNG, JPEG ou WebP.",
+    "invalidType": "Format non pris en charge. Choisissez une image PNG, JPEG ou WebP.",
+    "fileTooLarge": "Image trop lourde (10 Mo max).",
+    "decodeFailed": "Impossible de lire cette image. Essayez un autre fichier."
+  },
+  "footer": {
+    "license": "MIT Open Source",
+    "inspiredBy": "Inspiré par",
+    "and": "&",
+    "floreCredit": "Flore (Pepper & Joy)"
+  },
+  "common": {
+    "close": "Fermer"
+  }
+}

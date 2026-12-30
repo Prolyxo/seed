@@ -1,0 +1,161 @@
+{
+  "code": "hi",
+  "dir": "ltr",
+  "meta": {
+    "title": "seed — निःशुल्क ओरिगामी बीज पैकेट जनरेटर",
+    "description": "बिना गोंद के ओरिगामी बीज पेपर बैग सीधे अपने ब्राउज़र से बनाएं और प्रिंट करें। तेज़, निजी और ओपन सोर्स।"
+  },
+  "header": {
+    "tagline": "ओरिगामी बीज बैग",
+    "language": "भाषा",
+    "folding": "मोड़ना",
+    "contact": "संपर्क",
+    "tip": "सहयोग",
+    "starLabel": "GitHub पर Prolyxo/seed को स्टार दें"
+  },
+  "tabs": {
+    "edit": "संपादित",
+    "preview": "पूर्वावलोकन"
+  },
+  "editor": {
+    "title": "बीज बैग बनाएं",
+    "reset": "रीसेट",
+    "seedLabel": "बीज का नाम",
+    "seedPlaceholder": "जैसे टमाटर, तुलसी, पपीता…",
+    "autoFillStatus": "{name} पहचाना गया — चित्र और देखभाल जानकारी भरी गई",
+    "undoAutoFill": "वापस लें",
+    "quickTries": "उदाहरण:",
+    "illustration": "चित्र",
+    "illustrationMeta": "वेक्टर SVG",
+    "uploadPhoto": "फ़ोटो अपलोड",
+    "swapIcon": "बदलें",
+    "blankFrame": "खाली फ्रेम",
+    "bwToggle": "ब्लैक & व्हाइट (स्याही बचत)",
+    "detailsTitle": "पीछे की जानकारी",
+    "detailsMeta": "संपादन योग्य",
+    "rowLabelAria": "पंक्ति {n} शीर्षक",
+    "rowValueAria": "{label} का मान",
+    "rowRemoveAria": "{label} हटाएं",
+    "dottedPlaceholder": "………… (हाथ से लिखें)",
+    "addRow": "+ पंक्ति जोड़ें",
+    "optionsTitle": "पेपर और फोल्डिंग विकल्प",
+    "paperFormat": "पेपर आकार",
+    "cutMargin": "कट गाइड",
+    "margin5": "5 मिमी बिंदीदार",
+    "margin0": "0 मिमी किनारे तक",
+    "guideStrip": "कटे हिस्से पर मिनी फोल्डिंग गाइड प्रिंट करें",
+    "printBtn": "बीज बैग प्रिंट करें",
+    "printHint": "100% स्केल · बिना अतिरिक्त मार्जिन · एकतरफ़ा",
+    "previewCaption": "{paper} पूर्वावलोकन ({w} × {h} मिमी) · 1:1 प्रिंट हेतु तैयार"
+  },
+  "presets": {
+    "papaya": "पपीता",
+    "mango": "आम",
+    "coriander": "धनिया"
+  },
+  "bag": {
+    "headline": "बोएं",
+    "subtitle": "बीज इस पौधे के",
+    "openLine1": "बैग खोलने के लिए",
+    "openLine2": "धीरे से खोलें",
+    "cornerLine1": "बीज इन दोनों",
+    "cornerLine2": "परतों के बीच हैं",
+    "illustrationPlaceholder": "चित्र",
+    "guideHeading": "मोड़ने की गाइड · कटा हिस्सा (बिना गोंद)"
+  },
+  "fields": {
+    "harvestDate": "कटाई तिथि",
+    "latinName": "वानस्पतिक नाम",
+    "origin": "उद्गम",
+    "sowingIndoor": "बुवाई (अंदर)",
+    "sowingOutdoor": "बुवाई (बाहर)",
+    "harvestPeriod": "कटाई",
+    "exposure": "धूप",
+    "water": "पानी",
+    "hardiness": "सहनशीलता"
+  },
+  "care": {
+    "months": ["जन", "फ़र", "मार्च", "अप्रै", "मई", "जून", "जुला", "अग", "सितं", "अक्टू", "नवं", "दिसं"],
+    "yearRound": "साल भर",
+    "sun": {
+      "full": "पूरी धूप",
+      "full_sheltered": "पूरी धूप, हवा से सुरक्षित",
+      "part_shade": "धूप या हल्की छाया",
+      "shade": "हल्की छाया"
+    },
+    "water": {
+      "low": "कम (जल-निकासी वाली मिट्टी)",
+      "moderate": "मध्यम (जल-निकासी वाली मिट्टी)",
+      "high": "अधिक (नम मिट्टी)"
+    },
+    "hardiness": {
+      "frost_free": "10 °C से नीचे अंदर रखें",
+      "tender": "पाले के प्रति संवेदनशील",
+      "half_hardy": "हल्का पाला सहता है",
+      "hardy": "सहनशील / बहुवर्षीय",
+      "annual": "वार्षिक"
+    }
+  },
+  "folding": {
+    "title": "ओरिगामी मोड़ने की गाइड",
+    "subtitle": "बिना गोंद के एक कागज़ से 6 आसान चरण",
+    "creditPrefix": "मूल ट्यूटोरियल:",
+    "creditAnd": "और",
+    "steps": [
+      { "title": "1. काटें", "desc": "वर्ग काटें" },
+      { "title": "2. विकर्ण", "desc": "त्रिभुज बनाएं" },
+      { "title": "3. दायां", "desc": "एक-तिहाई मोड़ें" },
+      { "title": "4. बायां", "desc": "एक-तिहाई मोड़ें" },
+      { "title": "5. नीचे", "desc": "ऊपर मोड़ें" },
+      { "title": "6. बंद", "desc": "नोक अंदर डालें" }
+    ]
+  },
+  "icons": {
+    "title": "पौधे का चित्र चुनें",
+    "subtitle": "ऑफ़लाइन वेक्टर SVG चित्र",
+    "searchLabel": "चित्र खोजें",
+    "searchPlaceholder": "पौधे का नाम लिखें…"
+  },
+  "tip": {
+    "title": "परियोजना को सहयोग दें",
+    "subtitle": "निःशुल्क, विज्ञापन-मुक्त, MIT ओपन सोर्स",
+    "paypal": "PayPal",
+    "revolut": "Revolut",
+    "cryptoTitle": "Crypto (मल्टीचेन)",
+    "copy": "पता कॉपी करें",
+    "copied": "कॉपी हो गया",
+    "copyFailed": "मैन्युअल रूप से कॉपी करें",
+    "note": "config.js में खाली रखे गए विकल्प अपने-आप छुप जाते हैं।"
+  },
+  "contact": {
+    "title": "संपर्क",
+    "subtitle": "बग बताएं, बीज सुझाएं या अनुवाद में मदद करें",
+    "categoryLabel": "विषय",
+    "catIdea": "सुझाव / सुधार",
+    "catBug": "बग रिपोर्ट",
+    "catI18n": "अनुवाद",
+    "catOther": "अन्य",
+    "subjectLabel": "शीर्षक",
+    "subjectPlaceholder": "जैसे: बैंगनी तुलसी जोड़ें",
+    "messageLabel": "संदेश",
+    "messagePlaceholder": "अपना संदेश संक्षेप में लिखें…",
+    "submit": "GitHub Issues पर खोलें",
+    "emailPrefix": "GitHub खाता नहीं है?",
+    "emailLink": "ईमेल भेजें"
+  },
+  "errors": {
+    "svgBlocked": "सुरक्षा के लिए SVG फ़ाइलें अवरुद्ध हैं। PNG, JPEG या WebP अपलोड करें।",
+    "invalidType": "असमर्थित फ़ाइल। PNG, JPEG या WebP छवि चुनें।",
+    "fileTooLarge": "छवि बहुत बड़ी है (अधिकतम 10 MB)।",
+    "decodeFailed": "छवि पढ़ी नहीं जा सकी। दूसरी फ़ाइल आज़माएं।"
+  },
+  "footer": {
+    "license": "MIT ओपन सोर्स",
+    "inspiredBy": "प्रेरणा:",
+    "and": "और",
+    "floreCredit": "Flore (Pepper & Joy)"
+  },
+  "common": {
+    "close": "बंद करें"
+  }
+}

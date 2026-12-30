@@ -1,0 +1,161 @@
+{
+  "code": "it",
+  "dir": "ltr",
+  "meta": {
+    "title": "seed — Generatore gratuito di bustine di semi in origami",
+    "description": "Crea e stampa bustine di semi in origami senza colla direttamente dal browser. Gratis, veloce, privato e open source."
+  },
+  "header": {
+    "tagline": "Bustina origami",
+    "language": "Lingua",
+    "folding": "Piegatura",
+    "contact": "Contatti",
+    "tip": "Sostieni",
+    "starLabel": "Metti una stella a Prolyxo/seed su GitHub"
+  },
+  "tabs": {
+    "edit": "Modifica",
+    "preview": "Anteprima"
+  },
+  "editor": {
+    "title": "Crea una bustina",
+    "reset": "Reimposta",
+    "seedLabel": "Nome del seme",
+    "seedPlaceholder": "Es. Pomodoro, Basilico, Papaya…",
+    "autoFillStatus": "{name} riconosciuta — illustrazione e note inserite",
+    "undoAutoFill": "Annulla",
+    "quickTries": "Esempi:",
+    "illustration": "Illustrazione",
+    "illustrationMeta": "SVG vettoriale",
+    "uploadPhoto": "Carica foto",
+    "swapIcon": "Cambia",
+    "blankFrame": "Riquadro vuoto",
+    "bwToggle": "Bianco e nero (risparmio inchiostro)",
+    "detailsTitle": "Dettagli sul retro",
+    "detailsMeta": "Modificabili",
+    "rowLabelAria": "Etichetta riga {n}",
+    "rowValueAria": "Valore per {label}",
+    "rowRemoveAria": "Rimuovi riga {label}",
+    "dottedPlaceholder": "………… (a mano)",
+    "addRow": "+ Aggiungi riga",
+    "optionsTitle": "Opzioni carta e piega",
+    "paperFormat": "Formato carta",
+    "cutMargin": "Linea di taglio",
+    "margin5": "5 mm tratteggiato",
+    "margin0": "0 mm fino al bordo",
+    "guideStrip": "Stampa la miniguida di piegatura sulla striscia di scarto",
+    "printBtn": "Stampa bustina",
+    "printHint": "Scala 100% · Nessun margine extra · Solo fronte",
+    "previewCaption": "Anteprima {paper} ({w} × {h} mm) · 1:1 pronta per la stampa"
+  },
+  "presets": {
+    "papaya": "Papaya",
+    "mango": "Mango",
+    "coriander": "Coriandolo"
+  },
+  "bag": {
+    "headline": "Semina",
+    "subtitle": "i semi di",
+    "openLine1": "Apri delicatamente",
+    "openLine2": "per estrarre i semi",
+    "cornerLine1": "I semi si trovano",
+    "cornerLine2": "tra questi due fogli",
+    "illustrationPlaceholder": "Illustrazione",
+    "guideHeading": "GUIDA DI PIEGATURA · STRISCIA DA TAGLIARE (SENZA COLLA)"
+  },
+  "fields": {
+    "harvestDate": "Data raccolta",
+    "latinName": "Nome latino",
+    "origin": "Origine",
+    "sowingIndoor": "Semina (protetta)",
+    "sowingOutdoor": "Semina (aperto)",
+    "harvestPeriod": "Raccolta",
+    "exposure": "Esposizione",
+    "water": "Acqua",
+    "hardiness": "Rusticità"
+  },
+  "care": {
+    "months": ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"],
+    "yearRound": "Tutto l'anno",
+    "sun": {
+      "full": "Pieno sole",
+      "full_sheltered": "Pieno sole, riparato dal vento",
+      "part_shade": "Sole o mezz'ombra",
+      "shade": "Mezz'ombra"
+    },
+    "water": {
+      "low": "Poca (terreno drenato)",
+      "moderate": "Moderata (terreno drenato)",
+      "high": "Regolare (umido e drenato)"
+    },
+    "hardiness": {
+      "frost_free": "Riparare se T° < 10 °C",
+      "tender": "Sensibile al gelo",
+      "half_hardy": "Tollera gelate leggere",
+      "hardy": "Rustica / perenne",
+      "annual": "Annuale"
+    }
+  },
+  "folding": {
+    "title": "Guida di piegatura origami",
+    "subtitle": "Senza colla, in 6 passaggi da un foglio",
+    "creditPrefix": "Tutorial originale di",
+    "creditAnd": "e",
+    "steps": [
+      { "title": "1. Taglia", "desc": "Taglia il quadrato" },
+      { "title": "2. Diagonale", "desc": "Piega a triangolo" },
+      { "title": "3. Destra", "desc": "Piega a un terzo" },
+      { "title": "4. Sinistra", "desc": "Piega a un terzo" },
+      { "title": "5. Basso", "desc": "Solleva il lembo" },
+      { "title": "6. Chiudi", "desc": "Inserisci la punta" }
+    ]
+  },
+  "icons": {
+    "title": "Scegli illustrazione botanica",
+    "subtitle": "SVG vettoriali disponibili offline",
+    "searchLabel": "Filtra illustrazioni",
+    "searchPlaceholder": "Cerca pianta…"
+  },
+  "tip": {
+    "title": "Sostieni il progetto",
+    "subtitle": "Gratuito, senza pubblicità e open source MIT",
+    "paypal": "PayPal",
+    "revolut": "Revolut",
+    "cryptoTitle": "Crypto (multichain)",
+    "copy": "Copia indirizzo",
+    "copied": "Copiato",
+    "copyFailed": "Copia manualmente",
+    "note": "I metodi vuoti in config.js vengono nascosti automaticamente."
+  },
+  "contact": {
+    "title": "Contatti",
+    "subtitle": "Segnala un bug, proponi un seme o una traduzione",
+    "categoryLabel": "Argomento",
+    "catIdea": "Suggerimento / miglioramento",
+    "catBug": "Segnalazione bug",
+    "catI18n": "Traduzione",
+    "catOther": "Altro",
+    "subjectLabel": "Titolo",
+    "subjectPlaceholder": "Es. Aggiungi basilico rosso",
+    "messageLabel": "Messaggio",
+    "messagePlaceholder": "Descrivi brevemente la tua richiesta…",
+    "submit": "Apri su GitHub Issues",
+    "emailPrefix": "Non hai un account GitHub?",
+    "emailLink": "Invia via e-mail"
+  },
+  "errors": {
+    "svgBlocked": "I file SVG sono bloccati per sicurezza. Carica PNG, JPEG o WebP.",
+    "invalidType": "Formato non supportato. Scegli PNG, JPEG o WebP.",
+    "fileTooLarge": "Immagine troppo grande (max 10 MB).",
+    "decodeFailed": "Impossibile leggere l'immagine."
+  },
+  "footer": {
+    "license": "MIT Open Source",
+    "inspiredBy": "Ispirato a",
+    "and": "e",
+    "floreCredit": "Flore (Pepper & Joy)"
+  },
+  "common": {
+    "close": "Chiudi"
+  }
+}

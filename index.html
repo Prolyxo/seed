@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light">
+  <title>seed — Free origami seed bag generator</title>
+  <meta name="description" content="Create and print glue-free origami seed paper bags directly from your browser. Free, fast, private, and open source.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-mobile-tab="edit">
+  <div id="app-shell">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">❧</span>
+        <span class="brand-name">seed</span>
+        <span class="brand-tagline" data-i18n="header.tagline">Origami seed bag</span>
+      </div>
+
+      <nav class="header-nav" aria-label="Main navigation">
+        <label class="visually-hidden" for="lang-select" data-i18n="header.language">Language</label>
+        <select id="lang-select" class="lang-select" name="lang" aria-label="Language"></select>
+
+        <button type="button" class="nav-btn" data-open-dialog="dialog-folding" aria-label="Folding guide">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v10H2zM2 3l6 6m6-6L8 9m0 0v4" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+          <span class="nav-label" data-i18n="header.folding">Folding</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-open-dialog="dialog-contact" aria-label="Contact">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M2.5 4.2L8 8.5l5.5-4.3" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+          <span class="nav-label" data-i18n="header.contact">Contact</span>
+        </button>
+
+        <button type="button" id="btn-tip-nav" class="nav-btn" data-open-dialog="dialog-tip" aria-label="Support" hidden>
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13s-5-3.1-5-6.6A2.9 2.9 0 0 1 8 4.6a2.9 2.9 0 0 1 5 1.8C13 9.9 8 13 8 13Z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+          <span class="nav-label" data-i18n="header.tip">Support</span>
+        </button>
+
+        <a id="github-star-link" class="github-pill" href="https://github.com/Prolyxo/seed" target="_blank" rel="noopener noreferrer" aria-label="Star Prolyxo/seed on GitHub">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .6a7.4 7.4 0 0 0-2.34 14.42c.37.07.5-.16.5-.36v-1.26c-2.05.45-2.48-.99-2.48-.99-.33-.85-.82-1.08-.82-1.08-.67-.46.05-.45.05-.45.74.05 1.13.76 1.13.76.66 1.13 1.73.8 2.15.61.07-.48.26-.8.47-.99-1.64-.19-3.36-.82-3.36-3.64 0-.8.29-1.46.76-1.97-.08-.19-.33-.94.07-1.95 0 0 .62-.2 2.03.75a7.06 7.06 0 0 1 3.7 0c1.4-.95 2.02-.75 2.02-.75.4 1.01.15 1.76.07 1.95.48.51.76 1.17.76 1.97 0 2.83-1.72 3.45-3.36 3.63.26.23.5.68.5 1.37v2.03c0 .2.14.43.51.36A7.4 7.4 0 0 0 8 .6Z" fill="currentColor"/></svg>
+          <span class="star-symbol" aria-hidden="true">★</span>
+          <span id="star-count" class="star-count">0</span>
+        </a>
+      </nav>
+    </header>
+
+    <div class="mobile-tabs" role="tablist" aria-label="View mode">
+      <button type="button" role="tab" id="tab-edit" class="mobile-tab" aria-selected="true" aria-controls="panel-editor" data-i18n="tabs.edit">Edit</button>
+      <button type="button" role="tab" id="tab-preview" class="mobile-tab" aria-selected="false" aria-controls="panel-preview" data-i18n="tabs.preview">Preview</button>
+    </div>
+
+    <main class="workspace">
+      <section id="panel-editor" class="editor-panel" aria-labelledby="editor-heading">
+        <form id="seed-form" class="editor-scroll" action="#" method="get">
+          <div class="editor-header-row">
+            <h1 id="editor-heading" class="panel-title" data-i18n="editor.title">Create a seed bag</h1>
+            <button type="button" id="btn-reset" class="text-btn" data-i18n="editor.reset">Reset</button>
+          </div>
+
+          <div class="field-group">
+            <label for="seed-name" class="field-label" data-i18n="editor.seedLabel">Seed name</label>
+            <input type="text" id="seed-name" name="seed_name" maxlength="60" autocomplete="off" spellcheck="true" enterkeyhint="next" class="input-lg" placeholder="e.g. Tomato, Basil, Papaya…">
+
+            <div id="autofill-banner" class="autofill-note" role="status" aria-live="polite" hidden>
+              <span class="autofill-dot" aria-hidden="true">✦</span>
+              <span id="autofill-text" class="autofill-text"></span>
+              <button type="button" id="btn-undo-autofill" class="autofill-undo" data-i18n="editor.undoAutoFill">Undo</button>
+            </div>
+
+            <div class="preset-row" role="group" aria-label="Quick examples">
+              <span class="preset-hint" data-i18n="editor.quickTries">Try:</span>
+              <button type="button" class="preset-btn" data-preset="papaya" data-i18n="presets.papaya">Papaya</button>
+              <button type="button" class="preset-btn" data-preset="mango" data-i18n="presets.mango">Mango</button>
+              <button type="button" class="preset-btn" data-preset="coriander" data-i18n="presets.coriander">Coriander</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <span class="field-label" data-i18n="editor.illustration">Illustration</span>
+              <span class="field-meta" data-i18n="editor.illustrationMeta">Vector SVG</span>
+            </div>
+            <div class="illustration-bar">
+              <div class="thumb-frame" id="thumb-frame" aria-hidden="true"></div>
+              <div class="illustration-actions">
+                <div class="btn-pair">
+                  <button type="button" id="btn-upload-photo" class="ghost-btn" data-i18n="editor.uploadPhoto">Upload photo</button>
+                  <button type="button" id="btn-swap-icon" class="ghost-btn" data-i18n="editor.swapIcon">Swap icon</button>
+                  <button type="button" id="btn-blank-frame" class="ghost-btn" data-i18n="editor.blankFrame">Blank frame</button>
+                </div>
+                <input type="file" id="photo-input" class="visually-hidden" accept="image/png,image/jpeg,image/webp,image/gif,image/avif">
+                <label class="inline-check">
+                  <input type="checkbox" id="opt-bw" name="bw">
+                  <span data-i18n="editor.bwToggle">Black &amp; white (ink-saver)</span>
+                </label>
+              </div>
+            </div>
+            <p id="upload-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <fieldset class="details-fieldset">
+            <legend class="field-label-row fieldset-legend">
+              <span data-i18n="editor.detailsTitle">Back-card details</span>
+              <span class="field-meta" data-i18n="editor.detailsMeta">Editable</span>
+            </legend>
+            <div id="details-list" class="details-list"></div>
+            <button type="button" id="btn-add-row" class="add-row-btn" data-i18n="editor.addRow">+ Add row</button>
+          </fieldset>
+
+          <details class="options-disclosure">
+            <summary class="options-summary">
+              <span data-i18n="editor.optionsTitle">Paper &amp; folding options</span>
+              <span id="options-summary-meta" class="options-summary-meta">A4 · 5 mm</span>
+            </summary>
+            <div class="options-body">
+              <div class="field-group-sm">
+                <label for="paper-select" class="sub-label" data-i18n="editor.paperFormat">Paper format</label>
+                <select id="paper-select" name="paper" class="input-std">
+                  <option value="a4">A4 (210 × 297 mm)</option>
+                  <option value="a3">A3 (297 × 420 mm)</option>
+                  <option value="a5">A5 (148 × 210 mm)</option>
+                  <option value="letter">US Letter (215.9 × 279.4 mm)</option>
+                  <option value="legal">US Legal (215.9 × 355.6 mm)</option>
+                </select>
+              </div>
+              <fieldset class="radio-group">
+                <legend class="sub-label" data-i18n="editor.cutMargin">Cut guide</legend>
+                <label class="radio-chip">
+                  <input type="radio" name="margin" value="5" checked>
+                  <span data-i18n="editor.margin5">5 mm dotted square</span>
+                </label>
+                <label class="radio-chip">
+                  <input type="radio" name="margin" value="0">
+                  <span data-i18n="editor.margin0">0 mm edge-to-edge</span>
+                </label>
+              </fieldset>
+              <label class="inline-check">
+                <input type="checkbox" id="opt-guide-strip" name="guide_strip" checked>
+                <span data-i18n="editor.guideStrip">Print mini folding guide on cut-off strip</span>
+              </label>
+            </div>
+          </details>
+        </form>
+
+        <div class="editor-cta">
+          <button type="button" id="btn-print" class="primary-btn">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 5V2h8v3M4 11H2.5A1.5 1.5 0 0 1 1 9.5v-3A1.5 1.5 0 0 1 2.5 5h11A1.5 1.5 0 0 1 15 6.5v3a1.5 1.5 0 0 1-1.5 1.5H12M4 9h8v5H4z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+            <span data-i18n="editor.printBtn">Print seed bag</span>
+            <kbd id="shortcut-kbd" class="shortcut-kbd">Ctrl+P</kbd>
+          </button>
+          <p class="print-hint" data-i18n="editor.printHint">Scale 100% · No extra margins · Single-sided</p>
+        </div>
+      </section>
+
+      <section id="panel-preview" class="preview-panel" aria-label="Printable sheet preview">
+        <div class="preview-stage">
+          <figure class="paper-figure">
+            <div class="paper-sheet" id="paper-sheet"></div>
+            <figcaption id="paper-caption" class="paper-caption">A4 preview (210 × 297 mm) · 1:1 print ready</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <span data-i18n="footer.license">MIT Open Source</span> ·
+        <a id="footer-repo-link" href="https://github.com/Prolyxo/seed" target="_blank" rel="noopener noreferrer">Prolyxo/seed</a> ·
+        <span data-i18n="footer.inspiredBy">Inspired by</span>
+        <a href="https://www.queenforaday.fr/blog-mariage/diy-mariage/diy-les-sachets-de-graines-simplissimes-en-origami/" target="_blank" rel="noopener noreferrer">Queen For A Day</a>
+        <span data-i18n="footer.and">&amp;</span>
+        <span data-i18n="footer.floreCredit">Flore (Pepper &amp; Joy)</span>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Native Dialog: Origami Folding Guide -->
+  <dialog id="dialog-folding" class="app-dialog dialog-wide" closedby="any" aria-labelledby="folding-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <div>
+          <h2 id="folding-title" class="dialog-title" data-i18n="folding.title">Origami folding guide</h2>
+          <p class="dialog-subtitle" data-i18n="folding.subtitle">No glue needed — 6 quick folds from one sheet</p>
+        </div>
+        <button type="button" class="icon-close" data-close-dialog aria-label="Close">×</button>
+      </div>
+      <div class="folding-steps-grid" id="modal-folding-steps"></div>
+      <p class="dialog-footnote">
+        <span data-i18n="folding.creditPrefix">Original tutorial by</span>
+        <a href="https://www.queenforaday.fr/blog-mariage/diy-mariage/diy-les-sachets-de-graines-simplissimes-en-origami/" target="_blank" rel="noopener noreferrer">Queen For A Day</a>
+        <span data-i18n="folding.creditAnd">and</span>
+        <span data-i18n="footer.floreCredit">Flore (Pepper &amp; Joy)</span>.
+      </p>
+    </div>
+  </dialog>
+
+  <!-- Native Dialog: Botanical Illustration Picker (lazy populated) -->
+  <dialog id="dialog-icons" class="app-dialog dialog-wide" closedby="any" aria-labelledby="icons-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <div>
+          <h2 id="icons-title" class="dialog-title" data-i18n="icons.title">Choose botanical illustration</h2>
+          <p class="dialog-subtitle" data-i18n="icons.subtitle">Vector line-art SVGs embedded offline</p>
+        </div>
+        <button type="button" class="icon-close" data-close-dialog aria-label="Close">×</button>
+      </div>
+      <div class="field-group-sm">
+        <label for="icon-search" class="visually-hidden" data-i18n="icons.searchLabel">Filter illustrations</label>
+        <input type="search" id="icon-search" class="input-std" placeholder="Search seed or plant…">
+      </div>
+      <div id="icon-picker-grid" class="icon-picker-grid"></div>
+    </div>
+  </dialog>
+
+  <!-- Native Dialog: Support / Tip -->
+  <dialog id="dialog-tip" class="app-dialog" closedby="any" aria-labelledby="tip-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <div>
+          <h2 id="tip-title" class="dialog-title" data-i18n="tip.title">Support this project</h2>
+          <p class="dialog-subtitle" data-i18n="tip.subtitle">Free, ad-free, and MIT open source</p>
+        </div>
+        <button type="button" class="icon-close" data-close-dialog aria-label="Close">×</button>
+      </div>
+      <div id="tip-links" class="tip-buttons"></div>
+      <div id="crypto-section" class="crypto-box" hidden>
+        <div class="crypto-info">
+          <div class="crypto-head">
+            <span class="crypto-label" data-i18n="tip.cryptoTitle">Crypto (multichain)</span>
+          </div>
+          <div id="crypto-chains" class="chain-tabs" hidden></div>
+          <code class="crypto-addr" id="crypto-address"></code>
+          <div class="crypto-actions">
+            <button type="button" class="ghost-btn btn-sm" id="btn-copy-crypto" data-i18n="tip.copy">Copy address</button>
+            <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="qr-box" id="qr-container"></div>
+      </div>
+      <p class="dialog-footnote" data-i18n="tip.note">Empty methods in config.js are hidden automatically.</p>
+    </div>
+  </dialog>
+
+  <!-- Native Dialog: Contact (GitHub Issues + optional mailto) -->
+  <dialog id="dialog-contact" class="app-dialog" closedby="any" aria-labelledby="contact-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <div>
+          <h2 id="contact-title" class="dialog-title" data-i18n="contact.title">Contact</h2>
+          <p class="dialog-subtitle" data-i18n="contact.subtitle">Report a bug, suggest a seed, or help translate</p>
+        </div>
+        <button type="button" class="icon-close" data-close-dialog aria-label="Close">×</button>
+      </div>
+      <form id="contact-form" class="contact-form" method="dialog">
+        <div class="field-group-sm">
+          <label for="contact-type" class="sub-label" data-i18n="contact.categoryLabel">Topic</label>
+          <select id="contact-type" name="type" class="input-std">
+            <option value="idea" data-i18n="contact.catIdea">Suggestion / improvement</option>
+            <option value="bug" data-i18n="contact.catBug">Bug report</option>
+            <option value="i18n" data-i18n="contact.catI18n">Translation</option>
+            <option value="other" data-i18n="contact.catOther">Other</option>
+          </select>
+        </div>
+        <div class="field-group-sm">
+          <label for="contact-subject" class="sub-label" data-i18n="contact.subjectLabel">Subject</label>
+          <input type="text" id="contact-subject" name="subject" maxlength="120" class="input-std" placeholder="e.g. Add purple basil">
+        </div>
+        <div class="field-group-sm">
+          <label for="contact-message" class="sub-label" data-i18n="contact.messageLabel">Message</label>
+          <textarea id="contact-message" name="message" rows="3" maxlength="2000" class="input-std" placeholder="Briefly describe your request…"></textarea>
+        </div>
+        <a id="contact-submit-link" class="primary-btn btn-compact link-btn" href="https://github.com/Prolyxo/seed/issues/new" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="contact.submit">Open on GitHub Issues</span>
+          <span class="dir-arrow" aria-hidden="true">→</span>
+        </a>
+      </form>
+      <p id="contact-email-row" class="dialog-footnote" hidden>
+        <span data-i18n="contact.emailPrefix">No GitHub account?</span>
+        <a id="contact-email-link" href="mailto:" data-i18n="contact.emailLink">Send by email</a>
+      </p>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

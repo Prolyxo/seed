@@ -1,0 +1,161 @@
+{
+  "code": "de",
+  "dir": "ltr",
+  "meta": {
+    "title": "seed — Kostenloser Origami-Samentütchen-Generator",
+    "description": "Erstelle und drucke klebefreie Origami-Samentüten direkt im Browser. Kostenlos, schnell, privat und Open Source."
+  },
+  "header": {
+    "tagline": "Origami-Samentüte",
+    "language": "Sprache",
+    "folding": "Falten",
+    "contact": "Kontakt",
+    "tip": "Unterstützen",
+    "starLabel": "Prolyxo/seed auf GitHub markieren"
+  },
+  "tabs": {
+    "edit": "Bearbeiten",
+    "preview": "Vorschau"
+  },
+  "editor": {
+    "title": "Samentüte erstellen",
+    "reset": "Zurücksetzen",
+    "seedLabel": "Samenname",
+    "seedPlaceholder": "z. B. Tomate, Basilikum, Papaya…",
+    "autoFillStatus": "{name} erkannt — Illustration & Pflege ergänzt",
+    "undoAutoFill": "Rückgängig",
+    "quickTries": "Beispiele:",
+    "illustration": "Illustration",
+    "illustrationMeta": "Vektor-SVG",
+    "uploadPhoto": "Foto hochladen",
+    "swapIcon": "Wechseln",
+    "blankFrame": "Leerer Rahmen",
+    "bwToggle": "Schwarz-Weiß (Tintensparmodus)",
+    "detailsTitle": "Rückseiten-Infos",
+    "detailsMeta": "Bearbeitbar",
+    "rowLabelAria": "Bezeichnung Zeile {n}",
+    "rowValueAria": "Wert für {label}",
+    "rowRemoveAria": "Zeile {label} entfernen",
+    "dottedPlaceholder": "………… (handschriftlich)",
+    "addRow": "+ Zeile hinzufügen",
+    "optionsTitle": "Papier- & Faltoptionen",
+    "paperFormat": "Papierformat",
+    "cutMargin": "Schnittlinie",
+    "margin5": "5 mm gepunktet",
+    "margin0": "0 mm randlos",
+    "guideStrip": "Mini-Faltanleitung auf dem Abschnitt drucken",
+    "printBtn": "Samentüte drucken",
+    "printHint": "Skalierung 100 % · Keine Zusatzränder · Einseitig",
+    "previewCaption": "{paper}-Vorschau ({w} × {h} mm) · 1:1 druckbereit"
+  },
+  "presets": {
+    "papaya": "Papaya",
+    "mango": "Mango",
+    "coriander": "Koriander"
+  },
+  "bag": {
+    "headline": "Säe",
+    "subtitle": "die Samen von",
+    "openLine1": "Behutsam auffalten",
+    "openLine2": "um die Tüte zu öffnen",
+    "cornerLine1": "Die Samen liegen",
+    "cornerLine2": "zwischen diesen Lagen",
+    "illustrationPlaceholder": "Illustration",
+    "guideHeading": "FALTANLEITUNG · ABSCHNITT (OHNE KLEBER)"
+  },
+  "fields": {
+    "harvestDate": "Erntedatum",
+    "latinName": "Botanischer Name",
+    "origin": "Herkunft",
+    "sowingIndoor": "Aussaat (drinnen)",
+    "sowingOutdoor": "Aussaat (Freiland)",
+    "harvestPeriod": "Erntezeit",
+    "exposure": "Standort",
+    "water": "Wasserbedarf",
+    "hardiness": "Winterhärte"
+  },
+  "care": {
+    "months": ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
+    "yearRound": "Ganzjährig",
+    "sun": {
+      "full": "Vollsonnig",
+      "full_sheltered": "Sonnig, windgeschützt",
+      "part_shade": "Sonne bis Halbschatten",
+      "shade": "Halbschatten"
+    },
+    "water": {
+      "low": "Gering (durchlässig)",
+      "moderate": "Mäßig (durchlässig)",
+      "high": "Regelmäßig (feucht & locker)"
+    },
+    "hardiness": {
+      "frost_free": "Ab < 10 °C ins Haus",
+      "tender": "Frostempfindlich",
+      "half_hardy": "Leichter Frost möglich",
+      "hardy": "Winterhart / mehrjährig",
+      "annual": "Einjährig"
+    }
+  },
+  "folding": {
+    "title": "Origami-Faltanleitung",
+    "subtitle": "Ohne Kleber, in 6 Schritten aus einem Blatt",
+    "creditPrefix": "Originalanleitung von",
+    "creditAnd": "und",
+    "steps": [
+      { "title": "1. Schneiden", "desc": "Quadrat abschneiden" },
+      { "title": "2. Diagonal", "desc": "Zum Dreieck falten" },
+      { "title": "3. Rechts", "desc": "Auf ein Drittel falten" },
+      { "title": "4. Links", "desc": "Auf ein Drittel falten" },
+      { "title": "5. Unten", "desc": "Lasche hochklappen" },
+      { "title": "6. Schließen", "desc": "Spitze einstecken" }
+    ]
+  },
+  "icons": {
+    "title": "Botanische Illustration wählen",
+    "subtitle": "Offline integrierte Vektor-SVGs",
+    "searchLabel": "Illustrationen filtern",
+    "searchPlaceholder": "Pflanze suchen…"
+  },
+  "tip": {
+    "title": "Projekt unterstützen",
+    "subtitle": "Kostenlos, werbefrei und MIT Open Source",
+    "paypal": "PayPal",
+    "revolut": "Revolut",
+    "cryptoTitle": "Crypto (Multichain)",
+    "copy": "Adresse kopieren",
+    "copied": "Kopiert",
+    "copyFailed": "Manuell kopieren",
+    "note": "Leere Einträge in config.js werden automatisch ausgeblendet."
+  },
+  "contact": {
+    "title": "Kontakt",
+    "subtitle": "Fehler melden, Samen vorschlagen oder übersetzen",
+    "categoryLabel": "Thema",
+    "catIdea": "Vorschlag / Verbesserung",
+    "catBug": "Fehlerbericht",
+    "catI18n": "Übersetzung",
+    "catOther": "Sonstiges",
+    "subjectLabel": "Titel",
+    "subjectPlaceholder": "z. B. Rotes Basilikum hinzufügen",
+    "messageLabel": "Nachricht",
+    "messagePlaceholder": "Beschreibe kurz dein Anliegen…",
+    "submit": "Auf GitHub Issues öffnen",
+    "emailPrefix": "Kein GitHub-Konto?",
+    "emailLink": "Per E-Mail senden"
+  },
+  "errors": {
+    "svgBlocked": "SVG-Dateien sind aus Sicherheitsgründen gesperrt. Bitte PNG, JPEG oder WebP wählen.",
+    "invalidType": "Nicht unterstütztes Format. Bitte PNG, JPEG oder WebP wählen.",
+    "fileTooLarge": "Bild ist zu groß (max. 10 MB).",
+    "decodeFailed": "Bild konnte nicht gelesen werden."
+  },
+  "footer": {
+    "license": "MIT Open Source",
+    "inspiredBy": "Inspiriert von",
+    "and": "&",
+    "floreCredit": "Flore (Pepper & Joy)"
+  },
+  "common": {
+    "close": "Schließen"
+  }
+}
