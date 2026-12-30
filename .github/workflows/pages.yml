@@ -34,7 +34,7 @@ jobs:
           mkdir -p _site/data
           cp index.html config.js LICENSE _site/
           cp -r css js locales _site/
-          cp data/stats.json _site/data/stats.json
+          cp -r data/* _site/data/
       - name: Refresh GitHub stars snapshot
         env:
           GH_TOKEN: ${{ github.token }}

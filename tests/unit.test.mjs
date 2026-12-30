@@ -301,8 +301,14 @@ test('security: strict CSP, zero unsafe DOM sinks, URL validation, clean product
 
   assert.ok(buildMailtoUrl({ email: 'a@b.org', subject: 'hi', message: 'yo' }).startsWith('mailto:a@b.org?'));
 
-  // Production config must contain no demo/fake handles
+  // Production config must contain valid URLs / crypto addresses and no demo placeholders
   assert.equal(SITE_CONFIG.repo, 'Prolyxo/seed');
-  assert.equal(getActiveDonations(SITE_CONFIG).hasAny, false);
+  const prodDonations = getActiveDonations(SITE_CONFIG);
+  assert.equal(prodDonations.hasAny, true);
+  assert.equal(prodDonations.paypal, 'https://www.paypal.me/inertie00');
+  assert.equal(prodDonations.revolut, 'https://revolut.me/volutt');
+  assert.equal(prodDonations.paypalQr, './data/qr/paypal.jpg');
+  assert.equal(prodDonations.revolutQr, './data/qr/revolut.jpg');
+  assert.deepEqual(prodDonations.crypto.map((c) => c.label), ['TON', 'ETH', 'BSC / BNB', 'SOL', 'BTC']);
   assert.equal(SITE_CONFIG.contactEmail, '');
 });

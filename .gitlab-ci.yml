@@ -18,7 +18,7 @@ pages:
     - mkdir -p public/data
     - cp index.html config.js LICENSE public/
     - cp -r css js locales public/
-    - cp data/stats.json public/data/stats.json
+    - cp -r data/* public/data/
     - |
       node -e "
       const fs = require('node:fs');

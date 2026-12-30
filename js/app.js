@@ -560,7 +560,7 @@ function setupTipDialog() {
   const linksContainer = document.getElementById('tip-links');
   linksContainer.replaceChildren();
 
-  const addPayLink = (labelKey, url) => {
+  const addPayLink = (labelKey, url, qrUrl = '') => {
     if (!url) return;
     let displayHost = url;
     try {
@@ -569,6 +569,7 @@ function setupTipDialog() {
     } catch {
       // Keep url
     }
+    const row = makeEl('div', { class: 'pay-row' });
     const a = makeEl('a', {
       class: 'pay-btn',
       href: url,
@@ -579,11 +580,29 @@ function setupTipDialog() {
       makeEl('span', { class: 'pay-name' }, t(activeLocale, labelKey)),
       makeEl('span', { class: 'pay-handle' }, `${displayHost} ↗`),
     );
-    linksContainer.appendChild(a);
+    row.appendChild(a);
+
+    if (qrUrl) {
+      const details = makeEl('details', { class: 'pay-qr-disclosure' });
+      details.appendChild(makeEl('summary', { class: 'pay-qr-toggle' }, 'QR'));
+      const imgWrap = makeEl('div', { class: 'pay-qr-wrap' });
+      const img = makeEl('img', {
+        src: qrUrl,
+        alt: `${t(activeLocale, labelKey)} QR code`,
+        width: '164',
+        height: '164',
+        loading: 'lazy',
+      });
+      imgWrap.appendChild(img);
+      details.appendChild(imgWrap);
+      row.appendChild(details);
+    }
+
+    linksContainer.appendChild(row);
   };
 
-  addPayLink('tip.paypal', activeDonations.paypal);
-  addPayLink('tip.revolut', activeDonations.revolut);
+  addPayLink('tip.paypal', activeDonations.paypal, activeDonations.paypalQr);
+  addPayLink('tip.revolut', activeDonations.revolut, activeDonations.revolutQr);
 
   const cryptoSection = document.getElementById('crypto-section');
   if (activeDonations.crypto.length > 0) {

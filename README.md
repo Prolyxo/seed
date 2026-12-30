@@ -2,7 +2,7 @@
 
 Free, open-source, privacy-first online **origami seed paper bag generator** — built purely with native web standards and GitHub Pages.
 
-**Live app:** https://prolyxo.github.io/seed/
+**Live app:** https://seed-95a149.gitlab.io/ *(mirror: [GitHub](https://github.com/Prolyxo/seed))*
 
 ## Screenshots
 

@@ -239,10 +239,10 @@ async function run() {
     assert.equal(srvProd.requests.some((r) => r.includes('botanical-art.js')), false, 'Art library must be lazy loaded');
     assert.equal(srvProd.requests.some((r) => r.includes('qr-svg.js')), false, 'QR encoder must be lazy loaded');
 
-    // Empty prod config hides Tip button
+    // Production config now has real donations configured so Tip button must be visible
     const tipHidden = await cdp.eval(`document.getElementById('btn-tip-nav').hidden`, sessionId);
-    assert.equal(tipHidden, true, 'Tip button must stay hidden when config.js donations are empty');
-    console.log('✓ 1. Initial load, lazy modules & hidden empty Tip button');
+    assert.equal(tipHidden, false, 'Tip button must be visible when config.js donations are configured');
+    console.log('✓ 1. Initial load, lazy modules & visible configured Tip button');
 
     // 2. Smart auto-fill + edit preservation + cross-language matching
     await cdp.eval(`(() => {

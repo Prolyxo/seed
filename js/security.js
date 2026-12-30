@@ -81,10 +81,15 @@ export function getActiveDonations(config) {
   const donations = config && typeof config === 'object' && config.donations ? config.donations : {};
   const paypal = isSafeHttpUrl(donations.paypal) ? donations.paypal.trim() : '';
   const revolut = isSafeHttpUrl(donations.revolut) ? donations.revolut.trim() : '';
+  const safeLocalQr = (v) => (typeof v === 'string' && /^\.\/data\/qr\/[a-z0-9._-]+\.(?:png|jpe?g|webp)$/i.test(v.trim()) ? v.trim() : '');
+  const paypalQr = paypal ? safeLocalQr(donations.paypalQr) : '';
+  const revolutQr = revolut ? safeLocalQr(donations.revolutQr) : '';
   const crypto = sanitizeCryptoEntries(donations.crypto);
   return {
     paypal,
+    paypalQr,
     revolut,
+    revolutQr,
     crypto,
     hasAny: Boolean(paypal || revolut || crypto.length > 0),
   };
