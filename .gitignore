@@ -1,0 +1,19 @@
+# Local Pages staging build
+_site/
+
+# Node / optional local tooling
+node_modules/
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editors & local env
+.vscode/
+.idea/
+*.swp
+*.swo
+*.log
+.env
+.env.*
