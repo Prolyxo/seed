@@ -4,6 +4,18 @@ Free, open-source, privacy-first online **origami seed paper bag generator** —
 
 **Live app:** https://prolyxo.github.io/seed/
 
+## Screenshots
+
+![Desktop — Warm Botanical Paper UI & live A4 origami preview](docs/screenshots/desktop-fr.png)
+
+| Origami Folding Guide (`<dialog>`) | Arabic RTL (`dir="rtl"`) |
+| :---: | :---: |
+| ![Origami Folding Guide](docs/screenshots/folding-guide.png) | ![Arabic RTL layout](docs/screenshots/desktop-ar-rtl.png) |
+
+| Smartphone — Edit | Smartphone — Preview |
+| :---: | :---: |
+| <img src="docs/screenshots/mobile-edit.png" alt="Smartphone Edit tab" width="280"> | <img src="docs/screenshots/mobile-preview.png" alt="Smartphone Preview tab" width="280"> |
+
 ## Features
 
 - **Instant & zero-build:** Plain HTML, CSS, and vanilla ES Modules — zero runtime dependencies, zero external CDNs, native system fonts (0 KB font download).
