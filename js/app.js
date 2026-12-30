@@ -20,7 +20,8 @@ import {
   isSafeDataImageUrl,
   isSafeMailto,
   getActiveDonations,
-  buildGitHubIssueUrl,
+  resolveActiveForge,
+  buildIssueUrl,
   buildMailtoUrl,
 } from './security.js';
 
@@ -38,6 +39,7 @@ let lastDialogTrigger = null;
 let activeCryptoIndex = 0;
 
 const activeDonations = getActiveDonations(SITE_CONFIG);
+const activeForge = resolveActiveForge(SITE_CONFIG, window.location.hostname);
 
 const state = {
   lang: 'en',
@@ -314,8 +316,13 @@ function applyLocaleToDom() {
 
   document.querySelectorAll('[data-i18n]').forEach((node) => {
     const key = node.getAttribute('data-i18n');
-    const val = t(activeLocale, key);
-    if (val !== key) node.textContent = val;
+    let val = t(activeLocale, key);
+    if (val !== key) {
+      if (activeForge.forge === 'gitlab' && (key === 'contact.submit' || key === 'contact.emailPrefix')) {
+        val = val.replaceAll('GitHub', 'GitLab');
+      }
+      node.textContent = val;
+    }
   });
 
   document.getElementById('seed-name').placeholder = t(activeLocale, 'editor.seedPlaceholder');
@@ -327,7 +334,13 @@ function applyLocaleToDom() {
   document.querySelectorAll('.icon-close').forEach((btn) => btn.setAttribute('aria-label', closeLabel));
 
   const starLink = document.getElementById('github-star-link');
-  if (starLink) starLink.setAttribute('aria-label', t(activeLocale, 'header.starLabel'));
+  if (starLink) {
+    let starLabel = t(activeLocale, 'header.starLabel');
+    if (activeForge.forge === 'gitlab') {
+      starLabel = starLabel.replaceAll('GitHub', 'GitLab').replaceAll(SITE_CONFIG.repo, activeForge.repo);
+    }
+    starLink.setAttribute('aria-label', starLabel);
+  }
 
   const langSelect = document.getElementById('lang-select');
   if (langSelect) {
@@ -618,8 +631,9 @@ function updateContactLinks() {
   const subject = document.getElementById('contact-subject').value;
   const message = document.getElementById('contact-message').value;
 
-  const issueUrl = buildGitHubIssueUrl({
-    repo: SITE_CONFIG.repo,
+  const issueUrl = buildIssueUrl({
+    forge: activeForge.forge,
+    repo: activeForge.repo,
     category,
     subject,
     message,
@@ -779,10 +793,10 @@ async function init() {
   populateLanguageSelector();
   updateShortcutHint();
 
-  const repoUrl = `https://github.com/${SITE_CONFIG.repo}`;
+  const repoUrl = activeForge.repoUrl;
   document.getElementById('github-star-link').setAttribute('href', repoUrl);
   document.getElementById('footer-repo-link').setAttribute('href', repoUrl);
-  document.getElementById('footer-repo-link').textContent = SITE_CONFIG.repo;
+  document.getElementById('footer-repo-link').textContent = activeForge.repo;
 
   state.lang = detectInitialLocale();
   activeLocale = await loadLocale(state.lang);

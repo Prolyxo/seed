@@ -19,6 +19,8 @@ import {
   isSafeCryptoUri,
   isSafeDataImageUrl,
   getActiveDonations,
+  resolveActiveForge,
+  buildIssueUrl,
   buildGitHubIssueUrl,
   buildMailtoUrl,
 } from '../js/security.js';
@@ -276,6 +278,27 @@ test('security: strict CSP, zero unsafe DOM sinks, URL validation, clean product
     lang: 'fr',
   });
   assert.ok(issueUrl.startsWith('https://github.com/Prolyxo/seed/issues/new?'));
+
+  const glIssueUrl = buildIssueUrl({
+    forge: 'gitlab',
+    repo: 'Prolyxo/seed',
+    category: 'idea',
+    subject: 'Add lavender',
+    message: 'Hello',
+    lang: 'en',
+  });
+  assert.ok(glIssueUrl.startsWith('https://gitlab.com/Prolyxo/seed/-/issues/new?'));
+  assert.match(glIssueUrl, /issue%5Btitle%5D=Add\+lavender/);
+  assert.match(glIssueUrl, /issue%5Bdescription%5D=/);
+
+  const glForge = resolveActiveForge({ forge: 'auto', repo: 'Prolyxo/seed', gitlabRepo: 'Prolyxo/seed' }, 'prolyxo.gitlab.io');
+  assert.equal(glForge.forge, 'gitlab');
+  assert.equal(glForge.repoUrl, 'https://gitlab.com/Prolyxo/seed');
+
+  const ghForge = resolveActiveForge({ forge: 'auto', repo: 'Prolyxo/seed', gitlabRepo: 'Prolyxo/seed' }, 'prolyxo.github.io');
+  assert.equal(ghForge.forge, 'github');
+  assert.equal(ghForge.repoUrl, 'https://github.com/Prolyxo/seed');
+
   assert.ok(buildMailtoUrl({ email: 'a@b.org', subject: 'hi', message: 'yo' }).startsWith('mailto:a@b.org?'));
 
   // Production config must contain no demo/fake handles

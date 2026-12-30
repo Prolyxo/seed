@@ -1,0 +1,37 @@
+image: node:22-alpine
+
+stages:
+  - test
+  - deploy
+
+test:
+  stage: test
+  script:
+    - node --test tests/unit.test.mjs
+
+pages:
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - rm -rf public
+    - mkdir -p public/data
+    - cp index.html config.js LICENSE public/
+    - cp -r css js locales public/
+    - cp data/stats.json public/data/stats.json
+    - |
+      node -e "
+      const fs = require('node:fs');
+      const url = process.env.CI_API_V4_URL + '/projects/' + process.env.CI_PROJECT_ID;
+      fetch(url)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d && Number.isInteger(d.star_count)) {
+            fs.writeFileSync('public/data/stats.json', JSON.stringify({ stars: d.star_count, updatedAt: new Date().toISOString() }) + '\n');
+          }
+        })
+        .catch(() => {});
+      "
+  artifacts:
+    paths:
+      - public

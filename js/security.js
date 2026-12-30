@@ -1,9 +1,9 @@
 /**
  * Security utilities: input clamping, strict URL/URI validation,
- * and safe GitHub Issue URL construction.
+ * and safe GitLab / GitHub Issue URL construction.
  */
 
-const REPO_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+const REPO_RE = /^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+){1,5}$/;
 const EMAIL_RE = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
 const CRYPTO_ADDR_RE = /^[A-Za-z0-9:._-]{8,140}$/;
 const CRYPTO_SCHEME_RE = /^(?:ton|bitcoin|ethereum|solana|litecoin|monero):[A-Za-z0-9:/?&=._%-]{8,240}$/i;
@@ -90,7 +90,46 @@ export function getActiveDonations(config) {
   };
 }
 
-export function buildGitHubIssueUrl({ repo, category, subject, message, lang }) {
+export function resolveActiveForge(config, hostname = '') {
+  const safeGithubRepo = typeof config?.repo === 'string' && REPO_RE.test(config.repo.trim())
+    ? config.repo.trim()
+    : 'Prolyxo/seed';
+  const safeGitlabRepo = typeof config?.gitlabRepo === 'string' && REPO_RE.test(config.gitlabRepo.trim())
+    ? config.gitlabRepo.trim()
+    : '';
+  const mode = config?.forge === 'gitlab' || config?.forge === 'github' ? config.forge : 'auto';
+  const host = String(hostname || '').toLowerCase();
+
+  let forge = 'github';
+  if (mode === 'gitlab') {
+    forge = 'gitlab';
+  } else if (mode === 'github') {
+    forge = 'github';
+  } else if (host.endsWith('.gitlab.io') || host === 'gitlab.com') {
+    forge = 'gitlab';
+  } else if (host.endsWith('.github.io') || host === 'github.com') {
+    forge = 'github';
+  } else {
+    forge = 'github';
+  }
+
+  if (forge === 'gitlab' && safeGitlabRepo) {
+    return {
+      forge: 'gitlab',
+      label: 'GitLab',
+      repo: safeGitlabRepo,
+      repoUrl: `https://gitlab.com/${safeGitlabRepo}`,
+    };
+  }
+  return {
+    forge: 'github',
+    label: 'GitHub',
+    repo: safeGithubRepo,
+    repoUrl: `https://github.com/${safeGithubRepo}`,
+  };
+}
+
+export function buildIssueUrl({ forge = 'github', repo, category, subject, message, lang }) {
   const safeRepo = typeof repo === 'string' && REPO_RE.test(repo.trim()) ? repo.trim() : 'Prolyxo/seed';
   const allowedCategories = new Set(['bug', 'idea', 'i18n', 'other']);
   const safeCat = allowedCategories.has(category) ? category : 'idea';
@@ -106,11 +145,23 @@ export function buildGitHubIssueUrl({ repo, category, subject, message, lang }) 
     `Language: ${safeLang}`,
   ];
 
+  if (forge === 'gitlab') {
+    const params = new URLSearchParams({
+      'issue[title]': safeSubject,
+      'issue[description]': bodyLines.join('\n'),
+    });
+    return `https://gitlab.com/${safeRepo}/-/issues/new?${params.toString()}`;
+  }
+
   const params = new URLSearchParams({
     title: safeSubject,
     body: bodyLines.join('\n'),
   });
   return `https://github.com/${safeRepo}/issues/new?${params.toString()}`;
+}
+
+export function buildGitHubIssueUrl(args) {
+  return buildIssueUrl({ ...args, forge: 'github' });
 }
 
 export function buildMailtoUrl({ email, subject, message }) {
