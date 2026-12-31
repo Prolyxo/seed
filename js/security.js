@@ -110,7 +110,7 @@ export function resolveActiveForge(config, hostname = '') {
     forge = 'gitlab';
   } else if (mode === 'github') {
     forge = 'github';
-  } else if (host.endsWith('.gitlab.io') || host === 'gitlab.com') {
+  } else if (host.endsWith('.gitlab.io') || host === 'gitlab.com' || host === 'seed.prolyxo.com') {
     forge = 'gitlab';
   } else if (host.endsWith('.github.io') || host === 'github.com') {
     forge = 'github';

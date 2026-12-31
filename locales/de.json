@@ -46,7 +46,13 @@
     "guideStrip": "Mini-Faltanleitung auf dem Abschnitt drucken",
     "printBtn": "Samentüte drucken",
     "printHint": "Skalierung 100 % · Keine Zusatzränder · Einseitig",
-    "previewCaption": "{paper}-Vorschau ({w} × {h} mm) · 1:1 druckbereit"
+    "previewCaption": "{paper}-Vorschau ({w} × {h} mm) · 1:1 druckbereit",
+    "zoomControls": "Zoom-Steuerung für Vorschau",
+    "zoomOut": "Verkleinern",
+    "zoomIn": "Vergrößern",
+    "zoomReset": "Zoom zurücksetzen",
+    "zoomFit": "Einpassen",
+    "zoomFitWidth": "Breite"
   },
   "presets": {
     "papaya": "Papaya",
@@ -75,7 +81,20 @@
     "hardiness": "Winterhärte"
   },
   "care": {
-    "months": ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
+    "months": [
+      "Jan",
+      "Feb",
+      "Mär",
+      "Apr",
+      "Mai",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Okt",
+      "Nov",
+      "Dez"
+    ],
     "yearRound": "Ganzjährig",
     "sun": {
       "full": "Vollsonnig",
@@ -102,12 +121,30 @@
     "creditPrefix": "Originalanleitung von",
     "creditAnd": "und",
     "steps": [
-      { "title": "1. Schneiden", "desc": "Quadrat abschneiden" },
-      { "title": "2. Diagonal", "desc": "Zum Dreieck falten" },
-      { "title": "3. Rechts", "desc": "Auf ein Drittel falten" },
-      { "title": "4. Links", "desc": "Auf ein Drittel falten" },
-      { "title": "5. Unten", "desc": "Lasche hochklappen" },
-      { "title": "6. Schließen", "desc": "Spitze einstecken" }
+      {
+        "title": "1. Schneiden",
+        "desc": "Quadrat abschneiden"
+      },
+      {
+        "title": "2. Diagonal",
+        "desc": "Zum Dreieck falten"
+      },
+      {
+        "title": "3. Rechts",
+        "desc": "Auf ein Drittel falten"
+      },
+      {
+        "title": "4. Links",
+        "desc": "Auf ein Drittel falten"
+      },
+      {
+        "title": "5. Unten",
+        "desc": "Lasche hochklappen"
+      },
+      {
+        "title": "6. Schließen",
+        "desc": "Spitze einstecken"
+      }
     ]
   },
   "icons": {
@@ -124,8 +161,7 @@
     "cryptoTitle": "Crypto (Multichain)",
     "copy": "Adresse kopieren",
     "copied": "Kopiert",
-    "copyFailed": "Manuell kopieren",
-    "note": "Leere Einträge in config.js werden automatisch ausgeblendet."
+    "copyFailed": "Manuell kopieren"
   },
   "contact": {
     "title": "Kontakt",

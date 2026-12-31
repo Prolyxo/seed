@@ -295,6 +295,10 @@ test('security: strict CSP, zero unsafe DOM sinks, URL validation, clean product
   assert.equal(glForge.forge, 'gitlab');
   assert.equal(glForge.repoUrl, 'https://gitlab.com/Prolyxo/seed');
 
+  const glCustomForge = resolveActiveForge({ forge: 'auto', repo: 'Prolyxo/seed', gitlabRepo: 'Prolyxo/seed' }, 'seed.prolyxo.com');
+  assert.equal(glCustomForge.forge, 'gitlab');
+  assert.equal(glCustomForge.repoUrl, 'https://gitlab.com/Prolyxo/seed');
+
   const ghForge = resolveActiveForge({ forge: 'auto', repo: 'Prolyxo/seed', gitlabRepo: 'Prolyxo/seed' }, 'prolyxo.github.io');
   assert.equal(ghForge.forge, 'github');
   assert.equal(ghForge.repoUrl, 'https://github.com/Prolyxo/seed');

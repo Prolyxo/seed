@@ -154,8 +154,15 @@
         </div>
       </section>
 
-      <section id="panel-preview" class="preview-panel" aria-label="Printable sheet preview">
-        <div class="preview-stage">
+      <section id="panel-preview" class="preview-panel" aria-label="Printable sheet preview" data-zoom-mode="fit">
+        <div class="preview-toolbar" id="preview-toolbar" role="toolbar" aria-label="Preview zoom controls">
+          <button type="button" id="btn-zoom-out" class="zoom-btn" aria-label="Zoom out">−</button>
+          <button type="button" id="btn-zoom-reset" class="zoom-btn zoom-readout" aria-label="Reset zoom to fit">Fit</button>
+          <button type="button" id="btn-zoom-in" class="zoom-btn" aria-label="Zoom in">+</button>
+          <span class="zoom-sep" aria-hidden="true"></span>
+          <button type="button" id="btn-zoom-fit-width" class="zoom-btn zoom-text-btn" aria-pressed="false" data-i18n="editor.zoomFitWidth">Fit width</button>
+        </div>
+        <div class="preview-stage" id="preview-stage">
           <figure class="paper-figure">
             <div class="paper-sheet" id="paper-sheet"></div>
             <figcaption id="paper-caption" class="paper-caption">A4 preview (210 × 297 mm) · 1:1 print ready</figcaption>
@@ -239,7 +246,6 @@
         </div>
         <div class="qr-box" id="qr-container"></div>
       </div>
-      <p class="dialog-footnote" data-i18n="tip.note">Empty methods in config.js are hidden automatically.</p>
     </div>
   </dialog>
 

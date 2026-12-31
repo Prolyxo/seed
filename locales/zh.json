@@ -46,7 +46,13 @@
     "guideStrip": "在裁下的余纸上打印迷你折法图",
     "printBtn": "打印种子袋",
     "printHint": "100% 缩放 · 无额外边距 · 单面打印",
-    "previewCaption": "{paper} 预览（{w} × {h} 毫米）· 1:1 可直接打印"
+    "previewCaption": "{paper} 预览（{w} × {h} 毫米）· 1:1 可直接打印",
+    "zoomControls": "预览缩放控件",
+    "zoomOut": "缩小",
+    "zoomIn": "放大",
+    "zoomReset": "重置缩放",
+    "zoomFit": "适配",
+    "zoomFitWidth": "适配宽度"
   },
   "presets": {
     "papaya": "木瓜",
@@ -75,7 +81,20 @@
     "hardiness": "耐寒性"
   },
   "care": {
-    "months": ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
+    "months": [
+      "1月",
+      "2月",
+      "3月",
+      "4月",
+      "5月",
+      "6月",
+      "7月",
+      "8月",
+      "9月",
+      "10月",
+      "11月",
+      "12月"
+    ],
     "yearRound": "全年",
     "sun": {
       "full": "全日照",
@@ -102,12 +121,30 @@
     "creditPrefix": "原教程来自",
     "creditAnd": "与",
     "steps": [
-      { "title": "1. 裁剪", "desc": "裁出正方形" },
-      { "title": "2. 对折", "desc": "折成三角形" },
-      { "title": "3. 右角", "desc": "折至三分之一" },
-      { "title": "4. 左角", "desc": "折至三分之一" },
-      { "title": "5. 底边", "desc": "向上折起" },
-      { "title": "6. 封口", "desc": "插入夹层" }
+      {
+        "title": "1. 裁剪",
+        "desc": "裁出正方形"
+      },
+      {
+        "title": "2. 对折",
+        "desc": "折成三角形"
+      },
+      {
+        "title": "3. 右角",
+        "desc": "折至三分之一"
+      },
+      {
+        "title": "4. 左角",
+        "desc": "折至三分之一"
+      },
+      {
+        "title": "5. 底边",
+        "desc": "向上折起"
+      },
+      {
+        "title": "6. 封口",
+        "desc": "插入夹层"
+      }
     ]
   },
   "icons": {
@@ -124,8 +161,7 @@
     "cryptoTitle": "Crypto（多链）",
     "copy": "复制地址",
     "copied": "已复制",
-    "copyFailed": "请手动复制",
-    "note": "config.js 中留空的方式会自动隐藏。"
+    "copyFailed": "请手动复制"
   },
   "contact": {
     "title": "联系我们",

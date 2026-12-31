@@ -46,7 +46,13 @@
     "guideStrip": "Imprimer le mini guide de pliage sur la bande de chute",
     "printBtn": "Imprimer le sachet",
     "printHint": "Échelle 100 % · Sans marges supplémentaires · Recto seul",
-    "previewCaption": "Aperçu {paper} ({w} × {h} mm) · 1:1 prêt à imprimer"
+    "previewCaption": "Aperçu {paper} ({w} × {h} mm) · 1:1 prêt à imprimer",
+    "zoomControls": "Commandes de zoom de l’aperçu",
+    "zoomOut": "Zoom arrière",
+    "zoomIn": "Zoom avant",
+    "zoomReset": "Réinitialiser le zoom",
+    "zoomFit": "Ajuster",
+    "zoomFitWidth": "Largeur"
   },
   "presets": {
     "papaya": "Papaye",
@@ -75,7 +81,20 @@
     "hardiness": "Rusticité"
   },
   "care": {
-    "months": ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"],
+    "months": [
+      "Jan",
+      "Fév",
+      "Mar",
+      "Avr",
+      "Mai",
+      "Juin",
+      "Juil",
+      "Août",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Déc"
+    ],
     "yearRound": "Toute l'année",
     "sun": {
       "full": "Plein soleil",
@@ -102,12 +121,30 @@
     "creditPrefix": "Tutoriel original par",
     "creditAnd": "et",
     "steps": [
-      { "title": "1. Découper", "desc": "Couper le carré" },
-      { "title": "2. Diagonale", "desc": "Plier en triangle" },
-      { "title": "3. Coin droit", "desc": "Replier au tiers" },
-      { "title": "4. Coin gauche", "desc": "Replier au tiers" },
-      { "title": "5. Bas", "desc": "Replier le rabat" },
-      { "title": "6. Fermer", "desc": "Glisser la pointe" }
+      {
+        "title": "1. Découper",
+        "desc": "Couper le carré"
+      },
+      {
+        "title": "2. Diagonale",
+        "desc": "Plier en triangle"
+      },
+      {
+        "title": "3. Coin droit",
+        "desc": "Replier au tiers"
+      },
+      {
+        "title": "4. Coin gauche",
+        "desc": "Replier au tiers"
+      },
+      {
+        "title": "5. Bas",
+        "desc": "Replier le rabat"
+      },
+      {
+        "title": "6. Fermer",
+        "desc": "Glisser la pointe"
+      }
     ]
   },
   "icons": {
@@ -124,8 +161,7 @@
     "cryptoTitle": "Crypto (multichaîne)",
     "copy": "Copier l'adresse",
     "copied": "Copiée",
-    "copyFailed": "Copier manuellement",
-    "note": "Les méthodes vides dans config.js sont masquées automatiquement."
+    "copyFailed": "Copier manuellement"
   },
   "contact": {
     "title": "Contact",

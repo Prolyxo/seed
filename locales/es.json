@@ -46,7 +46,13 @@
     "guideStrip": "Imprimir miniguía de plegado en la tira sobrante",
     "printBtn": "Imprimir sobre",
     "printHint": "Escala 100 % · Sin márgenes extra · Una cara",
-    "previewCaption": "Vista {paper} ({w} × {h} mm) · 1:1 lista para imprimir"
+    "previewCaption": "Vista {paper} ({w} × {h} mm) · 1:1 lista para imprimir",
+    "zoomControls": "Controles de zoom de la vista previa",
+    "zoomOut": "Alejar",
+    "zoomIn": "Acercar",
+    "zoomReset": "Restablecer zoom",
+    "zoomFit": "Ajustar",
+    "zoomFitWidth": "Ancho"
   },
   "presets": {
     "papaya": "Papaya",
@@ -75,7 +81,20 @@
     "hardiness": "Resistencia"
   },
   "care": {
-    "months": ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
+    "months": [
+      "Ene",
+      "Feb",
+      "Mar",
+      "Abr",
+      "May",
+      "Jun",
+      "Jul",
+      "Ago",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dic"
+    ],
     "yearRound": "Todo el año",
     "sun": {
       "full": "Pleno sol",
@@ -102,12 +121,30 @@
     "creditPrefix": "Tutorial original de",
     "creditAnd": "y",
     "steps": [
-      { "title": "1. Cortar", "desc": "Cortar el cuadrado" },
-      { "title": "2. Diagonal", "desc": "Doblar en triángulo" },
-      { "title": "3. Derecha", "desc": "Doblar al tercio" },
-      { "title": "4. Izquierda", "desc": "Doblar al tercio" },
-      { "title": "5. Base", "desc": "Subir el borde" },
-      { "title": "6. Cerrar", "desc": "Meter la punta" }
+      {
+        "title": "1. Cortar",
+        "desc": "Cortar el cuadrado"
+      },
+      {
+        "title": "2. Diagonal",
+        "desc": "Doblar en triángulo"
+      },
+      {
+        "title": "3. Derecha",
+        "desc": "Doblar al tercio"
+      },
+      {
+        "title": "4. Izquierda",
+        "desc": "Doblar al tercio"
+      },
+      {
+        "title": "5. Base",
+        "desc": "Subir el borde"
+      },
+      {
+        "title": "6. Cerrar",
+        "desc": "Meter la punta"
+      }
     ]
   },
   "icons": {
@@ -124,8 +161,7 @@
     "cryptoTitle": "Crypto (multicadena)",
     "copy": "Copiar dirección",
     "copied": "Copiada",
-    "copyFailed": "Copiar manualmente",
-    "note": "Los métodos vacíos en config.js se ocultan automáticamente."
+    "copyFailed": "Copiar manualmente"
   },
   "contact": {
     "title": "Contacto",

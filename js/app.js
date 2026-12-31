@@ -54,7 +54,13 @@ const state = {
   guideStrip: true,
   rows: [],
   touchedKeys: new Set(),
+  previewZoomMode: 'fit', // 'fit' | 'width' | 'custom'
+  previewZoom: 1,
 };
+
+const ZOOM_MIN = 0.5;
+const ZOOM_MAX = 2.5;
+const ZOOM_STEP = 0.25;
 
 function makeEl(tag, attrs = {}, text = null) {
   const node = document.createElement(tag);
@@ -188,6 +194,37 @@ function renderPreview() {
   const svg = renderSeedBagSvg(state, activeLocale, { renderArt: renderArtFn });
   sheet.appendChild(svg);
   updateSummaryMeta();
+  applyPreviewZoom();
+}
+
+function applyPreviewZoom() {
+  const panel = document.getElementById('panel-preview');
+  const outBtn = document.getElementById('btn-zoom-out');
+  const inBtn = document.getElementById('btn-zoom-in');
+  const resetBtn = document.getElementById('btn-zoom-reset');
+  const fitWidthBtn = document.getElementById('btn-zoom-fit-width');
+  if (!panel || !outBtn || !inBtn || !resetBtn || !fitWidthBtn) return;
+
+  panel.dataset.zoomMode = state.previewZoomMode;
+  panel.style.setProperty('--preview-zoom', String(state.previewZoom));
+
+  const pct = `${Math.round(state.previewZoom * 100)}%`;
+  const fitLabel = activeLocale ? t(activeLocale, 'editor.zoomFit') : 'Fit';
+  resetBtn.textContent = state.previewZoomMode === 'custom' ? pct : fitLabel;
+  resetBtn.setAttribute('aria-pressed', String(state.previewZoomMode === 'fit'));
+  fitWidthBtn.setAttribute('aria-pressed', String(state.previewZoomMode === 'width'));
+
+  outBtn.disabled = state.previewZoomMode === 'custom' && state.previewZoom <= ZOOM_MIN;
+  inBtn.disabled = state.previewZoomMode === 'custom' && state.previewZoom >= ZOOM_MAX;
+}
+
+function stepPreviewZoom(delta) {
+  const next = state.previewZoomMode === 'custom'
+    ? state.previewZoom + delta
+    : 1 + delta;
+  state.previewZoomMode = 'custom';
+  state.previewZoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(next * 100) / 100));
+  applyPreviewZoom();
 }
 
 function renderThumb() {
@@ -347,6 +384,15 @@ function applyLocaleToDom() {
     langSelect.value = activeLocale.code;
     langSelect.setAttribute('aria-label', t(activeLocale, 'header.language'));
   }
+
+  const toolbar = document.getElementById('preview-toolbar');
+  if (toolbar) toolbar.setAttribute('aria-label', t(activeLocale, 'editor.zoomControls'));
+  const zoomOutBtn = document.getElementById('btn-zoom-out');
+  if (zoomOutBtn) zoomOutBtn.setAttribute('aria-label', t(activeLocale, 'editor.zoomOut'));
+  const zoomInBtn = document.getElementById('btn-zoom-in');
+  if (zoomInBtn) zoomInBtn.setAttribute('aria-label', t(activeLocale, 'editor.zoomIn'));
+  const zoomResetBtn = document.getElementById('btn-zoom-reset');
+  if (zoomResetBtn) zoomResetBtn.setAttribute('aria-label', t(activeLocale, 'editor.zoomReset'));
 
   renderFoldingDialogSteps();
   renderDetailsList();
@@ -948,6 +994,19 @@ async function init() {
 
   document.getElementById('btn-reset').addEventListener('click', resetDraft);
   document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+  document.getElementById('btn-zoom-out').addEventListener('click', () => stepPreviewZoom(-ZOOM_STEP));
+  document.getElementById('btn-zoom-in').addEventListener('click', () => stepPreviewZoom(ZOOM_STEP));
+  document.getElementById('btn-zoom-reset').addEventListener('click', () => {
+    state.previewZoomMode = 'fit';
+    state.previewZoom = 1;
+    applyPreviewZoom();
+  });
+  document.getElementById('btn-zoom-fit-width').addEventListener('click', () => {
+    state.previewZoomMode = state.previewZoomMode === 'width' ? 'fit' : 'width';
+    if (state.previewZoomMode === 'fit') state.previewZoom = 1;
+    applyPreviewZoom();
+  });
 
   document.getElementById('tab-edit').addEventListener('click', () => setMobileTab('edit'));
   document.getElementById('tab-preview').addEventListener('click', () => setMobileTab('preview'));

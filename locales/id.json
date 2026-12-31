@@ -46,7 +46,13 @@
     "guideStrip": "Cetak panduan lipat mini di bagian sisa kertas",
     "printBtn": "Cetak amplop benih",
     "printHint": "Skala 100% · Tanpa margin tambahan · Satu sisi",
-    "previewCaption": "Pratinjau {paper} ({w} × {h} mm) · 1:1 siap cetak"
+    "previewCaption": "Pratinjau {paper} ({w} × {h} mm) · 1:1 siap cetak",
+    "zoomControls": "Kontrol zoom pratinjau",
+    "zoomOut": "Perkecil",
+    "zoomIn": "Perbesar",
+    "zoomReset": "Atur ulang zoom",
+    "zoomFit": "Pas",
+    "zoomFitWidth": "Pas lebar"
   },
   "presets": {
     "papaya": "Pepaya",
@@ -75,7 +81,20 @@
     "hardiness": "Ketahanan"
   },
   "care": {
-    "months": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
+    "months": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "Mei",
+      "Jun",
+      "Jul",
+      "Agu",
+      "Sep",
+      "Okt",
+      "Nov",
+      "Des"
+    ],
     "yearRound": "Sepanjang tahun",
     "sun": {
       "full": "Matahari penuh",
@@ -102,12 +121,30 @@
     "creditPrefix": "Tutorial asli oleh",
     "creditAnd": "dan",
     "steps": [
-      { "title": "1. Potong", "desc": "Potong persegi" },
-      { "title": "2. Diagonal", "desc": "Lipat segitiga" },
-      { "title": "3. Kanan", "desc": "Lipat sepertiga" },
-      { "title": "4. Kiri", "desc": "Lipat sepertiga" },
-      { "title": "5. Bawah", "desc": "Lipat ke atas" },
-      { "title": "6. Tutup", "desc": "Selipkan ujungnya" }
+      {
+        "title": "1. Potong",
+        "desc": "Potong persegi"
+      },
+      {
+        "title": "2. Diagonal",
+        "desc": "Lipat segitiga"
+      },
+      {
+        "title": "3. Kanan",
+        "desc": "Lipat sepertiga"
+      },
+      {
+        "title": "4. Kiri",
+        "desc": "Lipat sepertiga"
+      },
+      {
+        "title": "5. Bawah",
+        "desc": "Lipat ke atas"
+      },
+      {
+        "title": "6. Tutup",
+        "desc": "Selipkan ujungnya"
+      }
     ]
   },
   "icons": {
@@ -124,8 +161,7 @@
     "cryptoTitle": "Crypto (multichain)",
     "copy": "Salin alamat",
     "copied": "Tersalin",
-    "copyFailed": "Salin manual",
-    "note": "Metode kosong di config.js disembunyikan otomatis."
+    "copyFailed": "Salin manual"
   },
   "contact": {
     "title": "Kontak",

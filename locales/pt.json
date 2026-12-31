@@ -46,7 +46,13 @@
     "guideStrip": "Imprimir mini guia de dobradura na tira de corte",
     "printBtn": "Imprimir envelope",
     "printHint": "Escala 100% · Sem margens extras · Frente apenas",
-    "previewCaption": "Prévia {paper} ({w} × {h} mm) · 1:1 pronto para imprimir"
+    "previewCaption": "Prévia {paper} ({w} × {h} mm) · 1:1 pronto para imprimir",
+    "zoomControls": "Controles de zoom da pré-visualização",
+    "zoomOut": "Reduzir zoom",
+    "zoomIn": "Ampliar zoom",
+    "zoomReset": "Redefinir zoom",
+    "zoomFit": "Ajustar",
+    "zoomFitWidth": "Largura"
   },
   "presets": {
     "papaya": "Mamão",
@@ -75,7 +81,20 @@
     "hardiness": "Resistência"
   },
   "care": {
-    "months": ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"],
+    "months": [
+      "Jan",
+      "Fev",
+      "Mar",
+      "Abr",
+      "Mai",
+      "Jun",
+      "Jul",
+      "Ago",
+      "Set",
+      "Out",
+      "Nov",
+      "Dez"
+    ],
     "yearRound": "Ano todo",
     "sun": {
       "full": "Sol pleno",
@@ -102,12 +121,30 @@
     "creditPrefix": "Tutorial original por",
     "creditAnd": "e",
     "steps": [
-      { "title": "1. Cortar", "desc": "Cortar o quadrado" },
-      { "title": "2. Diagonal", "desc": "Dobrar em triângulo" },
-      { "title": "3. Direita", "desc": "Dobrar ao terço" },
-      { "title": "4. Esquerda", "desc": "Dobrar ao terço" },
-      { "title": "5. Base", "desc": "Subir a aba" },
-      { "title": "6. Fechar", "desc": "Encaixar a ponta" }
+      {
+        "title": "1. Cortar",
+        "desc": "Cortar o quadrado"
+      },
+      {
+        "title": "2. Diagonal",
+        "desc": "Dobrar em triângulo"
+      },
+      {
+        "title": "3. Direita",
+        "desc": "Dobrar ao terço"
+      },
+      {
+        "title": "4. Esquerda",
+        "desc": "Dobrar ao terço"
+      },
+      {
+        "title": "5. Base",
+        "desc": "Subir a aba"
+      },
+      {
+        "title": "6. Fechar",
+        "desc": "Encaixar a ponta"
+      }
     ]
   },
   "icons": {
@@ -124,8 +161,7 @@
     "cryptoTitle": "Crypto (multichain)",
     "copy": "Copiar endereço",
     "copied": "Copiado",
-    "copyFailed": "Copiar manualmente",
-    "note": "Métodos vazios em config.js ficam ocultos automaticamente."
+    "copyFailed": "Copiar manualmente"
   },
   "contact": {
     "title": "Contato",

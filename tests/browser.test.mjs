@@ -492,6 +492,65 @@ async function run() {
     // 8. Configured Tip dialog check (in-memory mock config.js -> Crypto (multichain) + QR + PayPal + Revolut)
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 2, mobile: false }, sessionId);
     await navigate(`${srvTip.url}/?lang=en`);
+
+    // 8a. Preview zoom controls: zoom in, zoom out, fit to width, reset, and print independence
+    const zoomCheck = await cdp.eval(`(async () => {
+      const panel = document.getElementById('panel-preview');
+      const sheet = document.getElementById('paper-sheet');
+      const initialMode = panel.dataset.zoomMode;
+      const initialW = sheet.getBoundingClientRect().width;
+
+      document.getElementById('btn-zoom-in').click();
+      await new Promise(r => requestAnimationFrame(r));
+      const inMode = panel.dataset.zoomMode;
+      const inLabel = document.getElementById('btn-zoom-reset').textContent;
+      const inW = sheet.getBoundingClientRect().width;
+
+      document.getElementById('btn-zoom-fit-width').click();
+      await new Promise(r => requestAnimationFrame(r));
+      const widthMode = panel.dataset.zoomMode;
+      const widthPressed = document.getElementById('btn-zoom-fit-width').getAttribute('aria-pressed');
+      const widthW = sheet.getBoundingClientRect().width;
+
+      document.getElementById('btn-zoom-out').click();
+      await new Promise(r => requestAnimationFrame(r));
+      const outLabel = document.getElementById('btn-zoom-reset').textContent;
+
+      document.getElementById('btn-zoom-reset').click();
+      await new Promise(r => requestAnimationFrame(r));
+      const resetMode = panel.dataset.zoomMode;
+      const resetLabel = document.getElementById('btn-zoom-reset').textContent;
+
+      return { initialMode, initialW, inMode, inLabel, inW, widthMode, widthPressed, widthW, outLabel, resetMode, resetLabel };
+    })()`, sessionId);
+    assert.equal(zoomCheck.initialMode, 'fit');
+    assert.equal(zoomCheck.inMode, 'custom');
+    assert.equal(zoomCheck.inLabel, '125%');
+    assert.ok(zoomCheck.inW > zoomCheck.initialW, `Expected zoom-in width (${zoomCheck.inW}) > initial (${zoomCheck.initialW})`);
+    assert.equal(zoomCheck.widthMode, 'width');
+    assert.equal(zoomCheck.widthPressed, 'true');
+    assert.ok(zoomCheck.widthW > zoomCheck.initialW, `Expected fit-width (${zoomCheck.widthW}) > initial (${zoomCheck.initialW})`);
+    assert.equal(zoomCheck.outLabel, '75%');
+    assert.equal(zoomCheck.resetMode, 'fit');
+    assert.equal(zoomCheck.resetLabel, 'Fit');
+
+    // Verify printToPDF remains 1-page A4 even when zoomed to 200%
+    await cdp.eval(`(() => {
+      document.getElementById('btn-zoom-in').click();
+      document.getElementById('btn-zoom-in').click();
+      document.getElementById('btn-zoom-in').click();
+      document.getElementById('btn-zoom-in').click();
+    })()`, sessionId);
+    const { data: zoomedPdf } = await cdp.send('Page.printToPDF', {
+      printBackground: true,
+      preferCSSPageSize: true,
+      marginTop: 0, marginBottom: 0, marginLeft: 0, marginRight: 0,
+    }, sessionId);
+    const zoomedPages = (Buffer.from(zoomedPdf, 'base64').toString('latin1').match(/\/Type\s*\/Page\b(?!s)/g) || []).length;
+    assert.equal(zoomedPages, 1, `Expected 1-page PDF even at 200% zoom, got ${zoomedPages}`);
+    await cdp.eval(`document.getElementById('btn-zoom-reset').click()`, sessionId);
+    console.log('✓ 8a. Preview zoom (in/out/fit-width/reset) & zoom-independent 1-page print');
+
     assert.equal(await cdp.eval(`document.getElementById('btn-tip-nav').hidden`, sessionId), false, 'Tip button must show when configured');
     await cdp.eval(`document.getElementById('btn-tip-nav').click()`, sessionId);
     await wait(250);
@@ -501,14 +560,16 @@ async function run() {
       links: [...document.querySelectorAll('#tip-links a')].map(a => a.href),
       chains: [...document.querySelectorAll('#crypto-chains button')].map(b => b.textContent),
       emailVisible: !document.getElementById('contact-email-row').hidden,
+      hasConfigFootnote: document.getElementById('dialog-tip').textContent.includes('config.js'),
     })`, sessionId);
     assert.equal(tipCheck.title, 'Crypto (multichain)');
     assert.equal(tipCheck.hasQr, true);
     assert.equal(tipCheck.links.length, 2);
     assert.deepEqual(tipCheck.chains, ['TON', 'BTC']);
     assert.equal(tipCheck.emailVisible, true);
+    assert.equal(tipCheck.hasConfigFootnote, false, 'Developer config.js footnote must not appear in live Tip dialog');
     await saveShot(cdp, sessionId, 'qa_dialog_tip_configured.png');
-    console.log('✓ 8. Tip dialog configured mode (PayPal, Revolut, Crypto (multichain) + real QR)');
+    console.log('✓ 8. Tip dialog configured mode (PayPal, Revolut, Crypto (multichain) + real QR, no config.js footnote)');
 
     // 9. Zero runtime errors, zero CSP violations, zero external requests
     const cspViolations = await cdp.eval(`window.__cspViolations`, sessionId);

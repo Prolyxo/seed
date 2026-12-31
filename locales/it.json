@@ -46,7 +46,13 @@
     "guideStrip": "Stampa la miniguida di piegatura sulla striscia di scarto",
     "printBtn": "Stampa bustina",
     "printHint": "Scala 100% · Nessun margine extra · Solo fronte",
-    "previewCaption": "Anteprima {paper} ({w} × {h} mm) · 1:1 pronta per la stampa"
+    "previewCaption": "Anteprima {paper} ({w} × {h} mm) · 1:1 pronta per la stampa",
+    "zoomControls": "Controlli zoom anteprima",
+    "zoomOut": "Riduci zoom",
+    "zoomIn": "Aumenta zoom",
+    "zoomReset": "Reimposta zoom",
+    "zoomFit": "Adatta",
+    "zoomFitWidth": "Larghezza"
   },
   "presets": {
     "papaya": "Papaya",
@@ -75,7 +81,20 @@
     "hardiness": "Rusticità"
   },
   "care": {
-    "months": ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"],
+    "months": [
+      "Gen",
+      "Feb",
+      "Mar",
+      "Apr",
+      "Mag",
+      "Giu",
+      "Lug",
+      "Ago",
+      "Set",
+      "Ott",
+      "Nov",
+      "Dic"
+    ],
     "yearRound": "Tutto l'anno",
     "sun": {
       "full": "Pieno sole",
@@ -102,12 +121,30 @@
     "creditPrefix": "Tutorial originale di",
     "creditAnd": "e",
     "steps": [
-      { "title": "1. Taglia", "desc": "Taglia il quadrato" },
-      { "title": "2. Diagonale", "desc": "Piega a triangolo" },
-      { "title": "3. Destra", "desc": "Piega a un terzo" },
-      { "title": "4. Sinistra", "desc": "Piega a un terzo" },
-      { "title": "5. Basso", "desc": "Solleva il lembo" },
-      { "title": "6. Chiudi", "desc": "Inserisci la punta" }
+      {
+        "title": "1. Taglia",
+        "desc": "Taglia il quadrato"
+      },
+      {
+        "title": "2. Diagonale",
+        "desc": "Piega a triangolo"
+      },
+      {
+        "title": "3. Destra",
+        "desc": "Piega a un terzo"
+      },
+      {
+        "title": "4. Sinistra",
+        "desc": "Piega a un terzo"
+      },
+      {
+        "title": "5. Basso",
+        "desc": "Solleva il lembo"
+      },
+      {
+        "title": "6. Chiudi",
+        "desc": "Inserisci la punta"
+      }
     ]
   },
   "icons": {
@@ -124,8 +161,7 @@
     "cryptoTitle": "Crypto (multichain)",
     "copy": "Copia indirizzo",
     "copied": "Copiato",
-    "copyFailed": "Copia manualmente",
-    "note": "I metodi vuoti in config.js vengono nascosti automaticamente."
+    "copyFailed": "Copia manualmente"
   },
   "contact": {
     "title": "Contatti",
