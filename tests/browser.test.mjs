@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { SITE_CONFIG } from '../config.js';
@@ -28,6 +29,24 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
 };
+const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.mjs', '.json', '.svg']);
+
+function sendCompressed(req, res, status, contentType, buf, ext) {
+  const headers = { 'Content-Type': contentType, Vary: 'Accept-Encoding' };
+  const ae = String(req.headers['accept-encoding'] || '');
+  let body = buf;
+  if (COMPRESSIBLE.has(ext) && buf.length > 0) {
+    if (ae.includes('br')) {
+      body = zlib.brotliCompressSync(buf, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 } });
+      headers['Content-Encoding'] = 'br';
+    } else if (ae.includes('gzip')) {
+      body = zlib.gzipSync(buf, { level: 6 });
+      headers['Content-Encoding'] = 'gzip';
+    }
+  }
+  res.writeHead(status, headers);
+  res.end(body);
+}
 
 function startStaticServer({ mockConfiguredTips = false } = {}) {
   const requests = [];
@@ -37,8 +56,7 @@ function startStaticServer({ mockConfiguredTips = false } = {}) {
     requests.push(cleanPath);
 
     if (mockConfiguredTips && cleanPath === '/config.js') {
-      res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' });
-      res.end(`export const SITE_CONFIG = Object.freeze({
+      const mockJs = Buffer.from(`export const SITE_CONFIG = Object.freeze({
         repo: 'Prolyxo/seed',
         contactEmail: 'test@example.org',
         donations: Object.freeze({
@@ -50,6 +68,7 @@ function startStaticServer({ mockConfiguredTips = false } = {}) {
           ]),
         }),
       });`);
+      sendCompressed(req, res, 200, 'text/javascript; charset=utf-8', mockJs, '.js');
       return;
     }
 
@@ -63,8 +82,7 @@ function startStaticServer({ mockConfiguredTips = false } = {}) {
     try {
       const data = await fs.readFile(full);
       const ext = path.extname(full);
-      res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
-      res.end(data);
+      sendCompressed(req, res, 200, MIME[ext] || 'application/octet-stream', data, ext);
     } catch {
       res.writeHead(404);
       res.end('Not found');
@@ -249,6 +267,7 @@ async function run() {
     assert.equal(srvProd.requests.some((r) => r.includes('seeds-catalog.js')), false, 'Catalog must be lazy loaded');
     assert.equal(srvProd.requests.some((r) => r.includes('botanical-art.js')), false, 'Art library must be lazy loaded');
     assert.equal(srvProd.requests.some((r) => r.includes('qr-svg.js')), false, 'QR encoder must be lazy loaded');
+    assert.equal(srvProd.requests.some((r) => r.includes('image-sanitizer.js')), false, 'Image sanitizer must be lazy loaded');
 
     // Verify streamlined UI defaults
     const uiDefaults = await cdp.eval(`({
@@ -454,7 +473,7 @@ async function run() {
     assert.equal(svgReject.hidden, false, 'SVG upload must show error');
     assert.equal(svgReject.xss, undefined, 'SVG script must never execute');
 
-    // Upload real PNG via canvas blob
+    // Upload real PNG via canvas blob (triggers lazy import of image-sanitizer.js)
     const pngOk = await cdp.eval(`(async () => {
       const c = document.createElement('canvas');
       c.width = 64; c.height = 64;
@@ -466,12 +485,31 @@ async function run() {
       const input = document.getElementById('photo-input');
       input.files = dt.files;
       input.dispatchEvent(new Event('change', { bubbles: true }));
-      await new Promise(r => setTimeout(r, 200));
+      await new Promise(r => setTimeout(r, 280));
       const imgEl = document.querySelector('#paper-sheet svg image');
       return Boolean(imgEl && imgEl.getAttribute('href').startsWith('data:image/jpeg;base64,'));
     })()`, sessionId);
     assert.equal(pngOk, true, 'Sanitized PNG upload should embed JPEG data URL inside SVG');
-    console.log('✓ 5. XSS payloads blocked, SVG upload rejected, PNG sanitized to JPEG');
+    assert.equal(srvProd.requests.some((r) => r.includes('image-sanitizer.js')), true, 'Image sanitizer should lazy-load on upload');
+
+    // Verify Trusted Types blocks raw innerHTML sink (ignoring only this intentional probe violation)
+    const ttResult = await cdp.eval(`(async () => {
+      const before = window.__cspViolations.length;
+      let errMsg = '';
+      try {
+        document.createElement('div').innerHTML = '<b>blocked</b>';
+      } catch (e) {
+        errMsg = String(e);
+      }
+      await new Promise(r => setTimeout(r, 40));
+      const added = window.__cspViolations.slice(before);
+      window.__cspViolations = window.__cspViolations.slice(0, before).concat(
+        added.filter((v) => !String(v.blocked || v.directive || '').includes('trusted-types'))
+      );
+      return { errMsg };
+    })()`, sessionId);
+    assert.match(ttResult.errMsg, /TrustedHTML|TypeError/i, `Expected Trusted Types to block innerHTML, got: ${ttResult.errMsg}`);
+    console.log('✓ 5. XSS payloads blocked, Trusted Types enforced, SVG rejected, PNG sanitized via lazy sanitizer');
 
     // 6. Folding dialog, Contact dialog, Draft persistence & Reset
     await cdp.eval(`document.querySelector('[data-open-dialog="dialog-folding"]').click()`, sessionId);

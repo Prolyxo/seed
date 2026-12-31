@@ -3,13 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="light">
   <title>seed — Free origami seed bag generator</title>
   <meta name="description" content="Create and print glue-free origami seed paper bags directly from your browser. Free, fast, private, and open source.">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="modulepreload" href="js/app.js">
+  <link rel="modulepreload" href="config.js">
+  <link rel="modulepreload" href="js/i18n.js">
+  <link rel="modulepreload" href="js/geometry.js">
+  <link rel="modulepreload" href="js/svg-renderer.js">
+  <link rel="modulepreload" href="js/folding-diagrams.js">
+  <link rel="modulepreload" href="js/security.js">
 </head>
 <body data-mobile-tab="edit">
   <div id="app-shell">
@@ -20,9 +27,22 @@
         <span class="brand-tagline" data-i18n="header.tagline">Origami seed bag</span>
       </div>
 
-      <nav class="header-nav" aria-label="Main navigation">
+      <nav class="header-nav" aria-label="Primary">
         <label class="visually-hidden" for="lang-select" data-i18n="header.language">Language</label>
-        <select id="lang-select" class="lang-select" name="lang" aria-label="Language"></select>
+        <select id="lang-select" class="lang-select" name="lang" aria-label="Language">
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="zh">中文 (简体)</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ar">العربية</option>
+          <option value="pt">Português</option>
+          <option value="ru">Русский</option>
+          <option value="de">Deutsch</option>
+          <option value="ja">日本語</option>
+          <option value="it">Italiano</option>
+          <option value="id">Bahasa Indonesia</option>
+        </select>
 
         <button type="button" class="nav-btn" data-open-dialog="dialog-folding" aria-label="Folding guide">
           <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v10H2zM2 3l6 6m6-6L8 9m0 0v4" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
@@ -34,7 +54,7 @@
           <span class="nav-label" data-i18n="header.contact">Contact</span>
         </button>
 
-        <button type="button" id="btn-tip-nav" class="nav-btn" data-open-dialog="dialog-tip" aria-label="Support" hidden>
+        <button type="button" id="btn-tip-nav" class="nav-btn" data-open-dialog="dialog-tip" aria-label="Support">
           <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13s-5-3.1-5-6.6A2.9 2.9 0 0 1 8 4.6a2.9 2.9 0 0 1 5 1.8C13 9.9 8 13 8 13Z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
           <span class="nav-label" data-i18n="header.tip">Support</span>
         </button>
@@ -82,6 +102,7 @@
                   <button type="button" id="btn-swap-icon" class="ghost-btn" data-i18n="editor.swapIcon">Swap icon</button>
                   <button type="button" id="btn-blank-frame" class="ghost-btn" data-i18n="editor.blankFrame">Blank frame</button>
                 </div>
+                <label for="photo-input" class="visually-hidden" data-i18n="editor.uploadPhoto">Upload photo</label>
                 <input type="file" id="photo-input" class="visually-hidden" accept="image/png,image/jpeg,image/webp,image/gif,image/avif">
               </div>
             </div>
@@ -90,7 +111,48 @@
 
           <fieldset class="details-fieldset">
             <legend class="field-label fieldset-legend" data-i18n="editor.detailsTitle">Back-card details</legend>
-            <div id="details-list" class="details-list"></div>
+            <div id="details-list" class="details-list">
+              <div class="detail-row">
+                <input type="text" class="detail-label-input" value="Harvest date" maxlength="48" aria-label="Row 1 label">
+                <input type="text" class="detail-value-input" value="" maxlength="140" placeholder="………… (handwritten)" aria-label="Value for Harvest date">
+                <button type="button" class="detail-remove" aria-label="Remove row Harvest date">×</button>
+              </div>
+              <div class="detail-row">
+                <input type="text" class="detail-label-input" value="Latin name" maxlength="48" aria-label="Row 2 label">
+                <input type="text" class="detail-value-input" value="" maxlength="140" aria-label="Value for Latin name">
+                <button type="button" class="detail-remove" aria-label="Remove row Latin name">×</button>
+              </div>
+              <div class="detail-row">
+                <input type="text" class="detail-label-input" value="Origin" maxlength="48" aria-label="Row 3 label">
+                <input type="text" class="detail-value-input" value="" maxlength="140" aria-label="Value for Origin">
+                <button type="button" class="detail-remove" aria-label="Remove row Origin">×</button>
+              </div>
+              <div class="detail-row">
+                <input type="text" class="detail-label-input" value="Sowing (indoors)" maxlength="48" aria-label="Row 4 label">
+                <input type="text" class="detail-value-input" value="" maxlength="140" aria-label="Value for Sowing (indoors)">
+                <button type="button" class="detail-remove" aria-label="Remove row Sowing (indoors)">×</button>
+              </div>
+              <div class="detail-row">
+                <input type="text" class="detail-label-input" value="Sowing (outdoors)" maxlength="48" aria-label="Row 5 label">
+                <input type="text" class="detail-value-input" value="" maxlength="140" aria-label="Value for Sowing (outdoors)">
+                <button type="button" class="detail-remove" aria-label="Remove row Sowing (outdoors)">×</button>
+              </div>
+              <div class="detail-row">
+                <input type="text" class="detail-label-input" value="Harvest" maxlength="48" aria-label="Row 6 label">
+                <input type="text" class="detail-value-input" value="" maxlength="140" aria-label="Value for Harvest">
+                <button type="button" class="detail-remove" aria-label="Remove row Harvest">×</button>
+              </div>
+              <div class="detail-row">
+                <input type="text" class="detail-label-input" value="Sunlight" maxlength="48" aria-label="Row 7 label">
+                <input type="text" class="detail-value-input" value="" maxlength="140" aria-label="Value for Sunlight">
+                <button type="button" class="detail-remove" aria-label="Remove row Sunlight">×</button>
+              </div>
+              <div class="detail-row">
+                <input type="text" class="detail-label-input" value="Water needs" maxlength="48" aria-label="Row 8 label">
+                <input type="text" class="detail-value-input" value="" maxlength="140" aria-label="Value for Water needs">
+                <button type="button" class="detail-remove" aria-label="Remove row Water needs">×</button>
+              </div>
+            </div>
             <button type="button" id="btn-add-row" class="add-row-btn" data-i18n="editor.addRow">+ Add row</button>
           </fieldset>
 
@@ -142,7 +204,7 @@
       <section id="panel-preview" class="preview-panel" aria-label="Printable sheet preview" data-zoom-mode="fit">
         <div class="preview-toolbar" id="preview-toolbar" role="toolbar" aria-label="Preview zoom controls">
           <button type="button" id="btn-zoom-out" class="zoom-btn" aria-label="Zoom out">−</button>
-          <button type="button" id="btn-zoom-reset" class="zoom-btn zoom-readout" aria-label="Reset zoom to fit">Fit</button>
+          <button type="button" id="btn-zoom-reset" class="zoom-btn zoom-readout" aria-label="Reset zoom to fit" aria-pressed="true">Fit</button>
           <button type="button" id="btn-zoom-in" class="zoom-btn" aria-label="Zoom in">+</button>
           <span class="zoom-sep" aria-hidden="true"></span>
           <button type="button" id="btn-zoom-fit-width" class="zoom-btn zoom-text-btn" aria-pressed="false" data-i18n="editor.zoomFitWidth">Fit width</button>

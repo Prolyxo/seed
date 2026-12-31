@@ -165,7 +165,7 @@ export function renderSeedBagSvg(state, locale, { renderArt = null } = {}) {
       'text-anchor': 'middle',
       'font-family': 'var(--font-mono)',
       'font-size': (2.3 * scale).toFixed(2),
-      fill: '#787874',
+      fill: '#555854',
       ...(isRtl ? { direction: 'rtl' } : {}),
     });
   }
@@ -321,7 +321,7 @@ export function renderSeedBagSvg(state, locale, { renderArt = null } = {}) {
       'font-family': 'var(--font-ui)',
       'font-size': (2.6 * stripScale).toFixed(2),
       'letter-spacing': isRtl ? '0' : '0.25',
-      fill: '#757570',
+      fill: '#555854',
       ...(isRtl ? { direction: 'rtl' } : {}),
     });
 
@@ -356,7 +356,7 @@ export function renderSeedBagSvg(state, locale, { renderArt = null } = {}) {
         'text-anchor': 'middle',
         'font-family': 'var(--font-ui)',
         'font-size': (1.95 * stripScale).toFixed(2),
-        fill: '#757570',
+        fill: '#555854',
         ...(isRtl ? { direction: 'rtl' } : {}),
       });
     }

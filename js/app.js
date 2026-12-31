@@ -5,7 +5,6 @@
 
 import { SITE_CONFIG } from '../config.js';
 import {
-  SUPPORTED_LOCALES,
   detectInitialLocale,
   loadLocale,
   saveLocalePreference,
@@ -14,7 +13,6 @@ import {
 import { PAPER_FORMATS, getPaperFormat } from './geometry.js';
 import { renderSeedBagSvg } from './svg-renderer.js';
 import { appendFoldDiagram } from './folding-diagrams.js';
-import { sanitizeImageFile } from './image-sanitizer.js';
 import {
   clampText,
   isSafeDataImageUrl,
@@ -28,10 +26,15 @@ import {
 const DRAFT_KEY = 'prolyxo_seed_draft_v1';
 const MAX_DETAIL_ROWS = 24;
 
+// Kick off active locale fetch immediately alongside initial module evaluation
+const initialLang = detectInitialLocale();
+const initialLocalePromise = loadLocale(initialLang);
+
 // Lazy-loaded module caches (NOT fetched on initial page paint!)
 let catalogModule = null;
 let artModule = null;
 let qrModule = null;
+let imageSanitizerModule = null;
 let iconPickerLoaded = false;
 
 let activeLocale = null;
@@ -141,6 +144,13 @@ async function ensureQrModule() {
     qrModule = await import('./qr-svg.js');
   }
   return qrModule;
+}
+
+async function ensureImageSanitizer() {
+  if (!imageSanitizerModule) {
+    imageSanitizerModule = await import('./image-sanitizer.js');
+  }
+  return imageSanitizerModule;
 }
 
 /* Update CSS custom properties & @page size via CSSOM (no inline <style>, CSP-safe!) */
@@ -394,14 +404,6 @@ function applyLocaleToDom() {
   renderPreview();
 }
 
-function populateLanguageSelector() {
-  const select = document.getElementById('lang-select');
-  select.replaceChildren();
-  for (const loc of SUPPORTED_LOCALES) {
-    select.appendChild(makeEl('option', { value: loc.code }, loc.name));
-  }
-}
-
 /**
  * Smart non-destructive auto-fill when user types a recognized seed name in any of the 12 languages.
  * Preserves every row whose key is in state.touchedKeys and never overwrites uploaded photos.
@@ -514,6 +516,7 @@ async function handlePhotoUpload(file) {
   showUploadError('');
   if (!file) return;
   try {
+    const { sanitizeImageFile } = await ensureImageSanitizer();
     const dataUrl = await sanitizeImageFile(file);
     state.photoDataUrl = dataUrl;
     state.illustrationMode = 'photo';
@@ -695,7 +698,7 @@ function updateContactLinks() {
 
 async function fetchGitHubStars() {
   try {
-    const res = await fetch('./data/stats.json', { credentials: 'same-origin' });
+    const res = await fetch('./data/stats.json', { credentials: 'same-origin', priority: 'low' });
     if (!res.ok) return;
     const data = await res.json();
     const count = Number(data?.stars);
@@ -704,6 +707,21 @@ async function fetchGitHubStars() {
     }
   } catch {
     // Silent fallback keeps initial 0
+  }
+}
+
+function scheduleStarsFetch() {
+  const run = () => {
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(() => fetchGitHubStars(), { timeout: 1500 });
+    } else {
+      window.setTimeout(fetchGitHubStars, 150);
+    }
+  };
+  if (document.readyState === 'complete') {
+    run();
+  } else {
+    window.addEventListener('load', run, { once: true });
   }
 }
 
@@ -829,7 +847,6 @@ function updateShortcutHint() {
 }
 
 async function init() {
-  populateLanguageSelector();
   updateShortcutHint();
 
   const repoUrl = activeForge.repoUrl;
@@ -837,8 +854,8 @@ async function init() {
   document.getElementById('footer-repo-link').setAttribute('href', repoUrl);
   document.getElementById('footer-repo-link').textContent = activeForge.repo;
 
-  state.lang = detectInitialLocale();
-  activeLocale = await loadLocale(state.lang);
+  state.lang = initialLang;
+  activeLocale = await initialLocalePromise;
 
   // Restore saved draft if present
   const draft = loadDraft();
@@ -888,8 +905,8 @@ async function init() {
   applyLocaleToDom();
   if (state.matchedSeedId) updateAutoFillBanner(state.seedName.trim());
 
-  // Same-origin static stars snapshot
-  fetchGitHubStars();
+  // Defer cosmetic same-origin star count snapshot off the critical startup path
+  scheduleStarsFetch();
 
   // Events
   document.getElementById('lang-select').addEventListener('change', (e) => {

@@ -387,6 +387,7 @@ test('audit: favicon safety, prototype-key guards, bounds checks, and CI workflo
     'field-label-row',
     'updatePresetActiveState',
     'handlePresetClick',
+    'populateLanguageSelector',
   ];
   const runtimeFiles = [
     'index.html',
@@ -399,5 +400,99 @@ test('audit: favicon safety, prototype-key guards, bounds checks, and CI workflo
     for (const tok of deadTokens) {
       assert.equal(content.includes(tok), false, `Dead code token "${tok}" found in ${rel}`);
     }
+  }
+});
+
+test('pagespeed: Trusted Types, photo-input label, modulepreload, static CLS rows, contrast, and precompress', async () => {
+  const os = await import('node:os');
+  const zlib = await import('node:zlib');
+  const { precompressDir } = await import('../scripts/precompress.mjs');
+
+  const html = await fs.readFile(path.join(ROOT, 'index.html'), 'utf8');
+  assert.match(html, /require-trusted-types-for 'script'; trusted-types 'none';/);
+  assert.match(html, /<label\s+for="photo-input"/);
+  assert.match(html, /<button[^>]*id="btn-zoom-reset"[^>]*aria-pressed="true"/);
+  assert.equal((html.match(/class="detail-row"/g) || []).length, 8, 'Must pre-render 8 detail rows for 0 CLS');
+
+  for (const mod of [
+    'js/app.js',
+    'config.js',
+    'js/i18n.js',
+    'js/geometry.js',
+    'js/svg-renderer.js',
+    'js/folding-diagrams.js',
+    'js/security.js',
+  ]) {
+    assert.ok(html.includes(`<link rel="modulepreload" href="${mod}">`), `Missing modulepreload for ${mod}`);
+  }
+
+  // Static #lang-select options match SUPPORTED_LOCALES 1-for-1
+  const selectMatch = html.match(/<select id="lang-select"[^>]*>([\s\S]*?)<\/select>/);
+  assert.ok(selectMatch, 'Missing #lang-select');
+  const opts = [...selectMatch[1].matchAll(/<option value="([^"]+)">([^<]+)<\/option>/g)].map((m) => ({
+    code: m[1],
+    name: m[2],
+  }));
+  assert.deepEqual(opts, SUPPORTED_LOCALES.map(({ code, name }) => ({ code, name })));
+
+  // Contrast ratios >= 4.5 across surfaces
+  const css = await fs.readFile(path.join(ROOT, 'css/style.css'), 'utf8');
+  const getToken = (name) => {
+    const m = css.match(new RegExp(`${name}:\\s*(#[0-9a-f]{6})`, 'i'));
+    assert.ok(m, `Missing CSS token ${name}`);
+    return m[1];
+  };
+  const lum = (hex) => {
+    const n = parseInt(hex.slice(1), 16);
+    const rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => {
+      const s = c / 255;
+      return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+  };
+  const contrast = (a, b) => {
+    const la = lum(a);
+    const lb = lum(b);
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  };
+  const fgs = [getToken('--ink-primary'), getToken('--ink-secondary'), getToken('--ink-muted')];
+  const bgs = [getToken('--bg-canvas'), getToken('--bg-surface'), getToken('--bg-surface-subtle'), '#ffffff'];
+  for (const fg of fgs) {
+    for (const bg of bgs) {
+      assert.ok(contrast(fg, bg) >= 4.5, `Contrast ${fg} on ${bg} below 4.5: ${contrast(fg, bg).toFixed(2)}`);
+    }
+  }
+  assert.ok(contrast('#555854', '#ffffff') >= 4.5, 'SVG muted text contrast must be >= 4.5');
+  const svgSrc = await fs.readFile(path.join(ROOT, 'js/svg-renderer.js'), 'utf8');
+  assert.doesNotMatch(svgSrc, /#787874|#757570/);
+
+  // Verify zero non-composited transitions remain in style.css
+  assert.doesNotMatch(css, /\btransition\s*:/);
+
+  // Verify .gitlab-ci.yml runs precompress.mjs and precompressDir round-trips cleanly
+  const gitlabYml = await fs.readFile(path.join(ROOT, '.gitlab-ci.yml'), 'utf8');
+  assert.match(gitlabYml, /node scripts\/precompress\.mjs public/);
+
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'seed-precompress-'));
+  try {
+    await fs.mkdir(path.join(tmpDir, 'css'));
+    await fs.mkdir(path.join(tmpDir, 'js'));
+    for (const rel of ['index.html', 'css/style.css', 'js/app.js']) {
+      await fs.copyFile(path.join(ROOT, rel), path.join(tmpDir, rel));
+    }
+    const count = await precompressDir(tmpDir);
+    assert.equal(count, 3);
+    for (const rel of ['index.html', 'css/style.css', 'js/app.js']) {
+      const orig = await fs.readFile(path.join(tmpDir, rel));
+      const gz = await fs.readFile(path.join(tmpDir, `${rel}.gz`));
+      const br = await fs.readFile(path.join(tmpDir, `${rel}.br`));
+      assert.deepEqual(zlib.gunzipSync(gz), orig);
+      assert.deepEqual(zlib.brotliDecompressSync(br), orig);
+      if (rel === 'css/style.css' || rel === 'js/app.js') {
+        assert.ok(br.length < 9000, `Expected ${rel}.br < 9000 bytes, got ${br.length}`);
+      }
+    }
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true });
   }
 });

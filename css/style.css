@@ -59,8 +59,8 @@
     --border-strong: #a79f90;
 
     --ink-primary: #1b1f1c;
-    --ink-secondary: #5a615c;
-    --ink-muted: #6c726d;
+    --ink-secondary: #4d544f;
+    --ink-muted: #565d58;
 
     --accent: #1f3a2c;
     --accent-hover: #172c21;
@@ -192,7 +192,7 @@
   .lang-select {
     box-sizing: border-box;
     block-size: 32px;
-    max-inline-size: 132px;
+    inline-size: 128px;
     padding-inline: 0.52rem 0.32rem;
     font-size: 0.8125rem;
     font-weight: 500;
@@ -218,7 +218,6 @@
     font-size: 0.8125rem;
     font-weight: 500;
     color: var(--ink-secondary);
-    transition: background-color 140ms ease, color 140ms ease;
     white-space: nowrap;
   }
 
@@ -247,7 +246,6 @@
     font-weight: 600;
     text-decoration: none;
     color: var(--ink-primary);
-    transition: background-color 140ms ease, border-color 140ms ease;
   }
 
   .github-pill:hover {
@@ -349,7 +347,6 @@
     background: var(--bg-paper);
     border: 1px solid var(--border-input);
     border-radius: var(--radius-sm);
-    transition: border-color 120ms ease;
   }
 
   .input-lg {
@@ -675,7 +672,6 @@
     justify-content: center;
     gap: 0.5rem;
     text-decoration: none;
-    transition: background-color 140ms ease;
   }
 
   .primary-btn:hover {
@@ -740,7 +736,6 @@
     align-items: center;
     justify-content: center;
     white-space: nowrap;
-    transition: background-color 120ms ease, color 120ms ease;
   }
 
   .zoom-btn:hover:not(:disabled) {
@@ -1035,7 +1030,6 @@
     border-radius: var(--radius-md);
     background: var(--bg-paper);
     text-decoration: none;
-    transition: background-color 120ms ease, border-color 120ms ease;
   }
 
   .pay-btn:hover {
@@ -1243,7 +1237,7 @@
     }
 
     .lang-select {
-      max-inline-size: 106px;
+      inline-size: 104px;
       padding-inline: 0.38rem 0.22rem;
       margin-inline-end: 0.06rem;
       font-size: 0.78rem;

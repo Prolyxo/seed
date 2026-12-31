@@ -32,6 +32,7 @@ pages:
         })
         .catch(() => {});
       "
+    - node scripts/precompress.mjs public
   artifacts:
     paths:
       - public
