@@ -12,6 +12,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { SITE_CONFIG } from '../config.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const QA_OUT_DIR = process.env.QA_OUT_DIR || '';
@@ -24,6 +25,8 @@ const MIME = {
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
 };
 
 function startStaticServer({ mockConfiguredTips = false } = {}) {
@@ -570,6 +573,106 @@ async function run() {
     assert.equal(tipCheck.hasConfigFootnote, false, 'Developer config.js footnote must not appear in live Tip dialog');
     await saveShot(cdp, sessionId, 'qa_dialog_tip_configured.png');
     console.log('✓ 8. Tip dialog configured mode (PayPal, Revolut, Crypto (multichain) + real QR, no config.js footnote)');
+
+    // 8b. Favicon renders non-blank fleuron glyph onto canvas
+    const favCheck = await cdp.eval(`(async () => {
+      const link = document.querySelector('link[rel="icon"]');
+      const href = link ? link.getAttribute('href') : '';
+      const img = new Image();
+      const loaded = await new Promise((resolve) => {
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = href;
+      });
+      if (!loaded || !img.naturalWidth) return { ok: false, href, loaded };
+      const c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 64;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0, 64, 64);
+      const pixels = ctx.getImageData(12, 12, 40, 40).data;
+      let darkPixels = 0;
+      for (let i = 0; i < pixels.length; i += 4) {
+        // Detect dark forest-green glyph (#1f3a2c) against light linen background (#f5f2eb)
+        if (pixels[i] < 100 && pixels[i + 1] < 120 && pixels[i + 2] < 100 && pixels[i + 3] > 180) {
+          darkPixels += 1;
+        }
+      }
+      return { ok: darkPixels >= 30, href, naturalWidth: img.naturalWidth, darkPixels };
+    })()`, sessionId);
+    assert.equal(favCheck.ok, true, `Favicon failed to render visible ❧ glyph: ${JSON.stringify(favCheck)}`);
+    console.log(`✓ 8b. Favicon SVG renders visible ❧ glyph (${favCheck.darkPixels} dark glyph px)`);
+
+    // 8c. Full uncropped wallet address display across all 5 real chains (desktop, Arabic RTL, mobile)
+    const expectedChains = SITE_CONFIG.donations.crypto.map((c) => ({ label: c.label, address: c.address }));
+    const verifyWalletLayout = async (modeLabel, expectTwoRows) => {
+      await cdp.eval(`document.getElementById('btn-tip-nav').click()`, sessionId);
+      await wait(220);
+      const results = await cdp.eval(`(async (expected) => {
+        const buttons = [...document.querySelectorAll('#crypto-chains button')];
+        const out = [];
+        for (let i = 0; i < buttons.length; i += 1) {
+          buttons[i].click();
+          await new Promise((r) => setTimeout(r, 80));
+          const el = document.getElementById('crypto-address');
+          const cs = getComputedStyle(el);
+          const rect = el.getBoundingClientRect();
+          out.push({
+            label: buttons[i].textContent,
+            text: el.textContent,
+            expected: expected[i]?.address || '',
+            textOverflow: cs.textOverflow,
+            direction: cs.direction,
+            scrollWidth: el.scrollWidth,
+            clientWidth: el.clientWidth,
+            height: +rect.height.toFixed(1),
+          });
+        }
+        return out;
+      })(${JSON.stringify(expectedChains)})`, sessionId);
+
+      assert.equal(results.length, expectedChains.length, `${modeLabel}: expected all ${expectedChains.length} chains`);
+      for (const r of results) {
+        assert.equal(r.text, r.expected, `${modeLabel} ${r.label}: address text mismatch`);
+        assert.notEqual(r.textOverflow, 'ellipsis', `${modeLabel} ${r.label}: must not truncate with ellipsis`);
+        assert.equal(r.direction, 'ltr', `${modeLabel} ${r.label}: must isolate direction: ltr`);
+        assert.ok(r.scrollWidth <= r.clientWidth + 1, `${modeLabel} ${r.label}: horizontal overflow ${r.scrollWidth} > ${r.clientWidth}`);
+        if (expectTwoRows) {
+          assert.ok(r.height >= 28 && r.height <= 64, `${modeLabel} ${r.label}: expected ~2 wrapped rows (28-64px), got ${r.height}px`);
+        }
+      }
+      await cdp.eval(`document.getElementById('dialog-tip').close()`, sessionId);
+      return results;
+    };
+
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 2, mobile: false }, sessionId);
+    await navigate(`${srvProd.url}/?lang=en`);
+    const desktopWallets = await verifyWalletLayout('desktop-en', true);
+    await cdp.eval(`document.getElementById('btn-tip-nav').click()`, sessionId);
+    await wait(200);
+    await saveShot(cdp, sessionId, 'qa_dialog_tip_prod_desktop.png');
+    await cdp.eval(`document.getElementById('dialog-tip').close()`, sessionId);
+
+    await navigate(`${srvProd.url}/?lang=ar`);
+    await verifyWalletLayout('desktop-ar-rtl', true);
+
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }, sessionId);
+    await navigate(`${srvProd.url}/?lang=fr`);
+    await verifyWalletLayout('mobile-fr', false);
+    console.log(`✓ 8c. Full uncropped wallet addresses on desktop (${desktopWallets.map((w) => `${w.label}:${w.height}px`).join(', ')}), Arabic RTL & mobile`);
+
+    // 8d. Malformed localStorage draft resilience (prototype keys + null/non-object entries)
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 2, mobile: false }, sessionId);
+    await cdp.eval(`window.localStorage.setItem('prolyxo_seed_draft_v1', JSON.stringify({
+      paper: 'constructor',
+      rows: [null, 42, { key: 'toString', label: 'X', value: 'Y' }],
+      touchedKeys: [null, 123, 'origin'],
+    }))`, sessionId);
+    await navigate(`${srvProd.url}/?lang=en`);
+    const malformedVb = await cdp.eval(`document.querySelector('#paper-sheet svg')?.getAttribute('viewBox')`, sessionId);
+    assert.equal(malformedVb, '0 0 210 297', 'Malformed draft must safely fall back to A4 viewBox');
+    await cdp.eval(`window.localStorage.removeItem('prolyxo_seed_draft_v1')`, sessionId);
+    console.log('✓ 8d. Malformed localStorage draft safely sanitized without errors');
 
     // 9. Zero runtime errors, zero CSP violations, zero external requests
     const cspViolations = await cdp.eval(`window.__cspViolations`, sessionId);

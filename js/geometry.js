@@ -12,7 +12,7 @@ export const PAPER_FORMATS = Object.freeze({
 });
 
 export function getPaperFormat(paperId) {
-  return PAPER_FORMATS[paperId] || PAPER_FORMATS.a4;
+  return Object.hasOwn(PAPER_FORMATS, paperId) ? PAPER_FORMATS[paperId] : PAPER_FORMATS.a4;
 }
 
 export function computeLayout(paperId = 'a4', marginMm = 5) {

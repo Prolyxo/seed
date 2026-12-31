@@ -85,7 +85,7 @@ export function t(locale, path, vars = null) {
   const parts = String(path).split('.');
   let cur = locale;
   for (const p of parts) {
-    if (cur && typeof cur === 'object' && p in cur) {
+    if (cur && typeof cur === 'object' && Object.hasOwn(cur, p)) {
       cur = cur[p];
     } else {
       return path;
@@ -93,5 +93,5 @@ export function t(locale, path, vars = null) {
   }
   if (typeof cur !== 'string') return path;
   if (!vars) return cur;
-  return cur.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : `{${k}}`));
+  return cur.replace(/\{(\w+)\}/g, (_, k) => (Object.hasOwn(vars, k) ? String(vars[k]) : `{${k}}`));
 }

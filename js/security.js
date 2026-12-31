@@ -30,7 +30,7 @@ export function isSafeHttpUrl(value) {
   if (typeof value !== 'string') return false;
   const trimmed = value.trim();
   if (!trimmed || trimmed.length > 300) return false;
-  if (trimmed.startsWith('//')) return false;
+  if (trimmed.startsWith('//') || /[\u0000-\u001f\u007f]/.test(trimmed)) return false;
   try {
     const parsed = new URL(trimmed);
     return parsed.protocol === 'https:' && Boolean(parsed.hostname) && !parsed.username && !parsed.password;
@@ -56,7 +56,7 @@ export function isSafeCryptoUri(value) {
 }
 
 export function isSafeDataImageUrl(value) {
-  if (typeof value !== 'string') return false;
+  if (typeof value !== 'string' || value.length > 2_000_000) return false;
   return /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(value);
 }
 
@@ -81,7 +81,13 @@ export function getActiveDonations(config) {
   const donations = config && typeof config === 'object' && config.donations ? config.donations : {};
   const paypal = isSafeHttpUrl(donations.paypal) ? donations.paypal.trim() : '';
   const revolut = isSafeHttpUrl(donations.revolut) ? donations.revolut.trim() : '';
-  const safeLocalQr = (v) => (typeof v === 'string' && /^\.\/data\/qr\/[a-z0-9._-]+\.(?:png|jpe?g|webp)$/i.test(v.trim()) ? v.trim() : '');
+  const safeLocalQr = (v) => (
+    typeof v === 'string'
+      && !v.includes('..')
+      && /^\.\/data\/qr\/[a-z0-9._-]+\.(?:png|jpe?g|webp)$/i.test(v.trim())
+      ? v.trim()
+      : ''
+  );
   const paypalQr = paypal ? safeLocalQr(donations.paypalQr) : '';
   const revolutQr = revolut ? safeLocalQr(donations.revolutQr) : '';
   const crypto = sanitizeCryptoEntries(donations.crypto);

@@ -16,7 +16,7 @@ pages:
   script:
     - rm -rf public
     - mkdir -p public/data
-    - cp index.html config.js LICENSE public/
+    - cp index.html favicon.svg config.js LICENSE public/
     - cp -r css js locales public/
     - cp -r data/* public/data/
     - |

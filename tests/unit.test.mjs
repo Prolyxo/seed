@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 import {
   PAPER_FORMATS,
+  getPaperFormat,
   computeLayout,
   rotatePoint,
   stringDisplayWidth,
@@ -38,7 +39,7 @@ import {
   VERSION_M_SPECS,
 } from '../js/qr-svg.js';
 import { SITE_CONFIG } from '../config.js';
-import { SUPPORTED_LOCALES } from '../js/i18n.js';
+import { SUPPORTED_LOCALES, t } from '../js/i18n.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -315,4 +316,53 @@ test('security: strict CSP, zero unsafe DOM sinks, URL validation, clean product
   assert.equal(prodDonations.revolutQr, './data/qr/revolut.jpg');
   assert.deepEqual(prodDonations.crypto.map((c) => c.label), ['TON', 'ETH', 'BSC / BNB', 'SOL', 'BTC']);
   assert.equal(SITE_CONFIG.contactEmail, '');
+});
+
+test('audit: favicon safety, prototype-key guards, bounds checks, and CI workflow hardening', async () => {
+  // Favicon exists, displays fleuron, and has zero script/style/handler vectors
+  const html = await fs.readFile(path.join(ROOT, 'index.html'), 'utf8');
+  assert.match(html, /<link\s+rel="icon"\s+type="image\/svg\+xml"\s+href="\.\/favicon\.svg">/);
+  const favicon = await fs.readFile(path.join(ROOT, 'favicon.svg'), 'utf8');
+  assert.ok(favicon.includes('❧'), 'favicon.svg must contain ❧');
+  assert.doesNotMatch(favicon, /<script\b/i);
+  assert.doesNotMatch(favicon, /<style\b/i);
+  assert.doesNotMatch(favicon, /\son[a-z]+\s*=/i);
+
+  // Contact form must not use method="dialog"
+  assert.doesNotMatch(html, /<form[^>]*id="contact-form"[^>]*method="dialog"/i);
+
+  // Prototype-key safety
+  assert.equal(getPaperFormat('constructor').width, 210);
+  assert.equal(getPaperFormat('__proto__').width, 210);
+  assert.equal(getPaperFormat('toString').width, 210);
+  const protoLayout = computeLayout('constructor', 5);
+  assert.ok(Number.isFinite(protoLayout.cx) && Number.isFinite(protoLayout.cardW));
+  assert.equal(t({ a: 'ok' }, 'toString'), 'toString');
+  assert.equal(t({ a: 'constructor' }, 'constructor'), 'constructor');
+  assert.equal(t({ a: '{toString}' }, 'a', {}), '{toString}');
+
+  // Data-URL length & HTTP control-char guards & QR path traversal guard
+  assert.equal(isSafeDataImageUrl('data:image/jpeg;base64,' + 'A'.repeat(2_000_001)), false);
+  assert.equal(isSafeHttpUrl('https://paypal.me/ok\u0000evil'), false);
+  assert.equal(isSafeHttpUrl('https://paypal.me/ok\nevil'), false);
+  const traversal = getActiveDonations({
+    paypal: 'https://www.paypal.me/inertie00',
+    paypalQr: './data/qr/../stats.json.jpg',
+  });
+  assert.equal(traversal.paypalQr, '');
+
+  // CI/Pages workflows must copy favicon.svg and avoid direct ${{ ... }} inside run: lines
+  const ciYml = await fs.readFile(path.join(ROOT, '.github/workflows/ci.yml'), 'utf8');
+  const pagesYml = await fs.readFile(path.join(ROOT, '.github/workflows/pages.yml'), 'utf8');
+  const gitlabYml = await fs.readFile(path.join(ROOT, '.gitlab-ci.yml'), 'utf8');
+
+  assert.match(pagesYml, /cp index\.html favicon\.svg config\.js LICENSE _site\//);
+  assert.match(gitlabYml, /cp index\.html favicon\.svg config\.js LICENSE public\//);
+  for (const [name, yml] of [['ci.yml', ciYml], ['pages.yml', pagesYml]]) {
+    for (const line of yml.split('\n')) {
+      if (/^\s*run:/.test(line)) {
+        assert.doesNotMatch(line, /\$\{\{/, `${name} interpolates expression directly in run: line`);
+      }
+    }
+  }
 });

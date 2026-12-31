@@ -26,6 +26,7 @@ import {
 } from './security.js';
 
 const DRAFT_KEY = 'prolyxo_seed_draft_v1';
+const MAX_DETAIL_ROWS = 24;
 
 // Lazy-loaded module caches (NOT fetched on initial page paint!)
 let catalogModule = null;
@@ -37,6 +38,8 @@ let activeLocale = null;
 let lastAutoFillSnapshot = null;
 let lastDialogTrigger = null;
 let activeCryptoIndex = 0;
+let seedInputSeq = 0;
+let langSwitchSeq = 0;
 
 const activeDonations = getActiveDonations(SITE_CONFIG);
 const activeForge = resolveActiveForge(SITE_CONFIG, window.location.hostname);
@@ -106,16 +109,16 @@ function saveDraft() {
       artId: typeof state.artId === 'string' ? clampText(state.artId, 40) : null,
       photoDataUrl: isSafeDataImageUrl(state.photoDataUrl) ? state.photoDataUrl : '',
       bw: Boolean(state.bw),
-      paper: state.paper in PAPER_FORMATS ? state.paper : 'a4',
+      paper: Object.hasOwn(PAPER_FORMATS, state.paper) ? state.paper : 'a4',
       margin: state.margin === 0 ? 0 : 5,
       guideStrip: Boolean(state.guideStrip),
-      rows: state.rows.slice(0, 16).map((r) => ({
+      rows: state.rows.slice(0, MAX_DETAIL_ROWS).map((r) => ({
         key: typeof r.key === 'string' ? clampText(r.key, 32) : '',
         label: clampText(r.label, 48),
         value: clampText(r.value, 140),
         dotted: Boolean(r.dotted),
       })),
-      touchedKeys: Array.from(state.touchedKeys).slice(0, 20),
+      touchedKeys: Array.from(state.touchedKeys).slice(0, 32),
     };
     window.localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
   } catch {
@@ -467,6 +470,7 @@ function applySeedAutoFill(seed, displayName) {
 }
 
 async function handleSeedNameInput(rawValue) {
+  const seq = ++seedInputSeq;
   const value = clampText(rawValue, 60);
   state.seedName = value;
   renderPreview();
@@ -480,6 +484,7 @@ async function handleSeedNameInput(rawValue) {
   }
 
   const { catalog } = await ensureCatalogAndArt();
+  if (seq !== seedInputSeq) return;
   const match = catalog.matchSeed(value);
   if (match && match.id !== state.matchedSeedId) {
     applySeedAutoFill(match, value.trim());
@@ -493,7 +498,9 @@ async function handleSeedNameInput(rawValue) {
 }
 
 async function handlePresetClick(presetId) {
+  const seq = ++seedInputSeq;
   const { catalog } = await ensureCatalogAndArt();
+  if (seq !== seedInputSeq) return;
   const seed = catalog.getSeedById(presetId);
   if (!seed) return;
   const localizedName = t(activeLocale, `presets.${presetId}`);
@@ -741,6 +748,7 @@ function setMobileTab(tab) {
 }
 
 function resetDraft() {
+  seedInputSeq += 1;
   state.seedName = '';
   state.matchedSeedId = null;
   state.illustrationMode = 'blank';
@@ -774,9 +782,12 @@ function resetDraft() {
 }
 
 async function switchLanguage(code) {
+  const seq = ++langSwitchSeq;
+  const loaded = await loadLocale(code);
+  if (seq !== langSwitchSeq) return;
   state.lang = code;
   saveLocalePreference(code);
-  activeLocale = await loadLocale(code);
+  activeLocale = loaded;
 
   // Translate untouched default row labels & auto-filled seed care values cleanly
   if (state.matchedSeedId && catalogModule) {
@@ -791,7 +802,7 @@ async function switchLanguage(code) {
     }
   } else {
     state.rows = state.rows.map((row) => {
-      if (row.key && !state.touchedKeys.has(row.key) && activeLocale.fields[row.key]) {
+      if (row.key && !state.touchedKeys.has(row.key) && Object.hasOwn(activeLocale.fields, row.key)) {
         return { ...row, label: activeLocale.fields[row.key] };
       }
       return row;
@@ -870,23 +881,31 @@ async function init() {
   const draft = loadDraft();
   if (draft) {
     state.seedName = clampText(draft.seedName || '', 60);
-    state.matchedSeedId = typeof draft.matchedSeedId === 'string' ? draft.matchedSeedId : null;
+    state.matchedSeedId = typeof draft.matchedSeedId === 'string' ? clampText(draft.matchedSeedId, 40) : null;
     state.illustrationMode = ['blank', 'art', 'photo'].includes(draft.illustrationMode) ? draft.illustrationMode : 'blank';
-    state.artId = typeof draft.artId === 'string' ? draft.artId : null;
+    state.artId = typeof draft.artId === 'string' ? clampText(draft.artId, 40) : null;
     state.photoDataUrl = isSafeDataImageUrl(draft.photoDataUrl) ? draft.photoDataUrl : '';
     state.bw = Boolean(draft.bw);
-    state.paper = draft.paper in PAPER_FORMATS ? draft.paper : 'a4';
+    state.paper = Object.hasOwn(PAPER_FORMATS, draft.paper) ? draft.paper : 'a4';
     state.margin = draft.margin === 0 ? 0 : 5;
     state.guideStrip = draft.guideStrip !== false;
-    state.rows = Array.isArray(draft.rows) && draft.rows.length
-      ? draft.rows.map((r) => ({
-          key: typeof r.key === 'string' ? r.key : '',
+    const validRows = Array.isArray(draft.rows)
+      ? draft.rows
+        .filter((r) => r && typeof r === 'object')
+        .slice(0, MAX_DETAIL_ROWS)
+        .map((r) => ({
+          key: typeof r.key === 'string' ? clampText(r.key, 32) : '',
           label: clampText(r.label || '', 48),
           value: clampText(r.value || '', 140),
           dotted: Boolean(r.dotted),
         }))
-      : defaultRows(activeLocale);
-    state.touchedKeys = new Set(Array.isArray(draft.touchedKeys) ? draft.touchedKeys : []);
+      : [];
+    state.rows = validRows.length ? validRows : defaultRows(activeLocale);
+    state.touchedKeys = new Set(
+      Array.isArray(draft.touchedKeys)
+        ? draft.touchedKeys.filter((k) => typeof k === 'string').slice(0, 32).map((k) => clampText(k, 32))
+        : [],
+    );
 
     document.getElementById('seed-name').value = state.seedName;
     document.getElementById('opt-bw').checked = state.bw;
@@ -965,6 +984,7 @@ async function init() {
   });
 
   document.getElementById('btn-add-row').addEventListener('click', () => {
+    if (state.rows.length >= MAX_DETAIL_ROWS) return;
     state.rows.push({ key: '', label: '', value: '', dotted: false });
     saveDraft();
     renderDetailsList();
@@ -972,7 +992,7 @@ async function init() {
   });
 
   document.getElementById('paper-select').addEventListener('change', (e) => {
-    state.paper = e.target.value in PAPER_FORMATS ? e.target.value : 'a4';
+    state.paper = Object.hasOwn(PAPER_FORMATS, e.target.value) ? e.target.value : 'a4';
     applyPaperPageSize(state.paper);
     renderPreview();
     saveDraft();
@@ -1012,6 +1032,7 @@ async function init() {
   document.getElementById('tab-preview').addEventListener('click', () => setMobileTab('preview'));
 
   // Contact live link updates
+  document.getElementById('contact-form').addEventListener('submit', (e) => e.preventDefault());
   ['contact-type', 'contact-subject', 'contact-message'].forEach((id) => {
     document.getElementById(id).addEventListener('input', updateContactLinks);
     document.getElementById(id).addEventListener('change', updateContactLinks);

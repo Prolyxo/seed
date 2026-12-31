@@ -23,7 +23,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository (SHA-256 compatible)
-        run: git clone --depth=1 --branch "${{ github.ref_name }}" "https://github.com/${{ github.repository }}.git" .
+        env:
+          TARGET_REF: ${{ github.ref_name }}
+          TARGET_REPO: ${{ github.repository }}
+        run: git clone --depth=1 --branch "$TARGET_REF" -- "https://github.com/${TARGET_REPO}.git" .
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -33,14 +36,15 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site/data
-          cp index.html config.js LICENSE _site/
+          cp index.html favicon.svg config.js LICENSE _site/
           cp -r css js locales _site/
           cp -r data/* _site/data/
       - name: Refresh GitHub stars snapshot
         env:
           GH_TOKEN: ${{ github.token }}
+          TARGET_REPO: ${{ github.repository }}
         run: |
-          STARS=$(gh api "repos/${{ github.repository }}" --jq '.stargazers_count' 2>/dev/null || echo "")
+          STARS=$(gh api "repos/${TARGET_REPO}" --jq '.stargazers_count' 2>/dev/null || echo "")
           if [[ "$STARS" =~ ^[0-9]+$ ]]; then
             UPDATED=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
             printf '{"stars": %s, "updatedAt": "%s"}\n' "$STARS" "$UPDATED" > _site/data/stats.json

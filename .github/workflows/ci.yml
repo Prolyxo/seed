@@ -14,7 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository (SHA-256 compatible)
-        run: git clone --depth=1 --branch "${{ github.ref_name }}" "https://github.com/${{ github.repository }}.git" .
+        env:
+          TARGET_REF: ${{ github.head_ref || github.ref_name }}
+          TARGET_REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+        run: git clone --depth=1 --branch "$TARGET_REF" -- "https://github.com/${TARGET_REPO}.git" .
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
