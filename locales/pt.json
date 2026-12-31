@@ -24,15 +24,11 @@
     "seedPlaceholder": "Ex. Tomate, Manjericão, Mamão…",
     "autoFillStatus": "{name} reconhecida — ilustração e cuidados preenchidos",
     "undoAutoFill": "Desfazer",
-    "quickTries": "Exemplos:",
     "illustration": "Ilustração",
-    "illustrationMeta": "SVG vetorial",
     "uploadPhoto": "Enviar foto",
     "swapIcon": "Trocar",
     "blankFrame": "Quadro vazio",
-    "bwToggle": "Preto e branco (economia de tinta)",
     "detailsTitle": "Informações no verso",
-    "detailsMeta": "Editáveis",
     "rowLabelAria": "Rótulo da linha {n}",
     "rowValueAria": "Valor para {label}",
     "rowRemoveAria": "Remover linha {label}",
@@ -45,7 +41,7 @@
     "margin0": "0 mm borda a borda",
     "guideStrip": "Imprimir mini guia de dobradura na tira de corte",
     "printBtn": "Imprimir envelope",
-    "printHint": "Escala 100% · Sem margens extras · Frente apenas",
+    "printHint": "Dica: Escala 100% · Sem margens extras · Frente apenas",
     "previewCaption": "Prévia {paper} ({w} × {h} mm) · 1:1 pronto para imprimir",
     "zoomControls": "Controles de zoom da pré-visualização",
     "zoomOut": "Reduzir zoom",
@@ -53,11 +49,6 @@
     "zoomReset": "Redefinir zoom",
     "zoomFit": "Ajustar",
     "zoomFitWidth": "Largura"
-  },
-  "presets": {
-    "papaya": "Mamão",
-    "mango": "Manga",
-    "coriander": "Coentro"
   },
   "bag": {
     "headline": "Semeie",

@@ -6,7 +6,7 @@
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-// Palette keys turn monochrome automatically when bw = true
+// Botanical SVG illustration color palette
 const COLOR_PALETTE = {
   leaf: '#d8e3cf',
   leafDark: '#bdcfb2',
@@ -23,24 +23,8 @@ const COLOR_PALETTE = {
   dark: '#2c302c',
 };
 
-const BW_PALETTE = {
-  leaf: '#e4e4e4',
-  leafDark: '#cfcfcf',
-  stem: '#dfdfdf',
-  red: '#dcdcdc',
-  orange: '#e5e5e5',
-  yellow: '#efefef',
-  purple: '#dadada',
-  blue: '#e0e0e0',
-  pink: '#e8e8e8',
-  brown: '#d8d8d8',
-  cream: '#f3f3f3',
-  white: '#ffffff',
-  dark: '#262626',
-};
-
-function makeCtx(parent, bw) {
-  const pal = bw ? BW_PALETTE : COLOR_PALETTE;
+function makeCtx(parent) {
+  const pal = COLOR_PALETTE;
   const g = document.createElementNS(SVG_NS, 'g');
   g.setAttribute('stroke', '#1b1f1c');
   g.setAttribute('stroke-linecap', 'round');
@@ -582,8 +566,8 @@ const ART_DRAWERS = {
 
 export const ART_IDS = Object.freeze(Object.keys(ART_DRAWERS));
 
-export function renderBotanicalArt(svgParent, artId, bw = false) {
-  const drawer = ART_DRAWERS[artId] || ART_DRAWERS.generic_sprout;
-  const ctx = makeCtx(svgParent, Boolean(bw));
+export function renderBotanicalArt(svgParent, artId) {
+  const drawer = Object.hasOwn(ART_DRAWERS, artId) ? ART_DRAWERS[artId] : ART_DRAWERS.generic_sprout;
+  const ctx = makeCtx(svgParent);
   drawer(ctx);
 }

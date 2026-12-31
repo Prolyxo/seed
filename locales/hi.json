@@ -24,15 +24,11 @@
     "seedPlaceholder": "जैसे टमाटर, तुलसी, पपीता…",
     "autoFillStatus": "{name} पहचाना गया — चित्र और देखभाल जानकारी भरी गई",
     "undoAutoFill": "वापस लें",
-    "quickTries": "उदाहरण:",
     "illustration": "चित्र",
-    "illustrationMeta": "वेक्टर SVG",
     "uploadPhoto": "फ़ोटो अपलोड",
     "swapIcon": "बदलें",
     "blankFrame": "खाली फ्रेम",
-    "bwToggle": "ब्लैक & व्हाइट (स्याही बचत)",
     "detailsTitle": "पीछे की जानकारी",
-    "detailsMeta": "संपादन योग्य",
     "rowLabelAria": "पंक्ति {n} शीर्षक",
     "rowValueAria": "{label} का मान",
     "rowRemoveAria": "{label} हटाएं",
@@ -45,7 +41,7 @@
     "margin0": "0 मिमी किनारे तक",
     "guideStrip": "कटे हिस्से पर मिनी फोल्डिंग गाइड प्रिंट करें",
     "printBtn": "बीज बैग प्रिंट करें",
-    "printHint": "100% स्केल · बिना अतिरिक्त मार्जिन · एकतरफ़ा",
+    "printHint": "सुझाव: 100% स्केल · बिना अतिरिक्त मार्जिन · एकतरफ़ा",
     "previewCaption": "{paper} पूर्वावलोकन ({w} × {h} मिमी) · 1:1 प्रिंट हेतु तैयार",
     "zoomControls": "पूर्वावलोकन ज़ूम नियंत्रण",
     "zoomOut": "ज़ूम आउट",
@@ -53,11 +49,6 @@
     "zoomReset": "ज़ूम रीसेट करें",
     "zoomFit": "फिट",
     "zoomFitWidth": "चौड़ाई फिट"
-  },
-  "presets": {
-    "papaya": "पपीता",
-    "mango": "आम",
-    "coriander": "धनिया"
   },
   "bag": {
     "headline": "बोएं",

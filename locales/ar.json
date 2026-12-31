@@ -24,15 +24,11 @@
     "seedPlaceholder": "مثال: طماطم، ريحان، بابايا…",
     "autoFillStatus": "تم التعرف على {name} — تم ملء الرسم ومعلومات العناية",
     "undoAutoFill": "تراجع",
-    "quickTries": "أمثلة:",
     "illustration": "الرسم",
-    "illustrationMeta": "SVG متجه",
     "uploadPhoto": "رفع صورة",
     "swapIcon": "تغيير",
     "blankFrame": "إطار فارغ",
-    "bwToggle": "أبيض وأسود (توفير الحبر)",
     "detailsTitle": "معلومات الظهر",
-    "detailsMeta": "قابلة للتعديل",
     "rowLabelAria": "عنوان السطر {n}",
     "rowValueAria": "قيمة {label}",
     "rowRemoveAria": "حذف السطر {label}",
@@ -45,7 +41,7 @@
     "margin0": "0 مم من الحافة للحافة",
     "guideStrip": "طباعة دليل الطي المصغر على الشريط المقصوص",
     "printBtn": "طباعة الكيس",
-    "printHint": "مقياس 100% · دون هوامش إضافية · وجه واحد",
+    "printHint": "نصيحة: مقياس 100% · دون هوامش إضافية · وجه واحد",
     "previewCaption": "معاينة {paper} ({w} × {h} مم) · 1:1 جاهزة للطباعة",
     "zoomControls": "عناصر التكبير للمعاينة",
     "zoomOut": "تصغير",
@@ -53,11 +49,6 @@
     "zoomReset": "إعادة ضبط التكبير",
     "zoomFit": "ملاءمة",
     "zoomFitWidth": "ملاءمة العرض"
-  },
-  "presets": {
-    "papaya": "بابايا",
-    "mango": "مانجو",
-    "coriander": "كزبرة"
   },
   "bag": {
     "headline": "ازرع",

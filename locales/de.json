@@ -24,15 +24,11 @@
     "seedPlaceholder": "z. B. Tomate, Basilikum, Papaya…",
     "autoFillStatus": "{name} erkannt — Illustration & Pflege ergänzt",
     "undoAutoFill": "Rückgängig",
-    "quickTries": "Beispiele:",
     "illustration": "Illustration",
-    "illustrationMeta": "Vektor-SVG",
     "uploadPhoto": "Foto hochladen",
     "swapIcon": "Wechseln",
     "blankFrame": "Leerer Rahmen",
-    "bwToggle": "Schwarz-Weiß (Tintensparmodus)",
     "detailsTitle": "Rückseiten-Infos",
-    "detailsMeta": "Bearbeitbar",
     "rowLabelAria": "Bezeichnung Zeile {n}",
     "rowValueAria": "Wert für {label}",
     "rowRemoveAria": "Zeile {label} entfernen",
@@ -45,7 +41,7 @@
     "margin0": "0 mm randlos",
     "guideStrip": "Mini-Faltanleitung auf dem Abschnitt drucken",
     "printBtn": "Samentüte drucken",
-    "printHint": "Skalierung 100 % · Keine Zusatzränder · Einseitig",
+    "printHint": "Tipp: Skalierung 100 % · Keine Zusatzränder · Einseitig",
     "previewCaption": "{paper}-Vorschau ({w} × {h} mm) · 1:1 druckbereit",
     "zoomControls": "Zoom-Steuerung für Vorschau",
     "zoomOut": "Verkleinern",
@@ -53,11 +49,6 @@
     "zoomReset": "Zoom zurücksetzen",
     "zoomFit": "Einpassen",
     "zoomFitWidth": "Breite"
-  },
-  "presets": {
-    "papaya": "Papaya",
-    "mango": "Mango",
-    "coriander": "Koriander"
   },
   "bag": {
     "headline": "Säe",

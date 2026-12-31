@@ -24,15 +24,11 @@
     "seedPlaceholder": "Mis. Tomat, Kemangi, Pepaya…",
     "autoFillStatus": "{name} dikenali — ilustrasi & panduan diisi otomatis",
     "undoAutoFill": "Urungkan",
-    "quickTries": "Contoh:",
     "illustration": "Ilustrasi",
-    "illustrationMeta": "SVG vektor",
     "uploadPhoto": "Unggah foto",
     "swapIcon": "Ganti",
     "blankFrame": "Bingkai kosong",
-    "bwToggle": "Hitam putih (hemat tinta)",
     "detailsTitle": "Info bagian belakang",
-    "detailsMeta": "Dapat diubah",
     "rowLabelAria": "Label baris {n}",
     "rowValueAria": "Nilai untuk {label}",
     "rowRemoveAria": "Hapus baris {label}",
@@ -45,7 +41,7 @@
     "margin0": "0 mm tepi ke tepi",
     "guideStrip": "Cetak panduan lipat mini di bagian sisa kertas",
     "printBtn": "Cetak amplop benih",
-    "printHint": "Skala 100% · Tanpa margin tambahan · Satu sisi",
+    "printHint": "Tips: Skala 100% · Tanpa margin tambahan · Satu sisi",
     "previewCaption": "Pratinjau {paper} ({w} × {h} mm) · 1:1 siap cetak",
     "zoomControls": "Kontrol zoom pratinjau",
     "zoomOut": "Perkecil",
@@ -53,11 +49,6 @@
     "zoomReset": "Atur ulang zoom",
     "zoomFit": "Pas",
     "zoomFitWidth": "Pas lebar"
-  },
-  "presets": {
-    "papaya": "Pepaya",
-    "mango": "Mangga",
-    "coriander": "Ketumbar"
   },
   "bag": {
     "headline": "Tanam",

@@ -51,7 +51,6 @@ const state = {
   illustrationMode: 'blank', // 'blank' | 'art' | 'photo'
   artId: null,
   photoDataUrl: '',
-  bw: false,
   paper: 'a4',
   margin: 5,
   guideStrip: true,
@@ -108,7 +107,6 @@ function saveDraft() {
       illustrationMode: ['blank', 'art', 'photo'].includes(state.illustrationMode) ? state.illustrationMode : 'blank',
       artId: typeof state.artId === 'string' ? clampText(state.artId, 40) : null,
       photoDataUrl: isSafeDataImageUrl(state.photoDataUrl) ? state.photoDataUrl : '',
-      bw: Boolean(state.bw),
       paper: Object.hasOwn(PAPER_FORMATS, state.paper) ? state.paper : 'a4',
       margin: state.margin === 0 ? 0 : 5,
       guideStrip: Boolean(state.guideStrip),
@@ -237,7 +235,6 @@ function renderThumb() {
     const img = makeEl('img', {
       src: state.photoDataUrl,
       alt: '',
-      ...(state.bw ? { class: 'is-bw' } : {}),
     });
     frame.appendChild(img);
     return;
@@ -245,7 +242,7 @@ function renderThumb() {
   if (state.illustrationMode === 'art' && state.artId && artModule) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 100 110');
-    artModule.renderBotanicalArt(svg, state.artId, state.bw);
+    artModule.renderBotanicalArt(svg, state.artId);
     frame.appendChild(svg);
     return;
   }
@@ -327,12 +324,6 @@ function renderFoldingDialogSteps() {
       makeEl('div', { class: 'fold-step-desc' }, step.desc),
     );
     grid.appendChild(card);
-  });
-}
-
-function updatePresetActiveState() {
-  document.querySelectorAll('.preset-btn').forEach((btn) => {
-    btn.classList.toggle('is-active', btn.dataset.preset === state.matchedSeedId);
   });
 }
 
@@ -464,7 +455,6 @@ function applySeedAutoFill(seed, displayName) {
   renderDetailsList();
   renderThumb();
   renderPreview();
-  updatePresetActiveState();
   updateAutoFillBanner(displayName || state.seedName);
   saveDraft();
 }
@@ -478,7 +468,6 @@ async function handleSeedNameInput(rawValue) {
 
   if (value.trim().length < 2) {
     state.matchedSeedId = null;
-    updatePresetActiveState();
     updateAutoFillBanner('');
     return;
   }
@@ -490,32 +479,10 @@ async function handleSeedNameInput(rawValue) {
     applySeedAutoFill(match, value.trim());
   } else if (!match && state.matchedSeedId) {
     state.matchedSeedId = null;
-    updatePresetActiveState();
     updateAutoFillBanner('');
   } else if (match) {
     updateAutoFillBanner(value.trim());
   }
-}
-
-async function handlePresetClick(presetId) {
-  const seq = ++seedInputSeq;
-  const { catalog } = await ensureCatalogAndArt();
-  if (seq !== seedInputSeq) return;
-  const seed = catalog.getSeedById(presetId);
-  if (!seed) return;
-  const localizedName = t(activeLocale, `presets.${presetId}`);
-  state.seedName = localizedName;
-  document.getElementById('seed-name').value = localizedName;
-  // Reset touched flags on preset click for crisp preset switching unless user uploaded a photo
-  state.touchedKeys.delete('latinName');
-  state.touchedKeys.delete('sowingIndoor');
-  state.touchedKeys.delete('sowingOutdoor');
-  state.touchedKeys.delete('harvestPeriod');
-  state.touchedKeys.delete('exposure');
-  state.touchedKeys.delete('water');
-  state.touchedKeys.delete('hardiness');
-  state.illustrationMode = 'art';
-  applySeedAutoFill(seed, localizedName);
 }
 
 function undoLastAutoFill() {
@@ -526,7 +493,6 @@ function undoLastAutoFill() {
   state.rows = lastAutoFillSnapshot.rows;
   lastAutoFillSnapshot = null;
   updateAutoFillBanner('');
-  updatePresetActiveState();
   renderDetailsList();
   renderThumb();
   renderPreview();
@@ -586,7 +552,7 @@ async function populateIconPicker(filterText = '') {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 100 110');
     svg.setAttribute('aria-hidden', 'true');
-    art.renderBotanicalArt(svg, artId, state.bw);
+    art.renderBotanicalArt(svg, artId);
 
     btn.append(svg, makeEl('span', {}, label));
     btn.addEventListener('click', () => {
@@ -754,7 +720,6 @@ function resetDraft() {
   state.illustrationMode = 'blank';
   state.artId = null;
   state.photoDataUrl = '';
-  state.bw = false;
   state.paper = 'a4';
   state.margin = 5;
   state.guideStrip = true;
@@ -763,13 +728,11 @@ function resetDraft() {
   lastAutoFillSnapshot = null;
 
   document.getElementById('seed-name').value = '';
-  document.getElementById('opt-bw').checked = false;
   document.getElementById('paper-select').value = 'a4';
   document.querySelector('input[name="margin"][value="5"]').checked = true;
   document.getElementById('opt-guide-strip').checked = true;
   showUploadError('');
   updateAutoFillBanner('');
-  updatePresetActiveState();
   applyPaperPageSize('a4');
   renderDetailsList();
   renderThumb();
@@ -885,7 +848,6 @@ async function init() {
     state.illustrationMode = ['blank', 'art', 'photo'].includes(draft.illustrationMode) ? draft.illustrationMode : 'blank';
     state.artId = typeof draft.artId === 'string' ? clampText(draft.artId, 40) : null;
     state.photoDataUrl = isSafeDataImageUrl(draft.photoDataUrl) ? draft.photoDataUrl : '';
-    state.bw = Boolean(draft.bw);
     state.paper = Object.hasOwn(PAPER_FORMATS, draft.paper) ? draft.paper : 'a4';
     state.margin = draft.margin === 0 ? 0 : 5;
     state.guideStrip = draft.guideStrip !== false;
@@ -908,7 +870,6 @@ async function init() {
     );
 
     document.getElementById('seed-name').value = state.seedName;
-    document.getElementById('opt-bw').checked = state.bw;
     document.getElementById('paper-select').value = state.paper;
     const marginRadio = document.querySelector(`input[name="margin"][value="${state.margin}"]`);
     if (marginRadio) marginRadio.checked = true;
@@ -925,7 +886,6 @@ async function init() {
   setupTipDialog();
   updateContactLinks();
   applyLocaleToDom();
-  updatePresetActiveState();
   if (state.matchedSeedId) updateAutoFillBanner(state.seedName.trim());
 
   // Same-origin static stars snapshot
@@ -943,10 +903,6 @@ async function init() {
   });
 
   document.getElementById('btn-undo-autofill').addEventListener('click', undoLastAutoFill);
-
-  document.querySelectorAll('.preset-btn').forEach((btn) => {
-    btn.addEventListener('click', () => handlePresetClick(btn.dataset.preset));
-  });
 
   document.getElementById('btn-upload-photo').addEventListener('click', () => {
     document.getElementById('photo-input').click();
@@ -971,13 +927,6 @@ async function init() {
   document.getElementById('btn-blank-frame').addEventListener('click', () => {
     state.illustrationMode = 'blank';
     showUploadError('');
-    renderThumb();
-    renderPreview();
-    saveDraft();
-  });
-
-  document.getElementById('opt-bw').addEventListener('change', (e) => {
-    state.bw = e.target.checked;
     renderThumb();
     renderPreview();
     saveDraft();

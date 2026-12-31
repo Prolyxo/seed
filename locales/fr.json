@@ -24,15 +24,11 @@
     "seedPlaceholder": "Ex. Tomate, Basilic, Papaye…",
     "autoFillStatus": "{name} reconnue — illustration & conseils pré-remplis",
     "undoAutoFill": "Annuler",
-    "quickTries": "Exemples :",
     "illustration": "Illustration",
-    "illustrationMeta": "SVG vectoriel",
     "uploadPhoto": "Importer une photo",
     "swapIcon": "Changer",
     "blankFrame": "Cadre vide",
-    "bwToggle": "Noir & blanc (éco-encre)",
     "detailsTitle": "Informations au dos",
-    "detailsMeta": "Modifiables",
     "rowLabelAria": "Libellé ligne {n}",
     "rowValueAria": "Valeur pour {label}",
     "rowRemoveAria": "Supprimer la ligne {label}",
@@ -45,7 +41,7 @@
     "margin0": "0 mm bord à bord",
     "guideStrip": "Imprimer le mini guide de pliage sur la bande de chute",
     "printBtn": "Imprimer le sachet",
-    "printHint": "Échelle 100 % · Sans marges supplémentaires · Recto seul",
+    "printHint": "Conseil : Échelle 100 % · Sans marges supplémentaires · Recto seul",
     "previewCaption": "Aperçu {paper} ({w} × {h} mm) · 1:1 prêt à imprimer",
     "zoomControls": "Commandes de zoom de l’aperçu",
     "zoomOut": "Zoom arrière",
@@ -53,11 +49,6 @@
     "zoomReset": "Réinitialiser le zoom",
     "zoomFit": "Ajuster",
     "zoomFitWidth": "Largeur"
-  },
-  "presets": {
-    "papaya": "Papaye",
-    "mango": "Mangue",
-    "coriander": "Coriandre"
   },
   "bag": {
     "headline": "Semez",

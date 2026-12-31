@@ -233,8 +233,16 @@ async function run() {
     await wait(300);
   };
 
+  const setSeedInput = async (val) => {
+    await cdp.eval(`(() => {
+      const el = document.getElementById('seed-name');
+      el.value = ${JSON.stringify(val)};
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    })()`, sessionId);
+  };
+
   try {
-    // 1. Desktop load & lazy loading verification (production empty config)
+    // 1. Desktop load & lazy loading verification (production config)
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 2, mobile: false }, sessionId);
     await navigate(`${srvProd.url}/?lang=fr`);
 
@@ -242,10 +250,26 @@ async function run() {
     assert.equal(srvProd.requests.some((r) => r.includes('botanical-art.js')), false, 'Art library must be lazy loaded');
     assert.equal(srvProd.requests.some((r) => r.includes('qr-svg.js')), false, 'QR encoder must be lazy loaded');
 
+    // Verify streamlined UI defaults
+    const uiDefaults = await cdp.eval(`({
+      optionsOpen: document.querySelector('.options-disclosure')?.open,
+      paper: document.getElementById('paper-select')?.value,
+      margin: document.querySelector('input[name="margin"]:checked')?.value,
+      printHint: document.querySelector('.print-hint')?.textContent,
+      hasPresetRow: Boolean(document.querySelector('.preset-row')),
+      hasBwToggle: Boolean(document.getElementById('opt-bw')),
+    })`, sessionId);
+    assert.equal(uiDefaults.optionsOpen, true, 'Paper & folding options must be unfolded by default');
+    assert.equal(uiDefaults.paper, 'a4', 'Default paper format must be A4');
+    assert.equal(uiDefaults.margin, '5', 'Default cut margin must be 5 mm');
+    assert.equal(uiDefaults.printHint, 'Conseil : Échelle 100 % · Sans marges supplémentaires · Recto seul');
+    assert.equal(uiDefaults.hasPresetRow, false, 'Preset chips must be removed');
+    assert.equal(uiDefaults.hasBwToggle, false, 'B&W toggle must be removed');
+
     // Production config now has real donations configured so Tip button must be visible
     const tipHidden = await cdp.eval(`document.getElementById('btn-tip-nav').hidden`, sessionId);
     assert.equal(tipHidden, false, 'Tip button must be visible when config.js donations are configured');
-    console.log('✓ 1. Initial load, lazy modules & visible configured Tip button');
+    console.log('✓ 1. Initial load, lazy modules, unfolded A4·5mm defaults & visible Tip button');
 
     // 2. Smart auto-fill + edit preservation + cross-language matching
     await cdp.eval(`(() => {
@@ -277,8 +301,8 @@ async function run() {
     const originVal = await cdp.eval(`document.querySelectorAll('.detail-row')[2].querySelector('.detail-value-input').value`, sessionId);
     assert.equal(originVal, 'Mon jardin bio', 'User-edited origin must NOT be overwritten by auto-fill');
 
-    // Test preset Papaye for screenshot
-    await cdp.eval(`document.querySelector('[data-preset="papaya"]').click()`, sessionId);
+    // Type Papaye for screenshot
+    await setSeedInput('Papaye');
     await wait(200);
     await saveShot(cdp, sessionId, 'qa_desktop_fr_a4_papaye.png');
 
@@ -318,7 +342,7 @@ async function run() {
       assert.equal(docState.dir, code === 'ar' ? 'rtl' : 'ltr');
 
       if (code === 'ar') {
-        await cdp.eval(`document.querySelector('[data-preset="papaya"]').click()`, sessionId);
+        await setSeedInput('بابايا');
         await wait(180);
         await saveShot(cdp, sessionId, 'qa_desktop_ar_rtl.png');
       }
@@ -358,7 +382,7 @@ async function run() {
       sel.dispatchEvent(new Event('change', { bubbles: true }));
     })()`, sessionId);
     await wait(160);
-    await cdp.eval(`document.querySelector('[data-preset="papaya"]').click()`, sessionId);
+    await setSeedInput('Papaye');
     await wait(180);
 
     // 4. All 5 paper formats (A4, A3, A5, US Letter, US Legal) + real printToPDF (1 page each!)
@@ -468,7 +492,7 @@ async function run() {
     await cdp.eval(`document.getElementById('dialog-contact').close()`, sessionId);
 
     // Reload persistence
-    await cdp.eval(`document.querySelector('[data-preset="mango"]').click()`, sessionId);
+    await setSeedInput('Mangue');
     await wait(180);
     await navigate(`${srvProd.url}/?lang=fr`);
     const reloadedName = await cdp.eval(`document.getElementById('seed-name').value`, sessionId);
@@ -480,7 +504,7 @@ async function run() {
     // 7. Mobile viewport (390×844) layout & tabs
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }, sessionId);
     await wait(150);
-    await cdp.eval(`document.querySelector('[data-preset="papaya"]').click()`, sessionId);
+    await setSeedInput('Papaye');
     await wait(180);
     const mobileOverflow = await cdp.eval(`document.documentElement.scrollWidth <= 390`, sessionId);
     assert.equal(mobileOverflow, true, 'Mobile Edit tab must have zero horizontal overflow');

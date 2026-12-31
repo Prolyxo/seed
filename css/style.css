@@ -328,24 +328,10 @@
     gap: 0.26rem;
   }
 
-  .field-label-row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    inline-size: 100%;
-    gap: 0.5rem;
-  }
-
   .field-label {
     font-size: 0.78rem;
     font-weight: 600;
     color: var(--ink-primary);
-  }
-
-  .field-meta {
-    font-size: 0.72rem;
-    color: var(--ink-muted);
-    font-weight: 400;
   }
 
   .sub-label {
@@ -418,44 +404,6 @@
     color: var(--accent-soft-fg);
   }
 
-  .preset-row {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    flex-wrap: wrap;
-    margin-block-start: 0.08rem;
-  }
-
-  .preset-hint {
-    font-size: 0.73rem;
-    color: var(--ink-muted);
-    margin-inline-end: 0.1rem;
-  }
-
-  .preset-btn {
-    block-size: 26px;
-    padding-inline: 0.62rem;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--border-hairline);
-    background: var(--bg-paper);
-    font-size: 0.74rem;
-    font-weight: 500;
-    color: var(--ink-secondary);
-    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
-  }
-
-  .preset-btn:hover {
-    border-color: var(--border-input);
-    color: var(--ink-primary);
-  }
-
-  .preset-btn.is-active {
-    background: var(--accent-soft-bg);
-    border-color: var(--accent-soft-border);
-    color: var(--accent-soft-fg);
-    font-weight: 600;
-  }
-
   /* Illustration picker bar */
   .illustration-bar {
     display: flex;
@@ -486,10 +434,6 @@
     inline-size: 100%;
     block-size: 100%;
     object-fit: contain;
-  }
-
-  .thumb-frame img.is-bw {
-    filter: grayscale(1);
   }
 
   .thumb-dashed {
@@ -671,6 +615,10 @@
     font-size: 0.72rem;
     font-weight: 400;
     color: var(--ink-muted);
+  }
+
+  .options-disclosure[open] .options-summary-meta {
+    display: none;
   }
 
   .options-body {

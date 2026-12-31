@@ -70,19 +70,10 @@
               <button type="button" id="btn-undo-autofill" class="autofill-undo" data-i18n="editor.undoAutoFill">Undo</button>
             </div>
 
-            <div class="preset-row" role="group" aria-label="Quick examples">
-              <span class="preset-hint" data-i18n="editor.quickTries">Try:</span>
-              <button type="button" class="preset-btn" data-preset="papaya" data-i18n="presets.papaya">Papaya</button>
-              <button type="button" class="preset-btn" data-preset="mango" data-i18n="presets.mango">Mango</button>
-              <button type="button" class="preset-btn" data-preset="coriander" data-i18n="presets.coriander">Coriander</button>
-            </div>
           </div>
 
           <div class="field-group">
-            <div class="field-label-row">
-              <span class="field-label" data-i18n="editor.illustration">Illustration</span>
-              <span class="field-meta" data-i18n="editor.illustrationMeta">Vector SVG</span>
-            </div>
+            <span class="field-label" data-i18n="editor.illustration">Illustration</span>
             <div class="illustration-bar">
               <div class="thumb-frame" id="thumb-frame" aria-hidden="true"></div>
               <div class="illustration-actions">
@@ -92,25 +83,18 @@
                   <button type="button" id="btn-blank-frame" class="ghost-btn" data-i18n="editor.blankFrame">Blank frame</button>
                 </div>
                 <input type="file" id="photo-input" class="visually-hidden" accept="image/png,image/jpeg,image/webp,image/gif,image/avif">
-                <label class="inline-check">
-                  <input type="checkbox" id="opt-bw" name="bw">
-                  <span data-i18n="editor.bwToggle">Black &amp; white (ink-saver)</span>
-                </label>
               </div>
             </div>
             <p id="upload-error" class="field-error" role="alert" hidden></p>
           </div>
 
           <fieldset class="details-fieldset">
-            <legend class="field-label-row fieldset-legend">
-              <span data-i18n="editor.detailsTitle">Back-card details</span>
-              <span class="field-meta" data-i18n="editor.detailsMeta">Editable</span>
-            </legend>
+            <legend class="field-label fieldset-legend" data-i18n="editor.detailsTitle">Back-card details</legend>
             <div id="details-list" class="details-list"></div>
             <button type="button" id="btn-add-row" class="add-row-btn" data-i18n="editor.addRow">+ Add row</button>
           </fieldset>
 
-          <details class="options-disclosure">
+          <details class="options-disclosure" open>
             <summary class="options-summary">
               <span data-i18n="editor.optionsTitle">Paper &amp; folding options</span>
               <span id="options-summary-meta" class="options-summary-meta">A4 · 5 mm</span>
@@ -151,7 +135,7 @@
             <span data-i18n="editor.printBtn">Print seed bag</span>
             <kbd id="shortcut-kbd" class="shortcut-kbd">Ctrl+P</kbd>
           </button>
-          <p class="print-hint" data-i18n="editor.printHint">Scale 100% · No extra margins · Single-sided</p>
+          <p class="print-hint" data-i18n="editor.printHint">Tip: Scale 100% · No extra margins · Single-sided</p>
         </div>
       </section>
 

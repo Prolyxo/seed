@@ -24,15 +24,11 @@
     "seedPlaceholder": "Ej. Tomate, Albahaca, Papaya…",
     "autoFillStatus": "{name} reconocida — ilustración y cuidados rellenados",
     "undoAutoFill": "Deshacer",
-    "quickTries": "Ejemplos:",
     "illustration": "Ilustración",
-    "illustrationMeta": "SVG vectorial",
     "uploadPhoto": "Subir foto",
     "swapIcon": "Cambiar",
     "blankFrame": "Marco vacío",
-    "bwToggle": "Blanco y negro (ahorro de tinta)",
     "detailsTitle": "Datos del reverso",
-    "detailsMeta": "Editables",
     "rowLabelAria": "Etiqueta línea {n}",
     "rowValueAria": "Valor para {label}",
     "rowRemoveAria": "Eliminar línea {label}",
@@ -45,7 +41,7 @@
     "margin0": "0 mm borde a borde",
     "guideStrip": "Imprimir miniguía de plegado en la tira sobrante",
     "printBtn": "Imprimir sobre",
-    "printHint": "Escala 100 % · Sin márgenes extra · Una cara",
+    "printHint": "Consejo: Escala 100 % · Sin márgenes extra · Una cara",
     "previewCaption": "Vista {paper} ({w} × {h} mm) · 1:1 lista para imprimir",
     "zoomControls": "Controles de zoom de la vista previa",
     "zoomOut": "Alejar",
@@ -53,11 +49,6 @@
     "zoomReset": "Restablecer zoom",
     "zoomFit": "Ajustar",
     "zoomFitWidth": "Ancho"
-  },
-  "presets": {
-    "papaya": "Papaya",
-    "mango": "Mango",
-    "coriander": "Cilantro"
   },
   "bag": {
     "headline": "Siembra",

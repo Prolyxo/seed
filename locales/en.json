@@ -24,15 +24,11 @@
     "seedPlaceholder": "e.g. Tomato, Basil, Papaya…",
     "autoFillStatus": "{name} recognized — illustration & care info auto-filled",
     "undoAutoFill": "Undo",
-    "quickTries": "Try:",
     "illustration": "Illustration",
-    "illustrationMeta": "Vector SVG",
     "uploadPhoto": "Upload photo",
     "swapIcon": "Swap icon",
     "blankFrame": "Blank frame",
-    "bwToggle": "Black & white (ink-saver)",
     "detailsTitle": "Back-card details",
-    "detailsMeta": "Editable",
     "rowLabelAria": "Row {n} label",
     "rowValueAria": "Value for {label}",
     "rowRemoveAria": "Remove row {label}",
@@ -45,7 +41,7 @@
     "margin0": "0 mm edge-to-edge",
     "guideStrip": "Print mini folding guide on cut-off strip",
     "printBtn": "Print seed bag",
-    "printHint": "Scale 100% · No extra margins · Single-sided",
+    "printHint": "Tip: Scale 100% · No extra margins · Single-sided",
     "previewCaption": "{paper} preview ({w} × {h} mm) · 1:1 print ready",
     "zoomControls": "Preview zoom controls",
     "zoomOut": "Zoom out",
@@ -53,11 +49,6 @@
     "zoomReset": "Reset zoom to fit",
     "zoomFit": "Fit",
     "zoomFitWidth": "Fit width"
-  },
-  "presets": {
-    "papaya": "Papaya",
-    "mango": "Mango",
-    "coriander": "Coriander"
   },
   "bag": {
     "headline": "Sow",

@@ -24,15 +24,11 @@
     "seedPlaceholder": "例如：番茄、罗勒、木瓜…",
     "autoFillStatus": "已识别「{name}」— 已自动填入插画与种植信息",
     "undoAutoFill": "撤销",
-    "quickTries": "示例：",
     "illustration": "插画",
-    "illustrationMeta": "矢量 SVG",
     "uploadPhoto": "上传图片",
     "swapIcon": "更换图标",
     "blankFrame": "留白框",
-    "bwToggle": "黑白省墨模式",
     "detailsTitle": "背面信息",
-    "detailsMeta": "可编辑",
     "rowLabelAria": "第 {n} 行标题",
     "rowValueAria": "{label} 的内容",
     "rowRemoveAria": "删除 {label}",
@@ -45,7 +41,7 @@
     "margin0": "0 毫米满幅裁剪",
     "guideStrip": "在裁下的余纸上打印迷你折法图",
     "printBtn": "打印种子袋",
-    "printHint": "100% 缩放 · 无额外边距 · 单面打印",
+    "printHint": "提示：100% 缩放 · 无额外边距 · 单面打印",
     "previewCaption": "{paper} 预览（{w} × {h} 毫米）· 1:1 可直接打印",
     "zoomControls": "预览缩放控件",
     "zoomOut": "缩小",
@@ -53,11 +49,6 @@
     "zoomReset": "重置缩放",
     "zoomFit": "适配",
     "zoomFitWidth": "适配宽度"
-  },
-  "presets": {
-    "papaya": "木瓜",
-    "mango": "芒果",
-    "coriander": "香菜"
   },
   "bag": {
     "headline": "播种",

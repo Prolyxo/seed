@@ -42,16 +42,7 @@ export function renderSeedBagSvg(state, locale, { renderArt = null } = {}) {
     class: 'seed-bag-svg',
   });
 
-  // Grayscale filter for uploaded photos in B&W ink-saver mode
   const hasPhoto = Boolean(state.illustrationMode === 'photo' && isSafeDataImageUrl(state.photoDataUrl));
-  if (hasPhoto && state.bw) {
-    const defs = el('defs', {}, svg);
-    const filter = el('filter', { id: 'seed-bw-filter' }, defs);
-    el('feColorMatrix', {
-      type: 'matrix',
-      values: '0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 1 0',
-    }, filter);
-  }
 
   // White paper background
   el('rect', { x: 0, y: 0, width: pageW, height: pageH, fill: '#ffffff' }, svg);
@@ -145,7 +136,6 @@ export function renderSeedBagSvg(state, locale, { renderArt = null } = {}) {
       width: artW,
       height: artH,
       preserveAspectRatio: 'xMidYMid meet',
-      ...(state.bw ? { filter: 'url(#seed-bw-filter)' } : {}),
     }, strip);
   } else if (state.illustrationMode === 'art' && state.artId && typeof renderArt === 'function') {
     const artSvg = el('svg', {
@@ -156,7 +146,7 @@ export function renderSeedBagSvg(state, locale, { renderArt = null } = {}) {
       viewBox: '0 0 100 110',
       overflow: 'visible',
     }, strip);
-    renderArt(artSvg, state.artId, state.bw);
+    renderArt(artSvg, state.artId);
   } else {
     // Dashed hand-draw frame matching Patron_V5.typ
     el('rect', {

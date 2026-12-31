@@ -24,15 +24,11 @@
     "seedPlaceholder": "Напр.: Томат, Базилик, Папайя…",
     "autoFillStatus": "{name} найдено — рисунок и советы заполнены",
     "undoAutoFill": "Отменить",
-    "quickTries": "Примеры:",
     "illustration": "Рисунок",
-    "illustrationMeta": "Вектор SVG",
     "uploadPhoto": "Загрузить фото",
     "swapIcon": "Сменить",
     "blankFrame": "Пустая рамка",
-    "bwToggle": "Ч/Б (экономия чернил)",
     "detailsTitle": "Оборотная сторона",
-    "detailsMeta": "Изменяемо",
     "rowLabelAria": "Название строки {n}",
     "rowValueAria": "Значение для {label}",
     "rowRemoveAria": "Удалить строку {label}",
@@ -45,7 +41,7 @@
     "margin0": "0 мм до края",
     "guideStrip": "Печатать мини-схему сборки на обрезке",
     "printBtn": "Печать пакетика",
-    "printHint": "Масштаб 100% · Без лишних полей · 1 сторона",
+    "printHint": "Совет: Масштаб 100% · Без лишних полей · 1 сторона",
     "previewCaption": "Предпросмотр {paper} ({w} × {h} мм) · 1:1 к печати",
     "zoomControls": "Управление масштабом",
     "zoomOut": "Уменьшить",
@@ -53,11 +49,6 @@
     "zoomReset": "Сбросить масштаб",
     "zoomFit": "Вписать",
     "zoomFitWidth": "По ширине"
-  },
-  "presets": {
-    "papaya": "Папайя",
-    "mango": "Манго",
-    "coriander": "Кориандр"
   },
   "bag": {
     "headline": "Посейте",

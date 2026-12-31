@@ -365,4 +365,39 @@ test('audit: favicon safety, prototype-key guards, bounds checks, and CI workflo
       }
     }
   }
+
+  // Streamlined editor UI & zero dead code checks
+  assert.match(html, /<details\s+class="options-disclosure"\s+open>/);
+  const fr = JSON.parse(await fs.readFile(path.join(ROOT, 'locales/fr.json'), 'utf8'));
+  const en = JSON.parse(await fs.readFile(path.join(ROOT, 'locales/en.json'), 'utf8'));
+  assert.equal(fr.editor.printHint, 'Conseil : Échelle 100 % · Sans marges supplémentaires · Recto seul');
+  assert.ok(en.editor.printHint.startsWith('Tip: '));
+
+  const deadTokens = [
+    'preset-btn',
+    'preset-row',
+    'quickTries',
+    'illustrationMeta',
+    'detailsMeta',
+    'bwToggle',
+    'opt-bw',
+    'BW_PALETTE',
+    'seed-bw-filter',
+    'field-meta',
+    'field-label-row',
+    'updatePresetActiveState',
+    'handlePresetClick',
+  ];
+  const runtimeFiles = [
+    'index.html',
+    'css/style.css',
+    ...(await fs.readdir(path.join(ROOT, 'js'))).filter((f) => f.endsWith('.js')).map((f) => `js/${f}`),
+    ...(await fs.readdir(path.join(ROOT, 'locales'))).filter((f) => f.endsWith('.json')).map((f) => `locales/${f}`),
+  ];
+  for (const rel of runtimeFiles) {
+    const content = await fs.readFile(path.join(ROOT, rel), 'utf8');
+    for (const tok of deadTokens) {
+      assert.equal(content.includes(tok), false, `Dead code token "${tok}" found in ${rel}`);
+    }
+  }
 });

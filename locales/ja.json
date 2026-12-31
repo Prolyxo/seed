@@ -24,15 +24,11 @@
     "seedPlaceholder": "例：トマト、バジル、パパイヤ…",
     "autoFillStatus": "「{name}」を認識 — イラストと育て方を自動入力",
     "undoAutoFill": "戻す",
-    "quickTries": "例：",
     "illustration": "イラスト",
-    "illustrationMeta": "ベクターSVG",
     "uploadPhoto": "写真をアップロード",
     "swapIcon": "変更",
     "blankFrame": "手描き枠",
-    "bwToggle": "白黒（インク節約）",
     "detailsTitle": "裏面の情報",
-    "detailsMeta": "編集可",
     "rowLabelAria": "{n}行目の項目",
     "rowValueAria": "{label}の値",
     "rowRemoveAria": "{label}を削除",
@@ -45,7 +41,7 @@
     "margin0": "0mm フチなし",
     "guideStrip": "切り取り部分にミニ折り方ガイドを印刷",
     "printBtn": "種袋を印刷する",
-    "printHint": "倍率100% · 余白なし · 片面印刷",
+    "printHint": "ヒント：倍率100% · 余白なし · 片面印刷",
     "previewCaption": "{paper} プレビュー（{w} × {h} mm）· 1:1 印刷対応",
     "zoomControls": "プレビューズーム操作",
     "zoomOut": "縮小",
@@ -53,11 +49,6 @@
     "zoomReset": "ズームをリセット",
     "zoomFit": "合わせる",
     "zoomFitWidth": "幅に合わせる"
-  },
-  "presets": {
-    "papaya": "パパイヤ",
-    "mango": "マンゴー",
-    "coriander": "コリアンダー"
   },
   "bag": {
     "headline": "種をまこう",

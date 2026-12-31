@@ -24,15 +24,11 @@
     "seedPlaceholder": "Es. Pomodoro, Basilico, Papaya…",
     "autoFillStatus": "{name} riconosciuta — illustrazione e note inserite",
     "undoAutoFill": "Annulla",
-    "quickTries": "Esempi:",
     "illustration": "Illustrazione",
-    "illustrationMeta": "SVG vettoriale",
     "uploadPhoto": "Carica foto",
     "swapIcon": "Cambia",
     "blankFrame": "Riquadro vuoto",
-    "bwToggle": "Bianco e nero (risparmio inchiostro)",
     "detailsTitle": "Dettagli sul retro",
-    "detailsMeta": "Modificabili",
     "rowLabelAria": "Etichetta riga {n}",
     "rowValueAria": "Valore per {label}",
     "rowRemoveAria": "Rimuovi riga {label}",
@@ -45,7 +41,7 @@
     "margin0": "0 mm fino al bordo",
     "guideStrip": "Stampa la miniguida di piegatura sulla striscia di scarto",
     "printBtn": "Stampa bustina",
-    "printHint": "Scala 100% · Nessun margine extra · Solo fronte",
+    "printHint": "Consiglio: Scala 100% · Nessun margine extra · Solo fronte",
     "previewCaption": "Anteprima {paper} ({w} × {h} mm) · 1:1 pronta per la stampa",
     "zoomControls": "Controlli zoom anteprima",
     "zoomOut": "Riduci zoom",
@@ -53,11 +49,6 @@
     "zoomReset": "Reimposta zoom",
     "zoomFit": "Adatta",
     "zoomFitWidth": "Larghezza"
-  },
-  "presets": {
-    "papaya": "Papaya",
-    "mango": "Mango",
-    "coriander": "Coriandolo"
   },
   "bag": {
     "headline": "Semina",
