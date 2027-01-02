@@ -367,6 +367,7 @@ async function run() {
       }
 
       // Verify back-card & front-card text bounding boxes inside their parent <rect> in SVG local coords
+      // and verify the unfold arrow (←) is anchored on the physical left edge without overlapping caption lines
       const overflowCheck = await cdp.eval(`(() => {
         const svg = document.querySelector('#paper-sheet svg');
         const strip = svg.querySelector('g');
@@ -375,12 +376,22 @@ async function run() {
         const frontRect = rects[0].getBBox();
         const backRect = rects[1].getBBox();
         const issues = [];
+        const toPlain = (r) => ({ x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.width.toFixed(1), h: +r.height.toFixed(1) });
+
+        let arrowBb = null;
+        let downCount = 0;
+        const captionBbs = [];
         for (const t of strip.querySelectorAll(':scope > text')) {
           const bb = t.getBBox();
           const cx = bb.x + bb.width / 2;
           const inFront = cx >= frontRect.x && cx <= frontRect.x + frontRect.width;
           const inBack = cx >= backRect.x && cx <= backRect.x + backRect.width;
-          const toPlain = (r) => ({ x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.width.toFixed(1), h: +r.height.toFixed(1) });
+          if (t.textContent === '↓') downCount += 1;
+          if (t.textContent === '←' && inFront) {
+            arrowBb = bb;
+          } else if (inFront && bb.y > frontRect.y + frontRect.height - 12 * (frontRect.width / 46.1)) {
+            captionBbs.push({ text: t.textContent, bb });
+          }
           if (inFront && (bb.x < frontRect.x - 1.5 || bb.x + bb.width > frontRect.x + frontRect.width + 1.5)) {
             issues.push({ card: 'front', text: t.textContent, bb: toPlain(bb), rect: toPlain(frontRect) });
           }
@@ -388,11 +399,26 @@ async function run() {
             issues.push({ card: 'back', text: t.textContent, bb: toPlain(bb), rect: toPlain(backRect) });
           }
         }
+        if (downCount > 0) issues.push({ reason: 'unexpected ↓ arrow found', downCount });
+        if (!arrowBb) {
+          issues.push({ reason: 'missing ← arrow on front card' });
+        } else {
+          const arrowCx = arrowBb.x + arrowBb.width / 2;
+          if (arrowCx >= frontRect.x + frontRect.width / 2) {
+            issues.push({ reason: '← arrow not on physical left half', bb: toPlain(arrowBb), rect: toPlain(frontRect) });
+          }
+          for (const cap of captionBbs) {
+            const horizOverlap = arrowBb.x + arrowBb.width > cap.bb.x + 0.5;
+            if (horizOverlap) {
+              issues.push({ reason: '← arrow overlaps caption line', text: cap.text, arrowBb: toPlain(arrowBb), capBb: toPlain(cap.bb) });
+            }
+          }
+        }
         return { ok: issues.length === 0, issues };
       })()`, sessionId);
-      assert.equal(overflowCheck.ok, true, `SVG text overflow in locale "${code}": ${JSON.stringify(overflowCheck.issues)}`);
+      assert.equal(overflowCheck.ok, true, `SVG text/arrow check failed in locale "${code}": ${JSON.stringify(overflowCheck.issues)}`);
     }
-    console.log('✓ 3. All 12 languages, Arabic RTL & SVG text containment verified');
+    console.log('✓ 3. All 12 languages, Arabic RTL, left-edge ← arrow & SVG text containment verified');
 
     // Switch back to FR + Papaye for paper format & printToPDF tests
     await cdp.eval(`(() => {
@@ -512,10 +538,15 @@ async function run() {
     console.log('✓ 5. XSS payloads blocked, Trusted Types enforced, SVG rejected, PNG sanitized via lazy sanitizer');
 
     // 6. Folding dialog, Contact dialog, Draft persistence & Reset
-    await cdp.eval(`document.querySelector('[data-open-dialog="dialog-folding"]').click()`, sessionId);
+    await cdp.eval(`document.getElementById('btn-reset').click()`, sessionId);
     await wait(120);
+    await setSeedInput('Papaye');
+    await wait(180);
+    await cdp.eval(`document.querySelector('[data-open-dialog="dialog-folding"]').click()`, sessionId);
+    await wait(160);
     const foldOpen = await cdp.eval(`document.getElementById('dialog-folding').open && document.querySelectorAll('#modal-folding-steps .fold-step-card').length === 6`, sessionId);
     assert.equal(foldOpen, true);
+    await saveShot(cdp, sessionId, 'qa_folding_guide.png');
     await cdp.eval(`document.getElementById('dialog-folding').close()`, sessionId);
 
     await cdp.eval(`document.querySelector('[data-open-dialog="dialog-contact"]').click()`, sessionId);

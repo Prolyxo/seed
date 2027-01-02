@@ -179,19 +179,18 @@ export function renderSeedBagSvg(state, locale, { renderArt = null } = {}) {
     fill: '#111111',
   });
 
-  // Opening instruction
+  // Opening instruction (arrow always points to the physical left long edge)
   const openFontSize = (cjkHeavy ? 2.0 : 2.1) * scale;
+  addText(strip, '←', {
+    x: frontX + 3.6 * scale,
+    y: sy + h - 5.2 * scale,
+    'font-family': 'var(--font-mono)',
+    'font-size': (4.0 * scale).toFixed(2),
+    fill: '#111111',
+  });
   if (isRtl) {
-    addText(strip, '↓', {
-      x: frontX + cardW - 4.2 * scale,
-      y: sy + h - 5.0 * scale,
-      'text-anchor': 'end',
-      'font-family': 'var(--font-mono)',
-      'font-size': (4.0 * scale).toFixed(2),
-      fill: '#111111',
-    });
     addText(strip, locale.bag.openLine1, {
-      x: frontX + cardW - 8.2 * scale,
+      x: frontX + cardW - 3.4 * scale,
       y: sy + h - 7.0 * scale,
       'text-anchor': 'start',
       direction: 'rtl',
@@ -200,7 +199,7 @@ export function renderSeedBagSvg(state, locale, { renderArt = null } = {}) {
       fill: '#111111',
     });
     addText(strip, locale.bag.openLine2, {
-      x: frontX + cardW - 8.2 * scale,
+      x: frontX + cardW - 3.4 * scale,
       y: sy + h - 4.2 * scale,
       'text-anchor': 'start',
       direction: 'rtl',
@@ -209,13 +208,6 @@ export function renderSeedBagSvg(state, locale, { renderArt = null } = {}) {
       fill: '#111111',
     });
   } else {
-    addText(strip, '↓', {
-      x: frontX + 4.0 * scale,
-      y: sy + h - 5.0 * scale,
-      'font-family': 'var(--font-mono)',
-      'font-size': (4.0 * scale).toFixed(2),
-      fill: '#111111',
-    });
     addText(strip, locale.bag.openLine1, {
       x: frontX + 7.8 * scale,
       y: sy + h - 7.0 * scale,

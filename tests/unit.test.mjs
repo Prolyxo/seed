@@ -465,6 +465,8 @@ test('pagespeed: Trusted Types, photo-input label, modulepreload, static CLS row
   assert.ok(contrast('#555854', '#ffffff') >= 4.5, 'SVG muted text contrast must be >= 4.5');
   const svgSrc = await fs.readFile(path.join(ROOT, 'js/svg-renderer.js'), 'utf8');
   assert.doesNotMatch(svgSrc, /#787874|#757570/);
+  assert.ok(svgSrc.includes("'←'"), 'svg-renderer.js must use left-pointing unfold arrow ←');
+  assert.equal(svgSrc.includes("'↓'"), false, 'svg-renderer.js must not contain downward unfold arrow ↓');
 
   // Verify zero non-composited transitions remain in style.css
   assert.doesNotMatch(css, /\btransition\s*:/);
